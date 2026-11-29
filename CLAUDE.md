@@ -16,8 +16,9 @@
 ## 運用ドキュメント
 
 - 検討と採用の分け方: 案・選択肢・リスクは、採用前は `docs/operations/roadmap/proposals/` に「検討中」と明記して書く。設計書と ADR に書くのは、ユーザーが採用を決めたあと（同じ変更で両方に移す）。会話に出ただけの案を設計書・ADR に書かない。詳細は `docs/README.md` の「文書の運用」。
-- ロードマップの置き方（[ADR-0047](docs/adr/0047-roadmap-split-by-kind.md)、詳細は `docs/operations/roadmap/README.md` の「置き方」と「進め方」）: ロードマップに入れるものは 3 種類に分ける。
-  - **Issue（タスク）**: 案の比較が要らず、1 つの作業か PR で終わるもの。GitHub Issues に、本文を短く書き、理由や案は提案・設計書へリンクする。ラベル `area:network` / `area:infra` / `area:monitoring` / `area:docs` / `area:home` / `area:hardware` を 1 つ以上付ける。終わったら、PR の `Closes #N` で閉じる。
+- ロードマップの置き方（[ADR-0047](docs/adr/0047-roadmap-split-by-kind.md)、[ADR-0048](docs/adr/0048-triage-issues-and-one-change-per-pr.md)、詳細は `docs/operations/roadmap/README.md` の「置き方」と「進め方」）: ロードマップに入れるものは 3 種類に分ける。
+  - **未分類（`triage`）**: 思いついただけで、まだ仕分けていないもの。`triage` ラベルの Issue に、タイトル 1 行とメモ程度で書く。タスクではない。PR のマージ時か作業の開始前に、「すぐ作業に入れるか」で仕分け、タスク（`triage` を外す）・提案・構想にするか、閉じる（提案・構想に移したら、リンクを書いて not planned で閉じる）。仕分けを頼まれたら、`triage` の Issue を一覧にし、振り分け先の案を示す。
+  - **Issue（タスク）**: `triage` の付いていない Issue。案の比較が要らず、1 つの作業か PR で終わるもの。GitHub Issues に、本文を短く書き、理由や案は提案・設計書へリンクする。ラベル `area:network` / `area:infra` / `area:monitoring` / `area:docs` / `area:home` / `area:hardware` を 1 つ以上付ける。終わったら、PR の `Closes #N` で閉じる。
   - **提案**: 案の比較、リスク、未確認の点があるもの。`docs/operations/roadmap/proposals/<名前>.md` に 1 件 1 ファイルで書き、冒頭に `**状態:**`（検討中 / 採用 / 見送り / 廃止）を書く。
   - **構想**: 複数の提案や Issue を束ねる、長い期間の目標。`docs/operations/roadmap/vision/<名前>.md` に書く。
   - 流れ: 構想 → 決めることを提案に分ける → 採用したら ADR・設計書に移し、提案を `roadmap/archive/` に移す → 作業を Issue にして PR で閉じる。どの段階から始めてもよい。見分け方は「その Issue を見て、すぐ作業に入れるか」（入れるなら Issue、方法を先に決めるなら提案）。
@@ -56,6 +57,12 @@
 - ある程度規模の大きい変更は、ブランチを切って PR を作る。複数のファイルや設計書にまたがる変更、構成や設定値を変える変更、レビューしてから入れたい変更が当たる。「運用ドキュメント」で「文書が先」とした変更も、PR をマージしてから実機を変える。
 - 簡単な変更は、PR を作らずに main へ直接 push してよい。誤字の修正、数行の文書の手直し、この CLAUDE.md への小さな追記などが当たる。
 - どちらにするか迷ったら、PR を作る。PR は squash でマージし、マージしたブランチは消す。
+- 1 つの PR には、1 つの目的の変更だけを入れる（[ADR-0048](docs/adr/0048-triage-issues-and-one-change-per-pr.md)）。作業の途中で思いついた変更は、次のように扱う。
+  - 今の PR の目的に必要なもの: 同じ PR に入れる。
+  - 触っているファイルの、数行の自明な手直し（誤字など）: 同じ PR に別の commit で入れるか、main に直接 push する。
+  - 今の作業の前提として、先に必要なもの: main から別のブランチを切り、先にその PR を出す。
+  - それ以外: `triage` の Issue にして、今の PR には入れない。
+- Claude は、作業の途中で PR の目的から外れる話が出たら、手を付けずに「`triage` の Issue にしますか」と聞く（運用者が先に作成を頼んだときは、聞かずに作る）。commit と PR を作る前に、差分に目的外の変更が混ざっていないかを確かめ、混ざっていたら分けることを提案する。
 
 ## Lint
 
