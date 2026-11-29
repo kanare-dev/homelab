@@ -58,13 +58,15 @@
   - SSID は、`Onda`（Trusted。`WPA2-PSK/WPA3-SAE`）、`Onda-IoT`、`Onda-Guest` にする（[ADR-0045](../../adr/0045-ssid-onda-transition-and-no-iot-isolation.md)、2026-11-28 に決定）。Omada では WPA3 だけのモードを選べないので、`Onda-Forte` はやめた。設定値は [Omada のパラメーターシート](../../architecture/lld/network/omada/network.md#ssid未適用)に未適用で書いた
   - Lab（VLAN40）の SSID は、無線で繋ぐ検証機が出てから追加する。SSID を増やすとビーコンの電波オーバーヘッドが増えるため、最小構成で始める
   - Management（VLAN10）と Servers（VLAN20）は有線のみ。SSID は出さない
+- [ ] Trusted の常用機（`dock01`、`canales-iphone-14`、`canales-ipad-a16`）に DHCP 予約を付け、A レコードを足す。手順は[手順書 29](../runbooks/29-network-stage-4-ap.md) の手順 6（[ADR-0046](../../adr/0046-client-device-names-and-diagram-labels.md)）
+- [ ] IoT の端末（`tv01`、`hub01`、`speaker01`、`cam01`、`ereader01`）を `Onda-IoT` に移し、`tv01` と `cam01` に DHCP 予約と A レコードを付ける。**手順書は未作成**。移す前に、移す順序、Trusted ↔ IoT の mDNS の中継、テレビの AirPlay・Cast の確認と一緒に書く。Omada の DHCP 予約はネットワークごとに付くので、IoT の IP での予約は、`Onda-IoT` に移したあとに付ける
 - [ ] Buffalo を退役または予備にする
   - **検討中（2026-11-29、運用者が方針に同意）**: 段階 4 で外したあと、homelab から独立した Wi-Fi ルーターとして、**電源を切って保管する**（コールドスタンバイ）。homelab が止まり、建物の Wi-Fi も使えないとき（建物の Wi-Fi が無い家に引っ越したときなど）に、壁のケーブルを ER605 から Buffalo に挿し替え、ルーターモードでインターネットに繋ぐ。今の家では、建物の Wi-Fi が障害時の逃げ道になっている（[ADR-0030](../../adr/0030-stage3-no-rollback-deadline.md)、[障害対応](../runbooks/11-troubleshooting.md)）ので、急がない。
   - 常に電源を入れておく形（壁と ER605 の間にハブを入れ、Buffalo の WAN も繋ぐ）は採らない見込み。ハブが壊れると homelab のインターネットも止まり、止まる原因が増える。建物の共用ルーターが、1 つのポートに 2 台目の機器を許すかも分からない（未確認）。
   - 予備として使うときの SSID は、`Onda` と別の名前にする（同じ名前とパスフレーズだと、端末がどちらに繋がるか定まらない）。名前（`Onda-Backup` など。命名規約の例外になる）と、挿し替えの手順は、引っ越しが見えてきたときに決める。設定は、外したあとに背面のスイッチを ROUTER に戻し、Mac を LAN ポートに直接繋いで（既定の `192.168.11.1`）変えられるので、外す前に変えておく必要は無い。外す前には、設定のバックアップだけを取る（[手順書 29](../runbooks/29-network-stage-4-ap.md) の手順 0）。
   - 2 台目の AP として使い続ける案は、採らない見込み。Buffalo は VLAN に対応しないので Trusted しか出せず、Omada で管理できないので AP 間のローミングの支援も効かない。管理画面が HTTP だけの機器を Trusted に残す、期間を限った構成（[第5章 ネットワーク](../../architecture/hld/05-network.md#配置の方針)）も続くことになる。EAP653 で電波が届かない場所が見つかったら、2 台目の EAP を検討する。
 
-**準備の状態（2026-11-28）**: 実機の作業は、[手順書 29](../runbooks/29-network-stage-4-ap.md) でいつでも始められる。設定値はパラメーターシートに未適用で書き、書き出しのスクリプトも SSID と AP に対応させた。所要は 1 時間半〜2 時間（手順 6 の文書の仕上げを除けば 1 時間〜1 時間 15 分）、Wi-Fi が止まるのは 10〜15 分の見込み。当日の前に、運用者が次を済ませておく。
+**準備の状態（2026-11-28）**: 実機の作業は、[手順書 29](../runbooks/29-network-stage-4-ap.md) でいつでも始められる。設定値はパラメーターシートに未適用で書き、書き出しのスクリプトも SSID と AP に対応させた。所要は 1 時間半〜2 時間（手順 7 の文書の仕上げを除けば 1 時間〜1 時間 15 分。手順 6 の DHCP 予約で、15 分ほど増える見込み）、Wi-Fi が止まるのは 10〜15 分の見込み。当日の前に、運用者が次を済ませておく。
 
 - `Onda-IoT` と `Onda-Guest` のパスフレーズを作り、台帳に足す（`Onda` は Buffalo と同じ値）
 - Mac を有線（ディスプレイ経由）で繋げるようにしておく
@@ -77,7 +79,7 @@
 - パラメーターシート（p3、AP、SSID、WLAN）は、画面で項目と選択肢を確かめてから書く（[ADR-0044](../../adr/0044-verify-parameters-on-screen-before-writing.md)）。AP の設定（SSID、管理 VLAN、IP）は、EAP653 をコントローラーに採用するまで画面に出ない項目がある。採用の前に確かめられない項目は、手順書に「未確認」で書き、採用したあとに確かめる
 - 移行の手順。`Onda` を、Buffalo と同じ名前・同じパスフレーズで EAP653 に出せば、`Onda` の端末はつなぎ直さずに移れる。今 `Onda-Forte` に繋いでいる端末は、`Onda` につなぎ直す。p3 で差し替えるので、Buffalo を止めてから EAP653 を出す（並行して動かす時間は作らない）。EAP653 の SSID と VLAN は、コントローラーで先に作っておき、採用した直後に配られるようにする
 - `Onda-IoT` に移す機器（テレビ、SwitchBot Hub 2、Tapo C200、Echo Dot、Kindle Paperwhite）と、移す順序。テレビを移すときに、Trusted ↔ IoT の mDNS の中継を確かめる
-- **決定済み（2026-11-29、[ADR-0046](../../adr/0046-client-device-names-and-diagram-labels.md)）**: IoT の端末を移したら、Omada のクライアント名を `tv01`、`hub01`、`speaker01`、`cam01`、`ereader01` で登録する。`tv01` と `cam01` は DHCP 予約で IP を固定し、`dns_records` に A レコードを足す（[ADR-0036](../../adr/0036-a-record-for-every-fixed-ip-host.md)）。予約する IP は、段階 4 で IoT の予約の帯（`.50–.99`）から決める
+- **決定済み（2026-11-29、[ADR-0046](../../adr/0046-client-device-names-and-diagram-labels.md)）**: Omada のクライアント名は、2026-11-29 に、`tv01`、`hub01`、`speaker01`、`cam01` などに付けた（`worklaptop01` と `ereader01` は、一覧に出てきたときに付ける）。`tv01` と `cam01` は、IoT に移したあとに DHCP 予約で IP を固定し、`dns_records` に A レコードを足す（[ADR-0036](../../adr/0036-a-record-for-every-fixed-ip-host.md)）。予約する IP は、IoT の予約の帯（`.50–.99`）から、移行の手順書で決める
 - Guests の SSID を、段階 4 で同時に出すか、来客の予定ができてから出すか
 - **検討中**: `Onda-Guest` で「ゲストネットワーク」（端末どうしの分離）を有効にするか。画面の説明では、無線の端末どうしの通信を止める。ほかにプライベートアドレスへの通信も止めるか（Guests の端末が `vm-infra` の DNS を引けなくなるか）は、公式の資料で確かめられなかった。段階 4 で、有効にして DNS が引けるかを試してから決める
 - **検討中**: IoT の中の端末どうしの通信を絞るか（[ADR-0045](../../adr/0045-ssid-onda-transition-and-no-iot-isolation.md) で受け入れたリスク）。AP を採用したあとに、(1) `Onda-IoT` でゲストネットワークを有効にして、DNS、Frigate からカメラへの RTSP、AirPlay が動くかを試す、(2) EAP の ACL などで IoT の中の通信を絞れるかを見る

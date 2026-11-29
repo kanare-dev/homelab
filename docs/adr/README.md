@@ -51,7 +51,7 @@
 | [0043](0043-ap-on-p3-native-management.md) | AP（EAP653）は SG2210P の p3 に繋ぎ、ネイティブを Management にし、IP を `10.77.10.4` にする | 採用 | 2026-11-28 |
 | [0044](0044-verify-parameters-on-screen-before-writing.md) | 「文書が先」の設定値は、実機の画面で項目と選択肢を確かめてから書く | 採用 | 2026-11-28 |
 | [0045](0045-ssid-onda-transition-and-no-iot-isolation.md) | Trusted の SSID は WPA2/WPA3 の `Onda` 1 つにし、IoT の SSID では端末どうしを分離しない | 採用 | 2026-11-28 |
-| [0046](0046-client-device-names-and-diagram-labels.md) | IoT の端末には役割と番号の名前を付け、構成図の端末のラベルを 4 行の決まりで書く | 採用（Omada と DNS は段階 4 で適用） | 2026-11-29 |
+| [0046](0046-client-device-names-and-diagram-labels.md) | IoT の端末には役割と番号の名前を付け、構成図の端末のラベルを 4 行の決まりで書く | 採用（名前は適用済み。予約と DNS は段階 4 以降） | 2026-11-29 |
 
 ## 書き方
 
