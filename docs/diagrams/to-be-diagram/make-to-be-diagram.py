@@ -408,8 +408,8 @@ def layout():
     # 端末のラベル（ADR-0046）: 1 行目はホスト名（斜体）、2 行目は IP の取り方、3 行目はメーカーと製品名（世代を含む）、
     # 4 行目は、要るときだけ注記。役割（カメラ、スピーカーなど）は、ホスト名と製品名で分かるので書かない
     ssid(wx, ty + 57, "Onda", ["WPA2/WPA3, 2.4/5 GHz"], [
-        ("iphone.png", f"<i>canales-iphone-14</i><br>{ip('DHCP')}<br>Apple iPhone 14", False, None),
-        ("ipad.png", f"<i>canales-ipad-a16</i><br>{ip('DHCP')}<br>Apple iPad (A16)", False, None),
+        ("iphone.png", f"<i>canales-iphone-14</i><br>{ip('DHCP reserved')}<br>Apple iPhone 14", False, None),
+        ("ipad.png", f"<i>canales-ipad-a16</i><br>{ip('DHCP reserved')}<br>Apple iPad (A16)", False, None),
     ], ZW - 40)
 
     iy = ty + 320 + 20
