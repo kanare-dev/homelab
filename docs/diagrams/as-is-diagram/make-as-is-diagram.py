@@ -37,7 +37,9 @@ ICONS = HERE.parent / "assets/icons"
 LOGO = HERE.parents[2] / "assets/logo"  # リポジトリのロゴ（Git 管理）
 FONTS = HERE.parent / "fonts"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-W, H = 1730, 1810
+ZW = 400                  # IoT と Guests の枠の幅（to-be と同じ。Trusted の枠は 2 つと間隔 20 を合わせた幅）
+DW = 2 * (ZW - 275)       # 枠の幅を 275 から広げたぶん、図の右側（LAN の枠、凡例、ロゴ）を右へずらす量
+W, H = 1730 + DW, 1810
 
 # VLAN ごとの色（塗り, 線）。信頼度の高い VLAN10 から低い VLAN70 へ、色相環を紫→赤と一方向にたどる
 # （寒色は信頼できる側、暖色は信頼できない側）。明るさと彩度はそろえる。
@@ -56,6 +58,7 @@ back = []  # 背面（枠）。out より先に描く
 out = []   # 前面（アイコン、文字、線）
 _tmp = tempfile.TemporaryDirectory()
 OFF = [0]  # 凡例より下の内容を下げる量
+DX = [0]   # 右に寄せる部品（凡例、ロゴ）を右へずらす量
 
 
 def ip(v):
@@ -71,7 +74,7 @@ def svc(name, port=None):
 
 
 def pos(x, y, w, h):
-    return f"left:{x:g}px;top:{y + OFF[0]:g}px;width:{w:g}px;height:{h:g}px"
+    return f"left:{x + DX[0]:g}px;top:{y + OFF[0]:g}px;width:{w:g}px;height:{h:g}px"
 
 
 def text(value, x, y, w, h, align="left", cls=""):
@@ -147,7 +150,7 @@ def dark_pair(path):
 
 def edge(points, arrow=None, width=3, color=None, dash=False):
     """arrow は None（矢印なし）、"end"（終点側）、"start"（始点側）。color は CSS の色（既定は墨色）。dash は破線（Wi-Fi）。"""
-    pts = [(x, y + OFF[0]) for x, y in points]
+    pts = [(x + DX[0], y + OFF[0]) for x, y in points]
     d = "M" + " L".join(f"{x:g} {y:g}" for x, y in pts)
     mk = {"end": ' marker-end="url(#ar)"', "start": ' marker-start="url(#ar)"'}.get(arrow, "")
     col = color or "var(--neutral)"
@@ -214,6 +217,7 @@ NODE = ("monitoring/prometheus.png", svc("node_exporter", ":9100"))
 
 def layout():
     # 凡例（右上。縦一列。上ほど信頼度が高い） ------------------------------------------
+    DX[0] = DW  # 凡例は、右端を LAN の枠の右端にそろえる
     lx, ly = 1050, 20
     frame(1040, ly, 670, 222, "legend")  # 凡例は 1 つの四角（左: VLAN 一覧、右: 線と文字）
     text(f"<b>VLANs</b> ({ip('10.77.&lt;VLAN&gt;.0/24')})", lx - 3, ly + 6, 380, 26)
@@ -223,6 +227,7 @@ def layout():
         y = ly + 56 + 22 * k
         frame(lx + 50, y + 2, 30, 18, f"sw z{v}")
         text(f"VLAN{v} {NAME[v]}", lx + 90, y, 290, 22)
+    DX[0] = 0
 
     # 外部サービス（左上） --------------------------------------------------------------
     frame(20, 20, 500, 210, "ext")
@@ -238,6 +243,7 @@ def layout():
     edge([(520, 125), (852, 125)])
 
     # 凡例の右半分: 線と文字の意味
+    DX[0] = DW
     edge([(1440, 30), (1440, 232)], width=1, color="var(--rule2)")
     text("<b>Lines and text</b>", 1450, 24, 240, 26)
     for k, (w, label) in enumerate([(3, "Ethernet (upstream WAN)"), (5, "Ethernet (trunk)")]):
@@ -248,6 +254,7 @@ def layout():
     text("Wi-Fi", 1500, 52 + 22 * 2, 190, 22)
     text("<i>Italic</i>: hostname (VM, device)", 1450, 52 + 22 * 3, 240, 22)
     text(f"{ip('Orange')}: IP address, port", 1450, 52 + 22 * 4, 240, 22)
+    DX[0] = 0
 
     OFF[0] = 80  # ここから下は 80 下げる（凡例と LAN の枠が重ならないように）
 
@@ -260,7 +267,7 @@ def layout():
     text("WAN (DHCP)", 750, 128, 120, 24, align="right", cls="el")
 
     # LAN 全体の枠 ---------------------------------------------------------------------
-    frame(20, 170, 1690, 1520, "lan", to=back)  # 中の枠との余白は、左・右・下とも 20。vm-monitoring が伸びたら、ここと H とロゴの y を伸ばす
+    frame(20, 170, 1690 + DW, 1520, "lan", to=back)  # 中の枠との余白は、左・右・下とも 20。vm-monitoring が伸びたら、ここと H とロゴの y を伸ばす
     frame(40, 180, 200, 40, "lanlabel", to=back)
     text("<b>LAN</b><br>10.77.0.0/16", 40, 180, 200, 40, align="center")
 
@@ -349,9 +356,9 @@ def layout():
     # VLAN30 は 1 つの枠。Dell のディスプレイ（有線。ノート PC は USB-C でディスプレイの NIC を使う）と
     # Buffalo（AP）を枠の中に置き、端末はつながっている機器の下にぶら下げる（有線は実線、Wi-Fi は破線）。
     tx, ty = 1120, 640
-    th = 530                                           # Trusted の枠の高さ（Buffalo の下に 5 台。4 行のラベルがある）
-    zone(30, tx, ty, 570, th)
-    dx, ax = tx + 40, tx + 305                         # ディスプレイと AP のアイコンの中心（x）
+    th = 690                                           # Trusted の枠の高さ（Buffalo の下に 7 台。4 行のラベルがある）
+    zone(30, tx, ty, 2 * ZW + 20, th)
+    dx, ax = tx + 40, tx + ZW + 50                        # ディスプレイと AP のアイコンの中心（x）
     edge([(910, 460), (910, 580), (dx, 580), (dx, ty + 57)], color="var(--l30)")  # p4: access VLAN30（VLAN の色）
     text("p4: access (untagged: VLAN30)", 920, 550, 260, 24, cls="el")
     edge([(960, 460), (960, 500), (ax, 500), (ax, ty + 45)], color="var(--l30)")  # p3: access VLAN30（VLAN の色）
@@ -379,24 +386,27 @@ def layout():
                ("macbook.png", f"<i>canales-macbook-pro-m5</i><br>{ip('DHCP')}<br>Apple MacBook Pro (M5)", False),
                ("windows-laptop.png", f"<i>worklaptop01</i><br>{ip('DHCP')}<br>Windows laptop<br>Corporate VPN", False),
                ("switchbot-hub-2.png", f"<i>hub01</i><br>{ip('DHCP')}<br>SwitchBot Hub 2<br>To be moved to IoT", False),
-               ("tv.png", f"<i>tv01</i><br>{ip('DHCP')}<br>Sony BRAVIA KJ-43X81L<br>To be moved to IoT", False)]
+               ("tv.png", f"<i>tv01</i><br>{ip('DHCP')}<br>Sony BRAVIA KJ-43X81L<br>To be moved to IoT", False),
+               ("echo-dot.png", f"<i>speaker01</i><br>{ip('DHCP')}<br>Amazon Echo Dot (5th gen)<br>To be moved to IoT", False),
+               ("tapo-c200.png", f"<i>cam01</i><br>{ip('DHCP')}<br>TP-Link Tapo C200<br>To be moved to IoT", False)]
     edge([(ax, ty + 105), (ax, ty + 155 + gap * (len(clients) - 1))], width=2, dash=True)
     for k, (ic, label, tile) in enumerate(clients):
         cy = ty + 155 + gap * k
         edge([(ax, cy), (ax + 22, cy)], width=2, dash=True)
-        device(f"hardware/clients/{ic}", label, ax + 20, cy - 30, 230, size=(52, 52), tile=tile)
+        device(f"hardware/clients/{ic}", label, ax + 20, cy - 30, ZW - 40, size=(52, 52), tile=tile)
 
     iy = ty + th + 20
-    zone(50, tx, iy, 275, 170)
+    zone(50, tx, iy, ZW, 170)
     text("<b>VLAN50 IoT</b> (unused)", tx + 10, iy + 5, 240, 30)
     text("Used once an AP is added.<br>2.4 GHz only, client isolation", tx + 10, iy + 50, 240, 40)
-    zone(60, tx + 295, iy, 275, 170)
-    text("<b>VLAN60 Guests</b> (unused)", tx + 305, iy + 5, 240, 30)
-    device("", f"Guest devices<br>{ip('DHCP')}", tx + 305, iy + 50, 250, size=(40, 40), svg=mono_pair(wifi_svg))
-    text("Used once an AP is added.<br>Client isolation, no access to the LAN", tx + 305, iy + 120, 255, 40)
+    gx2 = tx + ZW + 20                                  # Guests の枠の左端
+    zone(60, gx2, iy, ZW, 170)
+    text("<b>VLAN60 Guests</b> (unused)", gx2 + 10, iy + 5, 240, 30)
+    device("", f"Guest devices<br>{ip('DHCP')}", gx2 + 10, iy + 50, 250, size=(40, 40), svg=mono_pair(wifi_svg))
+    text("Used once an AP is added.<br>Client isolation, no access to the LAN", gx2 + 10, iy + 120, ZW - 20, 40)
 
     # 右下: homelab の横長のロゴ（LAN の枠の中の空き。421 × 124）
-    icon((str(LOGO / "logo-stack-light.svg"), str(LOGO / "logo-stack-dark.svg")), 1380, 1582, 300, 88)
+    icon((str(LOGO / "logo-stack-light.svg"), str(LOGO / "logo-stack-dark.svg")), 1380 + DW, 1582, 300, 88)
 
 
 mono_pair_dark = dark_pair
