@@ -29,6 +29,8 @@
 
 1 つのテーマは、たいてい次の順に進む。まず、構想に「こうしたい」を書く。進めるうちに、どの方法にするかを決める必要が出てきたら、そのことを提案に分ける。提案を採用したら、決めたことを ADR と設計書に移し、提案のファイルは `archive/` に移す。決めたことを実際に行う作業は、Issue にして、PR の本文に `Closes #N` と書いて閉じる。
 
+構想に書く段階（Phase）ごとのチェックリストは、その段階に着手するときに Issue にする。まだ着手しない段階は、構想の中のチェックリストのままでよい。
+
 どの段階から始めてもよい。やることが最初から決まっていれば、構想や提案を書かずに、いきなり Issue にする。迷ったときは、「この Issue を見て、すぐ作業に入れるか」で決める。入れるなら Issue にし、どの方法にするかを先に考える必要があるなら提案にする。
 
 Issue と文書は、互いにリンクする。Issue の本文には、関係する提案・構想・設計書へのリンクを書く。構想と提案には、関係する Issue の番号（`#N`）を書く。提案を採用して Issue に分けたときは、提案の側に、その Issue の番号を書き足す。
@@ -83,6 +85,9 @@ Issue には、領域のラベルを 1 つ以上付ける。
 | [DNS を冗長化する](proposals/dns-redundancy.md) | 検討中 | 2 台目の AdGuard と、ADR-0024 の見直し |
 | [NAS](proposals/nas.md) | 検討中 | USB SSD の NAS（LXC の Samba）と、将来の TrueNAS 専用機 |
 | [IP カメラと Frigate](proposals/frigate.md) | 検討中 | 録画の方針、置き場所、物体検知、カメラへの通信の許可 |
+| [Home Assistant の機器の検出と VLAN](proposals/home-assistant-discovery.md) | 検討中 | 案 A（mDNS の中継）、B（Home Assistant を IoT か Trusted に置く） |
+| [メディアサーバー](proposals/media-server.md) | 検討中 | Jellyfin、Plex、Emby のどれにするか。置き場所とメディアの置き場所 |
+| [テレビを統合する](proposals/tv-integration.md) | 検討中 | やりたいことが、まだ決まっていない |
 | [uptime-kuma](proposals/uptime-kuma.md) | 見送り | 外形監視とステータスページ |
 | [Loki + Grafana Alloy](proposals/loki-alloy.md) | 見送り | 全ホストの journald と Docker のログの収集 |
 | [回線速度の定期測定（Speedtest）](proposals/speedtest.md) | 見送り | 回線の速度の定期測定 |

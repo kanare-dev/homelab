@@ -305,9 +305,9 @@
 
 | 状況 | ツール | 説明 | 根拠・備考 |
 | --- | --- | --- | --- |
-| 検討中 | jellyfin/jellyfin | オープンソースメディアサーバー | [#94](https://github.com/kanare-dev/homelab/issues/94) |
-| 検討中 | plexinc/pms-docker | メディアサーバー | [#94](https://github.com/kanare-dev/homelab/issues/94) |
-| 検討中 | emby/embyserver | メディアサーバー | [#94](https://github.com/kanare-dev/homelab/issues/94) |
+| 検討中 | jellyfin/jellyfin | オープンソースメディアサーバー | [提案](operations/roadmap/proposals/media-server.md) |
+| 検討中 | plexinc/pms-docker | メディアサーバー | [提案](operations/roadmap/proposals/media-server.md) |
+| 検討中 | emby/embyserver | メディアサーバー | [提案](operations/roadmap/proposals/media-server.md) |
 | 未検討 | gotson/komga | コミック・漫画サーバー | — |
 | 未検討 | stashapp/stash | メディアコレクションの整理・タグ付け | — |
 | 未検討 | airsonic/airsonic | 音楽ストリーミングサーバー | — |
