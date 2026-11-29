@@ -375,8 +375,10 @@ def layout():
     edge([(960, 460), (960, 480), (ax, 480), (ax, ay)], width=5)  # p3: trunk（太い線）
     text("p3: trunk (native: VLAN10 / tagged: VLAN30,50,60)", 970, 484, 340, 40, cls="el")
     icon("hardware/omada-eap.png", ax - 30, ay, 60, 60, max_px=300)
+    # AP の下に、SSID と同じ Wi-Fi のアイコンを下向きに置き、電波を出していることを表す（SSID へは線を引かない）
+    icon(None, ax - 16, ay + 64, 32, 32, svg=mono_pair(wifi_svg), rotation=180)
     text(f"<b>TP-Link Omada EAP653</b><br>{name_ip('ap01', '10.77.10.4')} (VLAN10)<br>"
-         "SSID → VLAN: Onda (WPA2/WPA3) → 30<br>Onda-IoT (2.4 GHz) → 50 / Onda-Guest → 60", ax + 45, ay - 10, 330, 90)
+         "SSIDs: Onda, Onda-IoT, Onda-Guest", ax + 45, ay - 2, 330, 70)
 
     zone(30, tx, ty, 570, 320)
     dx, wx = tx + 40, tx + 340                          # ディスプレイと Wi-Fi（SSID）のアイコンの中心（x）
@@ -393,21 +395,20 @@ def layout():
         device(f"hardware/clients/{'macbook' if k == 0 else 'windows-laptop'}.png", label, dx + 12, cy - 30, 268, size=(52, 52))
     text("USB-C", dx + 6, ty + 118, 60, 20, cls="el")
 
-    def ssid(x, y, name, clients, w, gap=60):
+    def ssid(x, y, name, clients, w, gap=60, note=""):
         """SSID（Wi-Fi のアイコン）に、無線の端末をぶら下げる。x は Wi-Fi のアイコンの中心。gap は端末の間隔。"""
         icon(None, x - 14, y, 28, 28, svg=mono_pair(wifi_svg))
-        text(f"SSID: <b>{name}</b>", x + 22, y, w - 40, 28)
+        text(f"SSID: <b>{name}</b>{note}", x + 22, y, w - 40, 28)
         edge([(x, y + 32), (x, y + 32 + gap * len(clients) - gap // 2)], width=2, dash=True)
         for k, (ic, label, tile, svg) in enumerate(clients):
             cy = y + 62 + gap * k
             edge([(x, cy), (x + 22, cy)], width=2, dash=True)
             device(ic and f"hardware/clients/{ic}", label, x + 20, cy - 30, w - 20, size=(44, 44), tile=tile, svg=svg)
 
-    edge([(ax, ay + 60), (ax, ty + 40), (wx, ty + 40), (wx, ty + 55)], width=2, dash=True)  # AP から Trusted の SSID へ
     ssid(wx, ty + 57, "Onda", [
         ("iphone.png", f"<i>canales-iphone-14</i><br>{ip('DHCP')}<br>iPhone 14", False, None),
         ("ipad.png", f"<i>canales-ipad-a16</i><br>{ip('DHCP')}<br>iPad (A16)", False, None),
-    ], 230)
+    ], 230, note=" (WPA2/WPA3)")
 
     iy = ty + 320 + 20
     zone(50, tx, iy, 275, 380)
