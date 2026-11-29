@@ -131,16 +131,6 @@ def ethernet_svg(color):
             f'stroke-linecap="round" stroke-linejoin="round">{body}</g></svg>')
 
 
-def camera_svg(color):
-    """監視カメラ（Lucide の cctv。線画）。"""
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="' + color + '" stroke-width="1.6" '
-            'stroke-linecap="round" stroke-linejoin="round">'
-            '<path d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97"/>'
-            '<path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91'
-            'L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z"/><path d="M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15"/><path d="M2 21v-4"/>'
-            '<path d="M7 9h.01"/></svg>')
-
-
 def phone_svg(color):
     """スマートフォン（Lucide の smartphone。線画）。"""
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="' + color + '" stroke-width="1.6" '
@@ -418,7 +408,7 @@ def layout():
     ssid(tx + 30, iy + 45, "Onda-IoT", ["WPA2, 2.4 GHz only", "No client isolation"], [
         ("tv.png", f"<i>TV (Wi-Fi)</i><br>{ip('DHCP reserved')}", False, None),
         ("switchbot.png", f"<i>SwitchBot Hub 2</i><br>{ip('DHCP')}", True, None),
-        (None, f"<i>Tapo C200</i><br>{ip('DHCP reserved')}<br>Camera (RTSP {ip(':554')})", False, mono_pair(camera_svg)),
+        ("tapo-c200.png", f"<i>Tapo C200</i><br>{ip('DHCP reserved')}<br>Camera (RTSP {ip(':554')})", False, None),
         (None, f"<i>Kindle Paperwhite SE</i><br>{ip('DHCP')}<br>E-reader (12th gen)", False, mono_pair(ereader_svg)),
     ], 245, gap=68)
     zone(60, tx + 295, iy, 275, 400)
