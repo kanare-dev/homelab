@@ -38,7 +38,7 @@ VLAN の ID は、信頼度の高い順（内側から外側）に振る。外�
 | `.1` | ゲートウェイ（ルーターの VLAN インターフェース） |
 | `.2–.9` | ネットワーク機器（Management のみ使う。他の VLAN では未使用） |
 | `.10–.49` | 固定アドレス（VM、サーバーなど） |
-| `.50–.99` | DHCP 予約（Mac、テレビなど。プールの外に置くので、予約とプールが衝突しない） |
+| `.50–.99` | DHCP 予約（ドック、テレビなど。プールの外に置くので、予約とプールが衝突しない） |
 | `.100–.149` / `.100–.199` | DHCP プール（範囲は VLAN ごと。上の表。DHCP を使う VLAN のみ） |
 | `.200–.254` | 予備（将来の拡張）。Management の `.240–.250` は緊急用プール |
 
@@ -58,7 +58,7 @@ Servers（`10.77.20.0/24`）の固定アドレス（`.10–.49`）は、役割�
 - DHCP が配る DNS サーバーは、`10.77.20.10`（`vm-infra`）。フォールバックは配らない（[ADR-0024](../../../adr/0024-dhcp-dns-single-no-fallback.md)）。**例外: Management の緊急用プールは、ルーター（`10.77.10.1`）を配る**（[ADR-0027](../../../adr/0027-servers-octet-bands-and-emergency-dns.md)）。`vm-infra` が止まっていても、外部の名前を引ける。`*.lab.kanare.dev` は引けないので、管理機器は IP で開く。
 - リース時間は VLAN ごとに決める。Management の緊急用プールは 1 時間、Trusted は 48 時間、Lab と IoT は 24 時間、Guests は 4 時間。Guests は短くして、来客の端末の情報を長く保持しない。
 - Lab は、Terraform で固定 IP を振る VM（`vm-dev` など）と、手で立てる使い捨ての VM が混在する。前者は `.10–.49`、後者は DHCP の `.100–.149` に入れる。
-- Trusted の常用機（Mac など）は、DHCP 予約（`.50–.99`）で固定する。
+- Trusted の常用機は、DHCP 予約（`.50–.99`）で固定する。有線の PC（MacBook と仕事用の Windows）は、ディスプレイに内蔵されたドック（`dock01`）を通して繋ぐので、予約はドックに付ける。予約は MAC アドレスに付くため、ドックに挿した PC は、どれも同じ IP を使う（[ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)）。
 - Servers・DMZ は DHCP を配らない。DMZ に侵入した端末が自動でアドレスを得るのを避ける。
 - Management は、平時は使わない緊急用プール（`.240–.250`）だけを置く。Mac を直結する緊急の作業と、工場出荷時の機器の採用のため。工場出荷時の機器が DHCP の無い VLAN でどう振る舞うかを実機で確認できたら、外す（[ロードマップ](../../../operations/roadmap/12-ip-address-and-dhcp-review.md)）。Management に出せるのは SG2210P の物理ポートだけで、使わないポートは Management にしない。
 
@@ -81,10 +81,14 @@ VM の IP は Terraform（`terraform.tfvars`）で固定する。VMID の規則�
 | `vm-code` | 122 | 2030 | `10.77.20.30` | 20 | |
 | `vm-dev` | 121 | 4010 | `10.77.40.10` | 40 | 手動起動 |
 | Buffalo（`ap01`、AP モード） | — | — | `10.77.30.50` | 30 | Trusted。`.2–.9` は Management だけなので、予約の帯 `.50–.99` を使う。Omada の AP を導入するまでの構成 |
-| テレビ | — | — | `10.77.50.x` | 50 | DHCP 予約（`.50–.99`）で固定。無線 |
+| ドック（`dock01`、Dell U2725QE に内蔵） | — | — | `10.77.30.x` | 30 | DHCP 予約（`.50–.99`）で固定（未適用）。有線。挿した PC（MacBook、仕事用の Windows）が、この IP を使う。予約を付けたら A レコードも足す（[ADR-0036](../../../adr/0036-a-record-for-every-fixed-ip-host.md)、[ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)） |
+| iPhone（`canales-iphone-14`） | — | — | `10.77.30.x` | 30 | DHCP 予約（`.50–.99`）で固定（未適用）。無線。Wi-Fi のプライベートアドレスを「固定」にしているので、予約が MAC アドレスに合い続ける（ネットワークを削除すると変わる）。予約を付けたら A レコードも足す（[ADR-0036](../../../adr/0036-a-record-for-every-fixed-ip-host.md)） |
+| iPad（`canales-ipad-a16`） | — | — | `10.77.30.x` | 30 | DHCP 予約（`.50–.99`）で固定（未適用）。iPhone と同じ |
+| テレビ（`tv01`、Sony BRAVIA KJ-43X81L） | — | — | `10.77.50.x` | 50 | DHCP 予約（`.50–.99`）で固定。無線。名前は [ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)。予約と A レコードは段階 4 で足す（未適用） |
+| カメラ（`cam01`、TP-Link Tapo C200） | — | — | `10.77.50.x` | 50 | DHCP 予約（`.50–.99`）で固定。無線。Frigate が RTSP で読む。名前は [ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)。予約と A レコードは段階 4 で足す（未適用） |
 | `ubuntu-cloud` | 9000 | 9000 | — | — | VM のテンプレート。IP なし |
 
-Mac、スマホなどの日常端末は、DHCP で受け取る（Trusted。常用機は予約）。
+スマホなどの日常端末は、DHCP で受け取る（Trusted。常用機は予約）。有線の PC は、ドック（`dock01`）の IP を使う。Mac（`canales-macbook-pro-m5`）と仕事用の PC（`worklaptop01`）は、Wi-Fi で繋いだときは別のクライアントになり、DHCP で受け取る（予約しない。[ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)）。
 
 ## FQDN の宛先
 
