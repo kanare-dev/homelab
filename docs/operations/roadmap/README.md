@@ -49,6 +49,8 @@
 
 どの段階から始めてもよい。やることが最初から決まっていれば、`triage` や構想・提案を通さずに、いきなりタスクの Issue にする。迷ったときは、「この Issue を見て、すぐ作業に入れるか」で決める。入れるなら Issue にし、どの方法にするかを先に考える必要があるなら提案にする。
 
+購入を伴うものは、機種と予算を決めるまでは提案にする。買うと決めたら、購入・設置・設定を Issue にする。Phase がいくつもある大きなもの（ラック、GPU PC など）は構想にする。
+
 ### リンクとラベル
 
 Issue と文書は、互いにリンクする。Issue の本文には、関係する提案・構想・設計書へのリンクを書く。構想と提案には、関係する Issue の番号（`#N`）を書く。提案を採用して Issue に分けたときは、提案の側に、その Issue の番号を書き足す。
@@ -101,6 +103,8 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [NAS](proposals/nas.md) | 検討中 | USB SSD の NAS（LXC の Samba）と、将来の TrueNAS 専用機 |
 | [IP カメラと Frigate](proposals/frigate.md) | 検討中 | 録画の方針、置き場所、物体検知、カメラへの通信の許可 |
 | [Home Assistant の機器の検出と VLAN](proposals/home-assistant-discovery.md) | 検討中 | 案 A（mDNS の中継）、B（Home Assistant を IoT か Trusted に置く） |
+| [UPS と自動シャットダウン](proposals/ups.md) | 検討中 | 機種、予算、繋ぐ機器、シャットダウンの仕組み（NUT など） |
+| [CO2 濃度の監視](proposals/co2-monitoring.md) | 検討中 | センサーの機種としきい値 |
 | [メディアサーバー](proposals/media-server.md) | 検討中 | Jellyfin、Plex、Emby のどれにするか。置き場所とメディアの置き場所 |
 | [テレビを統合する](proposals/tv-integration.md) | 検討中 | やりたいことが、まだ決まっていない |
 | [uptime-kuma](proposals/uptime-kuma.md) | 見送り | 外形監視とステータスページ |

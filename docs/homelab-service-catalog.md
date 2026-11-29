@@ -272,7 +272,7 @@
 | 未検討 | Zabbix | エージェント型の統合監視プラットフォーム | — |
 | 検討中 | google/cadvisor | コンテナごとのリソース使用量メトリクス（Prometheus 連携可）。`vm-omada` だけに入れる案。同じコンテナ内の Java と MongoDB は分けられない | [提案](operations/roadmap/proposals/omada-process-memory.md) |
 | 未検討 | ncabatoff/process-exporter | プロセス名ごとの CPU・メモリを Prometheus に出す。`vm-omada` で、Java と MongoDB を分けて見る案（cAdvisor の代案） | [提案](operations/roadmap/proposals/omada-process-memory.md) |
-| 未検討 | NUT (Network UPS Tools) | UPS の監視と自動シャットダウン（UPS 導入が前提） | [#90](https://github.com/kanare-dev/homelab/issues/90) |
+| 未検討 | NUT (Network UPS Tools) | UPS の監視と自動シャットダウン（UPS 導入が前提） | [提案](operations/roadmap/proposals/ups.md) |
 | 導入済み | Slack | Alertmanager の通知先（SaaS） | [監視・アラート](architecture/lld/platform/monitoring.md) |
 | 導入済み | healthchecks.io | 外部 Heartbeat（Alertmanager の Watchdog が途絶えたら通知。SaaS） | [ADR 0010](adr/0010-external-heartbeat.md) |
 | 未検討 | linuxserver/tautulli | Plex 利用状況監視 | — |
