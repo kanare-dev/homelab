@@ -52,6 +52,8 @@
 
 ### 段階 4: AP（EAP）
 
+作業は [#102](https://github.com/kanare-dev/homelab/issues/102) で追う。
+
 - [x] AP の機種を選ぶ。**2026-11-28 に、運用者が EAP653（Wi-Fi 6、AX3000、PoE+ 給電）を購入した**（[EAP653 の資料](../../../architecture/lld/hardware/eap653.md)）。技適の表示は、本体のラベルで確かめる
 - [ ] AP を設置し、SSID と VLAN を対応させる（設置場所は電波の届き方で決める）。手順は[手順書 29](../../runbooks/29-network-stage-4-ap.md)
   - SSID は 3 つで始める（検討中）: Trusted（VLAN30）/ IoT（VLAN50、2.4GHz のみ、クライアント間分離）/ Guest（VLAN60、クライアント間分離、LAN 向けは全遮断）

@@ -76,11 +76,8 @@ Issue には、領域のラベルを 1 つ以上付ける。
 | [vm-omada のプロセス別のメモリ](proposals/omada-process-memory.md) | 検討中 | 案 A（cAdvisor）、B（process-exporter）、C（入れない） |
 | [回線の瞬断で UnboundProbeFailing を鳴らさない](proposals/unbound-alert-on-outage.md) | 見送り | 今は変えない。再検討の条件つき |
 | [実機と文書・構成図のずれを見つける](proposals/drift-detection.md) | 検討中 | 設定値と構成図の差分の検査。Omada の設定のコード化 |
-| [構成図のアイコン素材を Git で管理する](proposals/diagram-assets-in-git.md) | 検討中 | HTML から素材を参照し、埋め込みをやめる |
 | [Authentik による SSO](proposals/authentik-sso.md) | 検討中 | ADR-0008（Authelia を見送り）の条件が変わったか、学習として試すか |
 | [k3s のクラスタと GitOps](proposals/k3s-cluster.md) | 検討中 | 学習用クラスタと Argo CD |
-| [非機能要件を定義する](proposals/non-functional-requirements.md) | 検討中 | サービスごとの可用性と RPO、セキュリティ要件 |
-| [復旧の演習](proposals/recovery-drills.md) | 検討中 | リストア試験、再構築の演習、障害注入 |
 | [DNS を冗長化する](proposals/dns-redundancy.md) | 検討中 | 2 台目の AdGuard と、ADR-0024 の見直し |
 | [NAS](proposals/nas.md) | 検討中 | USB SSD の NAS（LXC の Samba）と、将来の TrueNAS 専用機 |
 | [IP カメラと Frigate](proposals/frigate.md) | 検討中 | 録画の方針、置き場所、物体検知、カメラへの通信の許可 |
