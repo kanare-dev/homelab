@@ -94,7 +94,7 @@ def _data(path, svg=None, max_px=None):
         try:
             subprocess.run(["sips", "-Z", str(max_px), str(src), "--out", str(small)], check=True, capture_output=True)
             src = small
-        except subprocess.CalledProcessError:  # 拡張子は png でも中身が WebP のもの（switchbot.png）。小さいのでそのまま使う
+        except subprocess.CalledProcessError:  # 拡張子は png でも中身が WebP のもの。小さいのでそのまま使う
             pass
     mime = "svg+xml" if src.suffix == ".svg" else "png"
     return f"data:image/{mime};base64," + base64.b64encode(src.read_bytes()).decode()
@@ -210,7 +210,7 @@ def vm(vlan, x, y, name, addr, os_text, items):
 
 def device(ic, label, x, y, w, size=(40, 30), svg=None, tile=False):
     """端末の行（高さ 60）。アイコンの中心とテキストの中心を同じ高さに置く。
-    tile=True は、サービスのロゴ（SwitchBot）。サービスの行と同じ、白いタイル 36 にアイコン 28。"""
+    tile=True は、サービスのロゴ。サービスの行と同じ、白いタイル 36 にアイコン 28。"""
     cx, cy = x + 30, y + 30  # アイコンの中心
     if tile:
         out.append(f'<div class="tile" style="{pos(cx - 18, cy - 18, 36, 36)}"></div>')
@@ -407,7 +407,7 @@ def layout():
     text("<b>VLAN50 IoT</b>", tx + 10, iy + 5, 240, 30)
     ssid(tx + 30, iy + 45, "Onda-IoT", ["WPA2, 2.4 GHz only", "No client isolation"], [
         ("tv.png", f"<i>TV (Wi-Fi)</i><br>{ip('DHCP reserved')}<br>Sony BRAVIA KJ-43X81L", False, None),
-        ("switchbot.png", f"<i>SwitchBot Hub 2</i><br>{ip('DHCP')}", True, None),
+        ("switchbot-hub-2.png", f"<i>SwitchBot Hub 2</i><br>{ip('DHCP')}", False, None),
         ("echo-dot.png", f"<i>Echo Dot (5th gen)</i><br>{ip('DHCP')}<br>Smart speaker (Alexa)", False, None),
         ("tapo-c200.png", f"<i>Tapo C200</i><br>{ip('DHCP reserved')}<br>Camera (RTSP {ip(':554')})", False, None),
         (None, f"<i>Kindle Paperwhite SE</i><br>{ip('DHCP')}<br>E-reader (12th gen)", False, mono_pair(ereader_svg)),

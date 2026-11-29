@@ -96,7 +96,7 @@ def _data(path, svg=None, max_px=None):
         try:
             subprocess.run(["sips", "-Z", str(max_px), str(src), "--out", str(small)], check=True, capture_output=True)
             src = small
-        except subprocess.CalledProcessError:  # 拡張子は png でも中身が WebP のもの（switchbot.png）。小さいのでそのまま使う
+        except subprocess.CalledProcessError:  # 拡張子は png でも中身が WebP のもの。小さいのでそのまま使う
             pass
     mime = "svg+xml" if src.suffix == ".svg" else "png"
     return f"data:image/{mime};base64," + base64.b64encode(src.read_bytes()).decode()
@@ -198,7 +198,7 @@ def vm(vlan, x, y, name, addr, os_text, items):
 
 def device(ic, label, x, y, w, size=(40, 30), svg=None, tile=False):
     """端末の行（高さ 60）。アイコンの中心とテキストの中心を同じ高さに置く。
-    tile=True は、サービスのロゴ（SwitchBot）。サービスの行と同じ、白いタイル 36 にアイコン 28。"""
+    tile=True は、サービスのロゴ。サービスの行と同じ、白いタイル 36 にアイコン 28。"""
     cx, cy = x + 30, y + 30  # アイコンの中心
     if tile:
         out.append(f'<div class="tile" style="{pos(cx - 18, cy - 18, 36, 36)}"></div>')
@@ -374,7 +374,7 @@ def layout():
     gap = 70                                           # 無線の端末の間隔（ラベルが 3〜4 行あるので、60 より広い）
     edge([(ax, ty + 105), (ax, ty + 155 + gap * 2)], width=2, dash=True)
     clients = [("iphone.png", f"<i>canales-iphone-14</i><br>{ip('DHCP')}<br>iPhone 14", False),
-               ("switchbot.png", f"<i>SwitchBot Hub 2</i><br>{ip('DHCP')}<br>To be moved to IoT", True),
+               ("switchbot-hub-2.png", f"<i>SwitchBot Hub 2</i><br>{ip('DHCP')}<br>To be moved to IoT", False),
                ("tv.png", f"<i>TV (Wi-Fi)</i><br>{ip('DHCP')}<br>Sony BRAVIA KJ-43X81L<br>To be moved to IoT", False)]
     for k, (ic, label, tile) in enumerate(clients):
         cy = ty + 155 + gap * k
