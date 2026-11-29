@@ -66,7 +66,6 @@ Issue には、領域のラベルを 1 つ以上付ける。
 | 文書 | 状態 | 内容 |
 | --- | --- | --- |
 | [構成レビューの改善案](proposals/design-review-ideas.md) | 検討中 | 構成図のレビューから、取り入れられそうな改善案（通信許可マトリクス、管理アクセスの制限など） |
-| [管理系の VLAN10 化（段階 3b）](proposals/management-vlan10.md) | 一部が検討中（段階 3b は実施済み） | 段階 3b の前提と経緯、ACL を絞る日の前に決める未決事項 |
 | [syslog によるネットワーク機器のログ収集](proposals/syslog-collection.md) | 検討中 | ER605・SG2210P などのログを `vm-monitoring` に集める。案 A（rsyslog）、B-1（Alloy + Loki）、B-2（Fluent Bit + Loki） |
 | [Omada Cloud](proposals/omada-cloud.md) | 検討中 | クラウドアクセスを使い続けるか、無効にするか |
 | [Cloudflare Tunnel と Split-Horizon DNS](proposals/cloudflare-tunnel.md) | 見送り | 他の人と共有したいニーズが出るまで着手しない |
@@ -105,4 +104,5 @@ Issue には、領域のラベルを 1 つ以上付ける。
 | [完了済みの項目](archive/completed.md) | 2026-11-30 までに完了した項目の一覧。これ以降の完了は、閉じた Issue と ADR で追う |
 | [ER605・SG2210P の移行計画](archive/er605-sg2210p-migration-plan.md) | Omada・VLAN 化の段階 1〜3 の具体的な計画と記録 |
 | [to-be の IP 割り当てと DHCP の見直し](archive/ip-address-and-dhcp-review.md) | 採用済み（[ADR-0025](../../adr/0025-address-octets-by-role.md)〜[ADR-0027](../../adr/0027-servers-octet-bands-and-emergency-dns.md)）。検討の経緯と選択肢 |
+| [管理系の VLAN10 化（段階 3b）](archive/management-vlan10.md) | 実施済み（2026-11-19。[ADR-0028](../../adr/0028-defer-management-vlan10.md)、[ADR-0031](../../adr/0031-stage3b-devices-before-controller.md)、[ADR-0032](../../adr/0032-merge-default-network-into-management-vlan10.md)）。前提、試験と本番の記録 |
 | [ホストの名前と DNS のレコード](archive/host-names-and-dns-records.md) | 採用・適用済み（[ADR-0035](../../adr/0035-network-device-names-by-role.md)、[ADR-0036](../../adr/0036-a-record-for-every-fixed-ip-host.md)）。検討の経緯 |
