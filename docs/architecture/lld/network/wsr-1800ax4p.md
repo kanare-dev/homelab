@@ -1,6 +1,6 @@
 # WSR-1800AX4P（Buffalo Wi-Fi ルーター）
 
-Buffalo WSR-1800AX4P の設定の詳細設計。Buffalo は画面でしか設定できず、設定を Git で管理できないので、**この文書を設定値の正とする**。製品の仕様は[ハードウェアの資料](../hardware/wsr-1800ax4p.md)、交換と AP モード化の手順は[ER605・SG2210P の移行計画](../../../operations/roadmap/10-er605-sg2210p-migration-plan.md)にある。
+Buffalo WSR-1800AX4P の設定の詳細設計。Buffalo は画面でしか設定できず、設定を Git で管理できないので、**この文書を設定値の正とする**。製品の仕様は[ハードウェアの資料](../hardware/wsr-1800ax4p.md)、交換と AP モード化の手順は[ER605・SG2210P の移行計画](../../../operations/roadmap/archive/er605-sg2210p-migration-plan.md)にある。
 
 > [!NOTE]
 > 取得日は 2026-11-03。ファームウェアは Ver.1.11（R32.52/B1.07）。画面の内容を書き写した。**秘密の値（Wi-Fi の暗号化キー、WPS の PIN、管理パスワード）と、機器の MAC アドレスは書かない**（リポジトリは公開）。それらはパスワードマネージャーと台帳（`private/secrets-inventory.md`）で管理する。

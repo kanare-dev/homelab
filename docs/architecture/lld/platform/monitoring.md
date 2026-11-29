@@ -216,7 +216,7 @@ Omada コントローラー（vm-omada :8043）<── Caddy（https://omada.lab
 
 #### 回線速度（Speedtest）を測らない理由
 
-Ookla Speedtest は測定のたびに 30〜60 秒、回線を使い切る（1Gbps 級なら 1 回 1〜2GB 前後）。仕事中のビデオ会議などに影響し、建物の共用回線にも負荷をかけるため、見送った。再検討の条件は [見送り中の項目](../../../operations/roadmap/03-deferred.md#回線速度の定期測定speedtest)。
+Ookla Speedtest は測定のたびに 30〜60 秒、回線を使い切る（1Gbps 級なら 1 回 1〜2GB 前後）。仕事中のビデオ会議などに影響し、建物の共用回線にも負荷をかけるため、見送った。再検討の条件は [見送りの理由と再検討の条件](../../../operations/roadmap/proposals/speedtest.md)。
 
 #### Wi-Fi 経由の測定（未実装）
 
@@ -231,7 +231,7 @@ Ookla Speedtest は測定のたびに 30〜60 秒、回線を使い切る（1Gbp
 | 1 | 測定の相手側に `iperf3 -s` を置く（例: `vm-infra`、`vm-apps`。Ansible のロールで systemd サービス化し、UFW で `vm-monitoring` からだけ許可する） |
 | 2 | `vm-monitoring` に `iperf3_exporter`（Prometheus 公式コミュニティ製）を追加し、`prometheus.yml` に `iperf3` ジョブを足す（`/probe?target=<相手>` 形式。blackbox と同じ書き方） |
 | 3 | `internet-connectivity.json` に LAN 用の行を足すか、別ダッシュボード「LAN Speed」を作る。アラートは `InternetLatencyHigh` と同じ「7 日間の中央値との比較」で書く |
-| 注意 | iperf3 は LAN の帯域を測定中に使い切る。頻度は 1 日数回にし、深夜などに寄せる。VLAN 化（[Omada 導入・VLAN 化](../../../operations/roadmap/04-network-omada-vlan.md)）の前に基準値を取っておくと、前後比較に使える |
+| 注意 | iperf3 は LAN の帯域を測定中に使い切る。頻度は 1 日数回にし、深夜などに寄せる。VLAN 化（[Omada 導入・VLAN 化](../../../operations/roadmap/vision/omada-vlan.md)）の前に基準値を取っておくと、前後比較に使える |
 
 ### 通知の挙動
 

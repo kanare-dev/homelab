@@ -9,7 +9,7 @@ ER605 と SG2210P には、Omada のデバイス名として、型番の小文�
 
 一方、Proxmox ホストは、2026-11-24 に `pve` から `pve01` に変えた。ホストが増えても名前が重ならないように、役割に番号を付けた形である（[手順書 26](../operations/runbooks/26-rename-pve-host-to-pve01.md)）。
 
-構成図にネットワーク機器のホスト名を書くことと、固定 IP のホストに DNS のレコードを揃えること（[ロードマップ 15](../operations/roadmap/15-host-names-and-dns-records.md)。検討中）を考える中で、運用者は、ネットワーク機器の名前の付け方を決めることになった。
+構成図にネットワーク機器のホスト名を書くことと、固定 IP のホストに DNS のレコードを揃えること（[ホスト名と DNS の検討記録](../operations/roadmap/archive/host-names-and-dns-records.md)。検討中）を考える中で、運用者は、ネットワーク機器の名前の付け方を決めることになった。
 
 ## 決定
 
@@ -23,12 +23,12 @@ ER605 と SG2210P には、Omada のデバイス名として、型番の小文�
    | Buffalo WSR-1800AX4P（AP、`10.77.30.50`） | なし | `ap01` |
 
 3. 機器を替えるときは、同じ役割の名前を、新しい機器に譲る。Omada の AP を導入して Buffalo を退役させるときは、`ap01` を新しい AP に付ける。ER605 を OPNsense に置き換えるときも、`rtr01` を引き継ぐ。
-4. Omada のデバイス名、DNS の名前（採るとき。ロードマップ 15 の案 1）、構成図のホスト名は、同じ名前に揃える。
+4. Omada のデバイス名、DNS の名前（採るとき。ホスト名と DNS の検討記録の案 1）、構成図のホスト名は、同じ名前に揃える。
 5. VM の名前（`vm-` で始まる名前）と、Proxmox ホストの `pve01` は、この決定では変えない。
 
 ## 理由
 
-- ルーターは、[OPNsense への置き換え](../operations/roadmap/08-network-opnsense.md)を計画している。型番の名前は、機器を替えると中身と合わなくなる。役割の名前なら、替えても使い続けられる。
+- ルーターは、[OPNsense への置き換え](../operations/roadmap/vision/opnsense.md)を計画している。型番の名前は、機器を替えると中身と合わなくなる。役割の名前なら、替えても使い続けられる。
 - 役割と番号の形は、`pve01` と付け方が揃う。短い略（`rtr`、`sw`、`ap`）にしたのも、`pve01` の短さに合わせるためである。
 - 機種は、設計書と構成図で分かるので、名前に入れなくてよい。
 
@@ -46,4 +46,4 @@ ER605 と SG2210P には、Omada のデバイス名として、型番の小文�
 - 実機を変えたら、[Omada コントローラーと管理対象機器](../architecture/lld/network/omada-controller.md)の「未適用」を外し、`README.md` のホストの表と、現状（as-is）の構成図を直す。
 - Buffalo は Omada の管理対象ではない。`ap01` は、まず設計書と構成図での呼び名として使う。Buffalo の画面で機器名を変えるかは、変えるときに決める。
 
-詳細: [ロードマップ 15](../operations/roadmap/15-host-names-and-dns-records.md)、[IP アドレス一覧](../architecture/lld/network/ip-addresses.md)、[Omada コントローラーと管理対象機器](../architecture/lld/network/omada-controller.md)
+詳細: [ホスト名と DNS の検討記録](../operations/roadmap/archive/host-names-and-dns-records.md)、[IP アドレス一覧](../architecture/lld/network/ip-addresses.md)、[Omada コントローラーと管理対象機器](../architecture/lld/network/omada-controller.md)

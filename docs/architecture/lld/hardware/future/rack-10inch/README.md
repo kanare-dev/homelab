@@ -1,6 +1,6 @@
 # 10 インチラックマウント（3D プリント）
 
-ThinkCentre M70q Tiny、ER605、SG2210P を 10 インチラックに収めるための、3D プリント用マウントを管理する。プリント用のデータ（STL、3MF など）は、手元の [models/](models/README.md) に置く（**Git 管理しない**。2026-11-20 に外した）。配布元のサイトへのリンクと内容の確認結果は、この文書にまとめる。印刷を頼む業者の比較と、素材・造形方式の注意点は [printing-services.md](printing-services.md) にある。進行の順序とチェック項目は、ロードマップの[ラックの導入](../../../../../operations/roadmap/09-rack.md)にある。
+ThinkCentre M70q Tiny、ER605、SG2210P を 10 インチラックに収めるための、3D プリント用マウントを管理する。プリント用のデータ（STL、3MF など）は、手元の [models/](models/README.md) に置く（**Git 管理しない**。2026-11-20 に外した）。配布元のサイトへのリンクと内容の確認結果は、この文書にまとめる。印刷を頼む業者の比較と、素材・造形方式の注意点は [printing-services.md](printing-services.md) にある。進行の順序とチェック項目は、ロードマップの[ラックの導入](../../../../../operations/roadmap/vision/rack.md)にある。
 
 > [!NOTE]
 > 確認日は 2026-11-01。Printables の 3 ページ（説明、ライセンス、コメント）を実際に開いて確認した。配布ファイルそのものはまだ入手しておらず、寸法は未測定。一部のモデルは STL ではなく 3MF 形式で配布されている（ページ上の表示と食い違う場合は、実際のファイルに合わせる）。自宅に 3D プリンターは無いので、印刷は業者に頼む。
@@ -10,8 +10,8 @@ ThinkCentre M70q Tiny、ER605、SG2210P を 10 インチラックに収めるた
 | 機器 | 役割 | 状況 | 備考 |
 | --- | --- | --- | --- |
 | Lenovo ThinkCentre M70q Tiny | Proxmox ホスト（`10.77.10.10`） | 稼働中 | 下の配布元で「M70q」は推定扱い（`**`）。ただしコメント欄に実機で合ったという報告がある |
-| TP-Link ER605 V2 | ルーター | 購入済み（未導入） | [Omada・VLAN 化](../../../../../operations/roadmap/04-network-omada-vlan.md)の段階 1 で導入 |
-| TP-Link SG2210P | PoE+ マネージドスイッチ（8 ポート + SFP 2 スロット） | 購入済み（未導入） | SG2008P から変更（[ER605・SG2210P の移行計画](../../../../../operations/roadmap/10-er605-sg2210p-migration-plan.md)）。版は (UN) V5.30（Omada 対応）。寸法は 209 × 126 × 26 mm、設置は据え置き / 壁掛け、動作温度は -5 ℃〜40 ℃。仕様は[SG2210P の資料](../../sg2210p.md) |
+| TP-Link ER605 V2 | ルーター | 購入済み（未導入） | [Omada・VLAN 化](../../../../../operations/roadmap/vision/omada-vlan.md)の段階 1 で導入 |
+| TP-Link SG2210P | PoE+ マネージドスイッチ（8 ポート + SFP 2 スロット） | 購入済み（未導入） | SG2008P から変更（[ER605・SG2210P の移行計画](../../../../../operations/roadmap/archive/er605-sg2210p-migration-plan.md)）。版は (UN) V5.30（Omada 対応）。寸法は 209 × 126 × 26 mm、設置は据え置き / 壁掛け、動作温度は -5 ℃〜40 ℃。仕様は[SG2210P の資料](../../sg2210p.md) |
 
 ## 採用する配布元
 

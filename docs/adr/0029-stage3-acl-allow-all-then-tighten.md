@@ -39,4 +39,4 @@ ACL を絞る作業は時間がかかる。絞りすぎると、Caddy 経由の�
 - 全許可の間は、`vm-infra` が止まっても、Trusted の端末から管理系に IP で届く。緊急用の入口は、ACL を絞る日までに決めて、確かめる。
 - ADR-0028 の「段階 3 の前に決めること（未決）」のうち、今の LAN の ACL と緊急用の入口は、ACL を絞る日の前に移る。
 
-詳細: [移行計画](../operations/roadmap/10-er605-sg2210p-migration-plan.md)の 3-C、[段階 3 の Runbook](../operations/runbooks/21-network-cutover-stage-3.md)の手順 8、[段階 3b の前提と未決事項](../operations/roadmap/13-defer-management-vlan.md)
+詳細: [移行計画](../operations/roadmap/archive/er605-sg2210p-migration-plan.md)の 3-C、[段階 3 の Runbook](../operations/runbooks/21-network-cutover-stage-3.md)の手順 8、[段階 3b の前提と未決事項](../operations/roadmap/proposals/management-vlan10.md)

@@ -100,7 +100,7 @@
   - 古くなった文書を整理する: 移行前の構成の記述、完了した計画、役目を終えた検討記録。**残しておくべき情報（経緯、判断の理由、障害から得た教訓、予測が外れた点）は、ADR・障害記録・設計書に移してから**、残りを削除・統合する。消すものは一覧にして運用者が確認する。
   - **LLD を実機の設定とそろえる（パラメーターシート）**（2026-11-26、運用者の希望）: `docs/architecture/lld/` の詳細設計書を、パラメーターシートの形にする。機器ごと・画面ごとに、各パラメーターの設定値を、実機から正確に写し取る（Omada コントローラー、ER605、SG2210P、Buffalo、Proxmox ホスト）。画面の階層（メニューのパス）と項目名は、実機の表記に合わせる。写し取った項目は「確認済み」と確認日を書き、まだ見ていない項目は「未確認」と書く。MAC アドレスと秘密の値は書かない（台帳へ）。コードで管理する設定（Terraform、Ansible、AdGuard、Tailscale）は、**パラメーターシートを作らない**（運用者の考え、2026-11-26。[ADR-0040](../../adr/0040-config-source-of-truth-by-location.md) で採用）。コードが正なので、LLD からはコードへリンクする。ただし、AdGuard と Tailscale は、2026-11-27 の時点では設定の大半が画面にあり、コードに移すまでは画面の値が正になる。
   - 写し取りの方法（運用者の考え、2026-11-26）: 最低限、手で写し取る。あわせて、**Claude にブラウザ（Claude in Chrome など）で管理画面を開かせ、値を読み取らせる方法を試す**。試すときは、設定を変える操作（保存、適用、削除）をさせず、読み取りだけにする。読み取った値は、運用者が画面と突き合わせて確かめてから「確認済み」にする。画面に出る MAC アドレス・パスワード・鍵は、文書に書かない。Open API などで機械的に抽出する方法は、すぐ上の「設定のドリフト検査」の項目と同じ論点で、あわせて決める。
-  - **ロードマップを整理する**（2026-11-26、運用者の希望）: 終わった項目を `02-completed.md` に移す。番号付きの計画（`04`〜`14`）のうち、終わったもの（例: 移行の段階 1〜3）と、ほかの文書に吸収されたものを、完了の記録だけ残して畳む。バックログの長い項目は、決まったことを設計書・ADR に移して短くする。検討中・決定済み・完了の状態の書き方をそろえる。
+  - **ロードマップを整理する**（2026-11-26、運用者の希望）: 2026-11-30 に、置き方を決めた（[ADR-0047](../../adr/0047-roadmap-split-by-kind.md)）。ファイルを `vision/`、`proposals/`、`archive/` に分けた。残りは、この文書の項目を、タスク（Issue）と提案に分けて、この文書を消すこと（2 つめの PR）。`archive/` の文書へのリンクを ADR・設計書へ付け替えて、`archive/` を空にすることも残る。
   - 記載内容を、人間が読んで整理する: 運用者が通読して、重複、古い記述、書きすぎ・足りなさを直す。文書は Claude Code と一緒に書き足してきたので、機械的な点検では拾えない読みづらさを、人の目で見る。
   - **README と基本設計書（HLD）は、運用者が全面的にレビューする**（2026-11-26、運用者の希望）: リポジトリの `README.md`、`docs/` の各 README、`docs/architecture/hld/` の各章を対象にする。AI が書いた文章に特有の言い回し（細かすぎる注記、括弧書きの多用、日付や経緯の書き込みすぎ、同じ説明の繰り返し）を推敲し、初めて読む人が通読できる文章にする。細かい経緯や値は、ADR・LLD・ロードマップに移す。
   - ドキュメントの運用方法を明確化する: どの情報をどの文書に書くか（正の置き場所）、更新の契機、検討中と採用済みの分け方、見直しの頻度。今のルールは `docs/README.md` の「文書の運用」と `CLAUDE.md` に分かれているので、一本化するか（`CLAUDE.md` は参照だけにするか）も決める。文書の lint（今は markdownlint とリンク検査）を足すかも含める。
@@ -109,7 +109,7 @@
   - 位置づけ: Authelia を見送った [ADR 0008](../../adr/0008-no-authelia.md) は、Authentik / Keycloak を「1.5GB の `vm-infra` と 1 人の利用に対して過剰」として見送っている。この項目はそれを覆すのではなく、**条件が変わったか、学習として試すか**を確かめるもの。ADR 0008 の再検討の条件（人や端末の増加、認証のないサービスの増加、管理画面への 2 要素認証）のどれに当たるか、または学習目的かを、最初に決める。
   - 決めること:
     - 目的: ログインの一元化、2 要素認証、認証のない画面（Prometheus・Alertmanager・Homepage）の保護、学習のどれか。
-    - 置き場所: `vm-infra` は 1.5GB で足りない見込み（Authentik は PostgreSQL などの構成要素が要る。**必要なメモリは未確認**）。新しい VM を作るか、`vm-apps` に置くか。VLAN 化（[Omada 導入・VLAN 化](04-network-omada-vlan.md)）の後の Servers の番号と合わせる。
+    - 置き場所: `vm-infra` は 1.5GB で足りない見込み（Authentik は PostgreSQL などの構成要素が要る。**必要なメモリは未確認**）。新しい VM を作るか、`vm-apps` に置くか。VLAN 化（[Omada 導入・VLAN 化](vision/omada-vlan.md)）の後の Servers の番号と合わせる。
     - 守り方: アプリが OIDC に対応していれば OIDC で連携する（Grafana と Proxmox は対応している。他のサービスは未確認）。対応していない画面は、Caddy の前段認証（forward auth）で守る。ただし、Caddy を通らないポート直打ちは素通りになる（ADR 0008 の理由 4）。
     - 止まったときの扱い: Authentik が落ちると、連携した画面に入れなくなる。各サービスのローカル管理者のログインを残す（緊急用）。特に Proxmox と Grafana。`vm-omada` を別のハードへ移す検討（上の項目）と同じ、依存の向きの問題。
     - 秘密値: クライアントの鍵と Authentik の初期設定は SOPS に入れる。バックアップは、DB と設定をどうするか（[ADR 0001](../../adr/0001-no-vm-backup.md) の方針と合わせる）。
@@ -148,7 +148,7 @@
 
 ## ホームオートメーション
 
-- [ ] Home Assistant の機器の検出と VLAN を決める（[VLAN 化](04-network-omada-vlan.md)と合わせて。Servers から Trusted・IoT への mDNS の中継か、置き場所の変更。Cast や Matter を使う前に）
+- [ ] Home Assistant の機器の検出と VLAN を決める（[VLAN 化](vision/omada-vlan.md)と合わせて。Servers から Trusted・IoT への mDNS の中継か、置き場所の変更。Cast や Matter を使う前に）
 - [ ] MQTT (Mosquitto) + ESP32 連携
 
   ```plaintext
@@ -157,7 +157,7 @@
 
 - [ ] CO2 濃度の監視。今の SwitchBot Hub 2 では取れない前提（運用者の話。機種の仕様は未確認）。CO2 に対応するセンサーを足したら、温度・湿度と同じ仕組み（[ADR-0037](../../adr/0037-room-sensors-via-home-assistant-prometheus.md)）に載せる。機種としきい値は未定。
 
-- [ ] IP カメラ + Frigate の導入。**2026-11-28 に、運用者がカメラ（Tapo C200。[資料](../../architecture/lld/hardware/tapo-c200.md)）を購入した。** C200 は 2.4GHz の Wi-Fi にしか繋がらないので、AP（EAP653）の段階 4（[04](04-network-omada-vlan.md#段階-4-apeap)）で `Onda-IoT` を出してから、IoT に置く。
+- [ ] IP カメラ + Frigate の導入。**2026-11-28 に、運用者がカメラ（Tapo C200。[資料](../../architecture/lld/hardware/tapo-c200.md)）を購入した。** C200 は 2.4GHz の Wi-Fi にしか繋がらないので、AP（EAP653）の段階 4（[Omada・VLAN 化](vision/omada-vlan.md#段階-4-apeap)）で `Onda-IoT` を出してから、IoT に置く。
   - 録画の方針（2026-11-28、運用者の希望）: **ストレージの基盤ができるまでは、録画を最小限にする。** 案（**検討中**）は、常時録画をせず、人などを検知したときのクリップとスナップショットだけを、数日（例: 3〜7 日）残す形。録画は、Frigate 専用の小さな仮想ディスク（例: 20GB）に置き、Frigate が容量を使い切っても、ほかの VM に響かないようにする（thin pool が枯れた [INC-2026-10-22](../incidents/2026-10-22-lvm-thin-exhaustion.md) があるため）。今の thin pool（約 155GiB）は、割り当てがほぼ埋まっているので、ディスクを足すと `LvmThinPoolOverprovisioned`（1.5 倍）までの余裕がどれだけ残るかを確かめる。ストレージの基盤（2.5 インチのベイに SSD か HDD を足す、NAS など）ができたら、常時録画と保存期間を見直す。
   - 決めること（未決）: Frigate を置く VM（`vm-apps` に同居か、専用の VM か）。物体検知を CPU だけで動かすか、ホストの Intel UHD 630 を VM に渡して OpenVINO を使うか。Servers → IoT の許可（Frigate からカメラの RTSP `554` だけ。ACL の変更なので文書が先）。カメラのインターネットへの通信を、初期設定のあとに止めるか。RTSP 用のカメラのアカウントを SOPS に置くか。Home Assistant との連携。
 - [ ] メディアサーバーの導入（Jellyfin / Plex / Emby）
@@ -165,9 +165,9 @@
 
 ## 大型計画
 
-- [ ] [Omada 導入・VLAN 化](04-network-omada-vlan.md)
-- [ ] [GPU 搭載ゲーミング PC 兼ホームサーバー](05-gpu-pc.md)
-- [ ] [ネットワーク通信の収集・可視化](06-network-traffic-analysis.md)（ntopng などでパケットレベルの通信を可視化）
-- [ ] [DMZ と外部公開](07-dmz.md)（DMZ の VLAN にハニーポットや公開用 Web サーバーを置く）
-- [ ] [OPNsense 導入](08-network-opnsense.md)（Omada・VLAN 化のあと。補助的に検証し、ER605 の後継にする）
-- [ ] [ラックの導入と 3D プリントのマウント](09-rack.md)（10 インチラックに ThinkCentre Tiny・ER605・SG2210P を載せる。マウントは業者に印刷を頼む）
+- [ ] [Omada 導入・VLAN 化](vision/omada-vlan.md)
+- [ ] [GPU 搭載ゲーミング PC 兼ホームサーバー](vision/gpu-pc.md)
+- [ ] [ネットワーク通信の収集・可視化](vision/network-traffic-analysis.md)（ntopng などでパケットレベルの通信を可視化）
+- [ ] [DMZ と外部公開](vision/dmz.md)（DMZ の VLAN にハニーポットや公開用 Web サーバーを置く）
+- [ ] [OPNsense 導入](vision/opnsense.md)（Omada・VLAN 化のあと。補助的に検証し、ER605 の後継にする）
+- [ ] [ラックの導入と 3D プリントのマウント](vision/rack.md)（10 インチラックに ThinkCentre Tiny・ER605・SG2210P を載せる。マウントは業者に印刷を頼む）

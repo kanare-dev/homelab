@@ -16,7 +16,7 @@
 - 回線断: ルーターに届くのに `1.1.1.1` と `8.8.8.8` の両方に届かない状態が 2 分続いたら `InternetDown`（critical）。回線断の間は、遅延・パケットロス・外の名前解決の失敗の通知を抑制する。
 - 遅延: `1.1.1.1` への RTT（10 分平均）が、7 日間の中央値の 3 倍かつ 100ms 超で 15 分続いたら `InternetLatencyHigh`。パケットロス（`1.1.1.1` と `8.8.8.8` の両方で 10 分に 10% 超、かつルーターに届いている状態が 10 分続く）も通知する。しきい値は 2026-11-09 に、誤報が多かったため当初（2 倍・50ms・10 分）から引き上げた。方式（ping と中央値との比較）は変えていない。詳細は [監視・アラート](../architecture/lld/platform/monitoring.md#回線の疎通遅延の監視)。
 - 推移は Grafana「Internet Connectivity」で見る。通知は既存の Alertmanager から Slack へ送る。
-- **Speedtest による速度の定期測定は見送る**。理由と再検討の条件は [見送り中の項目](../operations/roadmap/03-deferred.md#回線速度の定期測定speedtest)。
+- **Speedtest による速度の定期測定は見送る**。理由と再検討の条件は [見送りの理由と再検討の条件](../operations/roadmap/proposals/speedtest.md)。
 - 家庭内 LAN（iperf3）と Wi-Fi 経由の測定は、将来の拡張とし、手順を文書に残す（[Wi-Fi 経由の測定](../architecture/lld/platform/monitoring.md#wi-fi-経由の測定未実装)、[家庭内 LAN への拡張](../architecture/lld/platform/monitoring.md#家庭内-lan-への拡張未実装)）。
 
 ## 理由
@@ -43,4 +43,4 @@
 - 回線断の間は Slack に通知できない。外部 Heartbeat（Healthchecks.io）の DOWN が先に届き、`InternetDown` は復旧後に届く（[ADR 0010](0010-external-heartbeat.md)）。
 - 建物の共用ルーター宛ての ping は、ICMP に応答しない構成だと誤報になるため、確認用のグラフだけでアラートにしない。上流が変わったら（引っ越しなど）宛先を直す。
 - 外れ値による誤報が多い、または見逃しが多い場合は、`alerts.yml` の `2`（倍率）、`0.05`（下限）、窓を調整する。
-- Speedtest の再検討の条件は、[見送り中の項目](../operations/roadmap/03-deferred.md#回線速度の定期測定speedtest)にまとめている。
+- Speedtest の再検討の条件は、[見送りの理由と再検討の条件](../operations/roadmap/proposals/speedtest.md)にまとめている。

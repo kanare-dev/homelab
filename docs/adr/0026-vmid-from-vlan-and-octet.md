@@ -63,4 +63,4 @@ VLAN を含めない規則は、VLAN をまたぐと衝突する（`vm-infra` �
 - 付け替えのたびに、Terraform の `terraform.tfvars`、[Runbook 01](../operations/runbooks/01-vm-startup-shutdown.md) のように VMID を直接書いている手順、[IP アドレス一覧](../architecture/lld/network/ip-addresses.md)、各サービスの文書（`vm-omada` と `vm-code` の VMID の記述）を同じ変更で直す。
 - 付け替えが面倒になったら、A に戻す（新しい ADR）。
 
-詳細: [IP アドレス一覧](../architecture/lld/network/ip-addresses.md)、[IP 割り当てと DHCP の見直し](../operations/roadmap/12-ip-address-and-dhcp-review.md)
+詳細: [IP アドレス一覧](../architecture/lld/network/ip-addresses.md)、[IP 割り当てと DHCP の見直し](../operations/roadmap/archive/ip-address-and-dhcp-review.md)

@@ -2,7 +2,7 @@
 
 Buffalo を ER605 に交換し、Buffalo を AP（ブリッジ）モードにし、SG2210P を追加する日の手順。**IP アドレスは変えない。VLAN も使わない。** 全体の目安は 1〜2 時間。
 
-- 当日の順にチェックしながら進めるための文書。手順の根拠と、決めた経緯は[移行計画](../roadmap/10-er605-sg2210p-migration-plan.md)の「段階 1・2」にある。手順を変えたら、計画も同じ変更で直す。
+- 当日の順にチェックしながら進めるための文書。手順の根拠と、決めた経緯は[移行計画](../roadmap/archive/er605-sg2210p-migration-plan.md)の「段階 1・2」にある。手順を変えたら、計画も同じ変更で直す。
 - 到達点の構成は、[物理構成図](../../diagrams/physical-diagram/physical-diagram.png)（配線）と、計画の「段階 2 の後」。この作業のあとの VLAN 化（段階 3）は、この文書の対象外。
 - 秘密の値（管理者のパスワードなど）と、機器の MAC アドレスは、この文書に書かない（台帳へ。[シークレット](03-secrets.md)）。
 
@@ -155,7 +155,7 @@ Buffalo の IP を調べて、ブラウザで開く。AP モードにすると�
    - `docs/architecture/hld/01-system.md` の機器表と構成図、`README.md`（as-is の図）。
    - [IP アドレス一覧](../../architecture/lld/network/ip-addresses.md): `192.168.11.2` を Buffalo（AP モード、固定）として確認する。
 3. **機器の設定文書の「未確認」を埋める**: [ER605](../../architecture/lld/network/omada-controller.md#er605ルーター)（p2 が LAN として動くか、上流が MAC で絞っていたか、採用後の値）、[SG2210P](../../architecture/lld/network/omada-controller.md#sg2210pスイッチ)（標準の設定でスイッチとして動いたか）、[Buffalo](../../architecture/lld/network/wsr-1800ax4p.md)（AP モードでの IP と入り方、SSID が残ったか）。変更履歴に 1 行ずつ足す。
-4. 切り分けの結果（SG2210P を疑ったかなど）と、実際の所要時間を、[移行計画](../roadmap/10-er605-sg2210p-migration-plan.md)に記録する。
+4. 切り分けの結果（SG2210P を疑ったかなど）と、実際の所要時間を、[移行計画](../roadmap/archive/er605-sg2210p-migration-plan.md)に記録する。
 
 ## 戻し方
 

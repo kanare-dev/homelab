@@ -1,31 +1,67 @@
 # roadmap
 
-このホームラボの今後の拡張計画。現行構成は `README.md` と `docs/architecture/` に書き、ここでは「これからやること」「見送ったこと」「終わったこと」を整理する。現行構成は、メモリを `24GB` に増設済みのホストを前提とする。
+このホームラボの、これからのことを置く場所である。今の構成は `README.md` と `docs/architecture/` に書き、ここには、まだ決めていないこと、目指していること、見送ったことを書く。置き方は [ADR-0047](../../adr/0047-roadmap-split-by-kind.md) で決めた。
 
-## 文書
+## 置き方
 
-| 番号 | 文書 | 内容 |
+ロードマップに入れるものは、寿命と粒度で 3 種類に分け、置き場所を変える。迷ったら、案の比較が要るかどうかで決める。案の比較が要らず、1 回の作業か 1 つの PR で終わるものはタスクにする。案の比較が要るものは提案にする。複数の提案やタスクを束ねる、長い期間の目標は構想にする。
+
+| 種類 | 置き場所 | 書くこと | 終わったら |
+| --- | --- | --- | --- |
+| タスク | [GitHub Issues](https://github.com/kanare-dev/homelab/issues) | 何をするかと、関係する提案・設計書へのリンク。本文は短くする | close する。閉じた Issue が、そのまま完了の記録になる |
+| 提案 | `proposals/<名前>.md` | 目的、案と比較、リスク、未確認の点。冒頭に状態を書く | 採用したら、設計書と ADR に移し、ファイルは `archive/` に移す。見送ったら、状態を「見送り」にし、理由と再検討の条件を書いて残す |
+| 構想 | `vision/<名前>.md` | 目的、目指す形、進める順序（Phase や段階）。細かい案は提案に分ける | すべて終わったら `archive/` に移す |
+
+提案の冒頭には、`**状態:**` の行を置き、次のどれかを書く。サービスカタログの「状況」と同じ語を使う。
+
+- 検討中: まだ決めていない。
+- 採用: 決めて、設計書と ADR に移した。移したら、ファイルを `archive/` に移す。
+- 見送り: 検討して、今は導入しないと決めた。理由と再検討の条件を書く。
+- 廃止: 導入したあとに外した。理由と再検討の条件を書く。
+
+`archive/` は、採用・完了した提案と構想の、検討の経緯を一時的に残す場所である。ADR や設計書から経緯へのリンクがあるうちは残し、リンクを ADR や設計書へ付け替えたら、ファイルを消す（最終的には空にする）。
+
+ファイル名には番号を付けない。種類はフォルダで、状態はファイルの冒頭で表す。新しいファイルを足したら、下の一覧と `docs/README.md` を更新する。
+
+検討中の案をここに書き、採用するまで設計書と ADR に書かない、という分け方は変わらない（[文書の運用](../../README.md#文書の運用)）。
+
+### 移行中のもの
+
+[未着手の項目](01-backlog.md)（`01-backlog.md`）は、旧い置き方の文書である。項目を、タスク（Issue）と提案に分け終えたら、消す。それまでは、新しい項目をここに足さない。
+
+## 構想
+
+| 文書 | 状態 | 内容 |
 | --- | --- | --- |
-| 01 | [未着手の項目](01-backlog.md) | 領域ごとの未着手の項目 |
-| 02 | [完了済みの項目](02-completed.md) | 完了した項目の一覧。詳細は設計書・ADR へのリンク |
-| 03 | [見送り中の項目](03-deferred.md) | 見送った理由と、再検討する条件 |
-| 04 | [Omada 導入・VLAN 化](04-network-omada-vlan.md) | 大型計画。ER605・SG2210P・AP、VLAN の段階とチェック項目 |
-| 05 | [GPU 搭載ゲーミング PC 兼ホームサーバー](05-gpu-pc.md) | 大型計画。目的、構成、Phase 1〜6 |
-| 06 | [ネットワーク通信の収集・可視化](06-network-traffic-analysis.md) | 大型計画。要件、Wi-Fi 端末の取得位置、Phase 1〜4 |
-| 07 | [DMZ と外部公開](07-dmz.md) | 大型計画。DMZ の VLAN、ハニーポット（Cowrie）、公開用 Web サーバー、外部公開の経路、Phase 1〜5 |
-| 08 | [OPNsense 導入](08-network-opnsense.md) | 大型計画。補助的な役割での検証から ER605 の後継へ。購入基準、Phase 1〜3 |
-| 09 | [ラックの導入と 3D プリントのマウント](09-rack.md) | 大型計画。10 インチラックに M70q・ER605・SG2210P を載せる。マウントの調達（3D プリントを業者に依頼、または Etsy で印刷済みの品を購入）、パッチパネル、移設、Phase 1〜5 |
-| 10 | [ER605・SG2210P の移行計画](10-er605-sg2210p-migration-plan.md) | 検討中。04 の段階 1〜3 の具体化。AS-IS / TO-BE の構成図、機器の設定、配線の付け替え、戻し方 |
-| 11 | [構成レビューの改善案](11-design-review-ideas.md) | 検討中の記録。ChatGPT による構成図のレビューから、取り入れられそうな改善案（通信許可マトリクス、管理アクセスの制限など）を、あとで採用できるようにまとめたもの |
-| 12 | [to-be の IP 割り当てと DHCP の見直し](12-ip-address-and-dhcp-review.md) | 採用済み（2026-11-05）。第 4 オクテットを役割ベースで振り直し、Management に緊急用 DHCP プールを置き、VLAN ごとに DHCP の範囲とリースを決めた。2026-11-09 に、VMID の規則、Servers の番号、緊急用プールの DNS を追加で決めた。検討の経緯と選択肢の記録（決定は [ADR-0025](../../adr/0025-address-octets-by-role.md)、[ADR-0026](../../adr/0026-vmid-from-vlan-and-octet.md)、[ADR-0027](../../adr/0027-servers-octet-bands-and-emergency-dns.md)） |
-| 13 | [管理系の VLAN10 化（段階 3b）の前提と未決事項](13-defer-management-vlan.md) | 段階 3 では管理系（Proxmox ホスト、`vm-omada`、ER605・SG2210P）を今の LAN に残すことを採用（2026-11-09、[ADR-0028](../../adr/0028-defer-management-vlan10.md)）。この文書は、検討中の段階 3b の前提と、ACL を絞る日の前に決める未決事項の記録（段階 3 の当日は ACL を全許可。[ADR-0029](../../adr/0029-stage3-acl-allow-all-then-tighten.md)） |
-| 14 | [syslog によるネットワーク機器のログ収集](14-syslog-collection.md) | 検討中。ER605・SG2210P などのログを `vm-monitoring` に集める。案 A（rsyslog）、B-1（Alloy + Loki）、B-2（Fluent Bit + Loki）と、実機で確かめる項目 |
-| 15 | [ホストの名前と DNS のレコード](15-host-names-and-dns-records.md) | 固定 IP のホストすべてに `<ホスト名>.lab.kanare.dev` の A レコードを付ける案は採用済み（2026-11-27、[ADR-0036](../../adr/0036-a-record-for-every-fixed-ip-host.md)。同日に適用）。ネットワーク機器の名前を、型番（`er605`）から役割と番号（`rtr01`）に変える案は採用済み（2026-11-27、[ADR-0035](../../adr/0035-network-device-names-by-role.md)。同日に適用） |
+| [Omada 導入・VLAN 化](vision/omada-vlan.md) | 進行中（段階 1〜3 は完了。段階 4 はこれから） | ER605・SG2210P・AP（EAP653）と VLAN の段階、チェック項目 |
+| [OPNsense 導入](vision/opnsense.md) | 未着手 | 補助的な役割での検証から ER605 の後継へ。購入基準、Phase 1〜3 |
+| [GPU 搭載ゲーミング PC 兼ホームサーバー](vision/gpu-pc.md) | 未着手 | 目的、構成、Phase 1〜6 |
+| [ネットワーク通信の収集・可視化](vision/network-traffic-analysis.md) | 未着手 | 要件、Wi-Fi 端末の取得位置、Phase 1〜4 |
+| [DMZ と外部公開](vision/dmz.md) | 未着手 | DMZ の VLAN、ハニーポット（Cowrie）、公開用 Web サーバー、外部公開の経路、Phase 1〜5 |
+| [ラックの導入と 3D プリントのマウント](vision/rack.md) | 未着手 | 10 インチラックに M70q・ER605・SG2210P を載せる。マウントの調達、パッチパネル、移設、Phase 1〜5 |
 
-## 運用
+## 提案
 
-- 小さな項目は、01 に書く。複数の段階にわたる大型の計画は、04 以降の番号を付けた別の文書にする。
-- 検討して見送った項目は、理由と、再検討する条件を、03 に残す。
-- 検討中の案は、このロードマップに書く。設計書と ADR には、採用を決めるまで書かない。採用したら、詳細を設計書と ADR に移す。手順は[文書の運用](../../README.md#文書の運用)に書いている。
-- 着手した項目は、詳細を設計書と ADR に移し、02 に 1 行だけ残す。
-- 新しい文書を追加するときは、04 以降の次の番号を付け、この表と `docs/README.md` を更新する。
+| 文書 | 状態 | 内容 |
+| --- | --- | --- |
+| [構成レビューの改善案](proposals/design-review-ideas.md) | 検討中 | 構成図のレビューから、取り入れられそうな改善案（通信許可マトリクス、管理アクセスの制限など） |
+| [管理系の VLAN10 化（段階 3b）](proposals/management-vlan10.md) | 一部が検討中（段階 3b は実施済み） | 段階 3b の前提と経緯、ACL を絞る日の前に決める未決事項 |
+| [syslog によるネットワーク機器のログ収集](proposals/syslog-collection.md) | 検討中 | ER605・SG2210P などのログを `vm-monitoring` に集める。案 A（rsyslog）、B-1（Alloy + Loki）、B-2（Fluent Bit + Loki） |
+| [uptime-kuma](proposals/uptime-kuma.md) | 見送り | 外形監視とステータスページ |
+| [Loki + Grafana Alloy](proposals/loki-alloy.md) | 見送り | 全ホストの journald と Docker のログの収集 |
+| [回線速度の定期測定（Speedtest）](proposals/speedtest.md) | 見送り | 回線の速度の定期測定 |
+| [Glances](proposals/glances.md) | 見送り | Homepage での VM ごとのバー表示 |
+| [Scanopy](proposals/scanopy.md) | 廃止 | ネットワークの探索とトポロジー図の自動作成 |
+| [AdGuard Home の exporter の他の候補](proposals/adguard-exporter-alternatives.md) | 見送り | 採用しなかった exporter と、再検討の条件 |
+| [Omada の exporter の他の候補](proposals/omada-exporter-alternatives.md) | 見送り | 採用しなかった exporter と、再検討の条件 |
+| [方針のない候補](proposals/minor-candidates.md) | 見送り | 理由や設計を詰めていない小さな候補（telegraf、Portainer、Packer など） |
+| [Debian（VM の OS）](proposals/debian-for-vms.md) | 見送り | VM の OS を Ubuntu から Debian に替える |
+
+## 過去の記録（archive）
+
+| 文書 | 内容 |
+| --- | --- |
+| [完了済みの項目](archive/completed.md) | 2026-11-30 までに完了した項目の一覧。これ以降の完了は、閉じた Issue と ADR で追う |
+| [ER605・SG2210P の移行計画](archive/er605-sg2210p-migration-plan.md) | Omada・VLAN 化の段階 1〜3 の具体的な計画と記録 |
+| [to-be の IP 割り当てと DHCP の見直し](archive/ip-address-and-dhcp-review.md) | 採用済み（[ADR-0025](../../adr/0025-address-octets-by-role.md)〜[ADR-0027](../../adr/0027-servers-octet-bands-and-emergency-dns.md)）。検討の経緯と選択肢 |
+| [ホストの名前と DNS のレコード](archive/host-names-and-dns-records.md) | 採用・適用済み（[ADR-0035](../../adr/0035-network-device-names-by-role.md)、[ADR-0036](../../adr/0036-a-record-for-every-fixed-ip-host.md)）。検討の経緯 |

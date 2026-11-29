@@ -38,4 +38,4 @@
 - 他に使う人がいて長時間止められなくなったとき、または建物の Wi-Fi が使えなくなったときは、戻す時刻を決める方式に戻す（この ADR を置き換える）。
 - 段階 3b（管理系の VLAN10 化）は、この ADR の対象外。管理系を動かすので、段階 3b の前に、改めて決める。
 
-詳細: [移行計画](../operations/roadmap/10-er605-sg2210p-migration-plan.md)の 3-E、[段階 3 の Runbook](../operations/runbooks/21-network-cutover-stage-3.md)
+詳細: [移行計画](../operations/roadmap/archive/er605-sg2210p-migration-plan.md)の 3-E、[段階 3 の Runbook](../operations/runbooks/21-network-cutover-stage-3.md)

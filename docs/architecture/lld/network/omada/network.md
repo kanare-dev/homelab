@@ -52,7 +52,7 @@ LAN のネットワークは、VLAN ごとに 1 つ作っている。すべて E
 
 ### SSID（未適用）
 
-段階 4（AP の EAP653 の導入。[ロードマップ 04](../../../../operations/roadmap/04-network-omada-vlan.md#段階-4-apeap)）で作る SSID である。名前と WPA モードは [ADR-0045](../../../../adr/0045-ssid-onda-transition-and-no-iot-isolation.md) で決めた。
+段階 4（AP の EAP653 の導入。[Omada・VLAN 化の構想](../../../../operations/roadmap/vision/omada-vlan.md#段階-4-apeap)）で作る SSID である。名前と WPA モードは [ADR-0045](../../../../adr/0045-ssid-onda-transition-and-no-iot-isolation.md) で決めた。
 
 画面の場所は、ネットワーク設定 > WLAN > SSID > SSID を追加（「新しいワイヤレスネットワークを作成」）である。2026-11-28 に、Claude がブラウザで画面を開き、下の項目があり、下の値を選べることを確かめた（保存はしていない。[ADR-0044](../../../../adr/0044-verify-parameters-on-screen-before-writing.md)）。SSID はサイトの設定なので、AP を採用する前に作れる。Open API のキーは、作ったあとに書き出して埋める。
 

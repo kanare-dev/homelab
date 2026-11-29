@@ -13,7 +13,7 @@
 - 全ホストの IP が、どうせ一斉に変わる。引き継いでも、覚え直す負担はほぼ減らない。
 - Management に DHCP が無いと、緊急時に Mac を直結するとき、固定 IP を手で振る必要がある。工場出荷時の機器の採用でも詰まる可能性がある（未確認）。
 
-検討の経緯と選択肢: [IP 割り当てと DHCP の見直し](../operations/roadmap/12-ip-address-and-dhcp-review.md)
+検討の経緯と選択肢: [IP 割り当てと DHCP の見直し](../operations/roadmap/archive/ip-address-and-dhcp-review.md)
 
 ## 決定
 
@@ -47,4 +47,4 @@
 - Management に、自動でアドレスを得られる口ができる。Management に出せるのは SG2210P の物理ポートだけなので、使わないポートは Management にしない。
 - 実機の確認で、緊急用プールが不要と分かったら、新しい ADR で外す。
 
-詳細: [第5章 ネットワーク](../architecture/hld/05-network.md)、[ER605・SG2210P の移行計画](../operations/roadmap/10-er605-sg2210p-migration-plan.md)
+詳細: [第5章 ネットワーク](../architecture/hld/05-network.md)、[ER605・SG2210P の移行計画](../operations/roadmap/archive/er605-sg2210p-migration-plan.md)

@@ -48,7 +48,7 @@
 | `960-deny-from-guests` | 拒否 | すべて | ネットワーク Guests | !ネットワーク Guests |
 | `970-deny-from-dmz` | 拒否 | すべて | ネットワーク DMZ | !ネットワーク DMZ |
 
-- すべてのルールで、ログは無効にしている。ログを使うには、サイトのリモートログ（syslog の送り先）が要る。末尾の拒否（`9xx`）だけログを有効にする案は、[ロードマップ 14](../../../../operations/roadmap/14-syslog-collection.md) で検討中である。
+- すべてのルールで、ログは無効にしている。ログを使うには、サイトのリモートログ（syslog の送り先）が要る。末尾の拒否（`9xx`）だけログを有効にする案は、[syslog 収集の提案](../../../../operations/roadmap/proposals/syslog-collection.md) で検討中である。
 - 戻りの通信（確立済み）は、ルールが無くても通る（2026-11-27 に確認。拒否を有効にした VLAN へ、許可した向きから SSH で入れた）。
 - Trusted → DMZ（Web・SSH）、Servers → DMZ（ログの取得）、Management → DMZ（管理用ポート）は、DMZ に何も置いていないので、作らない（今は末尾の拒否に当たる）。DMZ に機器を置くときに足す。
 - **確認済み（2026-11-27）**: プロトコルは、ICMP だけも、TCP と UDP の両方も選べる。送信元に IP グループ、宛先に IP-Port グループを選べる。

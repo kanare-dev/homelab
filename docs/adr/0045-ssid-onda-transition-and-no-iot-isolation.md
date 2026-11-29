@@ -27,7 +27,7 @@
    | `Onda-Lab` | 40 Lab | 未定 | 無線で繋ぐ検証機が出たときに作る |
 
 3. `Onda-IoT` では、ゲストネットワークを**無効**にする。IoT の中の端末どうしは分離しない。
-4. `Onda-Guest` でゲストネットワークを有効にするかは、段階 4 で実機で試してから決める。Guests の端末が `vm-infra` の DNS を引けるかを確かめる（検討中。[ロードマップ 04](../operations/roadmap/04-network-omada-vlan.md#段階-4-apeap)）。
+4. `Onda-Guest` でゲストネットワークを有効にするかは、段階 4 で実機で試してから決める。Guests の端末が `vm-infra` の DNS を引けるかを確かめる（検討中。[Omada・VLAN 化の構想](../operations/roadmap/vision/omada-vlan.md#段階-4-apeap)）。
 
 ## 理由
 
@@ -38,7 +38,7 @@
 ## 受け入れるリスク
 
 - IoT の中では、端末どうしが直接通信できる。同じ SSID の端末どうしの通信は AP の中で折り返し、ER605 を通らないので、ACL が効かない。IoT の機器のどれかが乗っ取られると、同じ IoT のほかの機器（テレビ、SwitchBot Hub 2、カメラ）に届く。今は 3 台で、どれも重要なデータを持たないので、受け入れる。
-- AP を採用したあとに、ゲストネットワークを有効にして DNS・Frigate・AirPlay が動くかを試す案と、EAP の ACL などで IoT の中の通信を絞る案を、検討中として[ロードマップ 04](../operations/roadmap/04-network-omada-vlan.md#段階-4-apeap) に残す。
+- AP を採用したあとに、ゲストネットワークを有効にして DNS・Frigate・AirPlay が動くかを試す案と、EAP の ACL などで IoT の中の通信を絞る案を、検討中として[Omada・VLAN 化の構想](../operations/roadmap/vision/omada-vlan.md#段階-4-apeap) に残す。
 
 ## 代替案
 
@@ -53,4 +53,4 @@
 - 段階 4 では、今 `Onda-Forte` に繋いでいる端末を、`Onda` に繋ぎ直す。`Onda` は Buffalo と同じパスフレーズにするので、`Onda` に繋いでいる端末は、そのまま移れる。
 - [第5章 ネットワーク](../architecture/hld/05-network.md#ssid-の命名規約)の表と、Omada のパラメーターシート（[ネットワーク](../architecture/lld/network/omada/network.md#wlan)）に、未適用の値として書いた。
 
-詳細: [ADR-0042](0042-ssid-names-by-vlan.md)、[ADR-0044](0044-verify-parameters-on-screen-before-writing.md)、[ロードマップ 04](../operations/roadmap/04-network-omada-vlan.md#段階-4-apeap)
+詳細: [ADR-0042](0042-ssid-names-by-vlan.md)、[ADR-0044](0044-verify-parameters-on-screen-before-writing.md)、[Omada・VLAN 化の構想](../operations/roadmap/vision/omada-vlan.md#段階-4-apeap)

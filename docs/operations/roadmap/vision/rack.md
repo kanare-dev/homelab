@@ -1,25 +1,25 @@
 # ラックの導入と 3D プリントのマウント
 
-[ロードマップ](README.md)の大型計画である。10 インチラックを買い、ThinkCentre M70q（Proxmox）、ER605、SG2210P を載せる。機器を固定するマウントは、3D プリントで作る。自宅に 3D プリンターはないので、印刷は業者に頼むか、Etsy で印刷済みの品を買う。ケーブルの整理には、パッチパネルを使う。ラックは、候補を選んだ段階で、まだ購入しておらず、着手もしていない。
+[ロードマップ](../README.md)の大型計画である。10 インチラックを買い、ThinkCentre M70q（Proxmox）、ER605、SG2210P を載せる。機器を固定するマウントは、3D プリントで作る。自宅に 3D プリンターはないので、印刷は業者に頼むか、Etsy で印刷済みの品を買う。ケーブルの整理には、パッチパネルを使う。ラックは、候補を選んだ段階で、まだ購入しておらず、着手もしていない。
 
 詳しい内容は `docs/architecture/lld/hardware/future/rack-10inch/` にある。この文書には、進める順序とチェック項目だけを書く。
 
 | 内容 | 参照先 |
 | --- | --- |
-| 採用したモデル、実機での報告、ライセンスの判断、ラックの候補と相性 | [10 インチラックマウント](../../architecture/lld/hardware/future/rack-10inch/README.md) |
-| 印刷業者の比較、選び方、素材・造形方式の注意点 | [印刷の依頼先と、素材・造形方式の注意点](../../architecture/lld/hardware/future/rack-10inch/printing-services.md) |
-| STL と出所（作者・ライセンス・SHA-256） | [models/](../../architecture/lld/hardware/future/rack-10inch/models/README.md) |
-| 機器の選定（SG2210P を選んだ理由と版数の注意） | [ER605・SG2210P の移行計画](10-er605-sg2210p-migration-plan.md) |
-| VM の停止・起動の順序 | [VM 自動起動・停止](../runbooks/01-vm-startup-shutdown.md) |
+| 採用したモデル、実機での報告、ライセンスの判断、ラックの候補と相性 | [10 インチラックマウント](../../../architecture/lld/hardware/future/rack-10inch/README.md) |
+| 印刷業者の比較、選び方、素材・造形方式の注意点 | [印刷の依頼先と、素材・造形方式の注意点](../../../architecture/lld/hardware/future/rack-10inch/printing-services.md) |
+| STL と出所（作者・ライセンス・SHA-256） | [models/](../../../architecture/lld/hardware/future/rack-10inch/models/README.md) |
+| 機器の選定（SG2210P を選んだ理由と版数の注意） | [ER605・SG2210P の移行計画](../archive/er605-sg2210p-migration-plan.md) |
+| VM の停止・起動の順序 | [VM 自動起動・停止](../../runbooks/01-vm-startup-shutdown.md) |
 
 ## 目的
 
-3 台（M70q、ER605、SG2210P）を 10 インチラックにまとめて、配線と置き場所を整える。引っ越しや模様替えのときに、持ち運びしやすい形にすることも目的である（[第5章 ネットワーク](../../architecture/hld/05-network.md)の「物理設置」の未決事項）。さらに、後から足す機器（OPNsense 用の PC、通信の受信用ホスト、NAS、UPS）の置き場所も確保しておく。
+3 台（M70q、ER605、SG2210P）を 10 インチラックにまとめて、配線と置き場所を整える。引っ越しや模様替えのときに、持ち運びしやすい形にすることも目的である（[第5章 ネットワーク](../../../architecture/hld/05-network.md)の「物理設置」の未決事項）。さらに、後から足す機器（OPNsense 用の PC、通信の受信用ホスト、NAS、UPS）の置き場所も確保しておく。
 
 ## 前提
 
 - 自宅に 3D プリンターはないので、印刷は業者に頼むか、Etsy で印刷済みの品を買う。
-- ER605 と SG2210P は、まだ購入していない。購入は、[Omada 導入・VLAN 化](04-network-omada-vlan.md)の段階 1〜2 で行う。ラックの導入は、これらの購入を待たずに、M70q から始められる。
+- ER605 と SG2210P は、まだ購入していない。購入は、[Omada 導入・VLAN 化](omada-vlan.md)の段階 1〜2 で行う。ラックの導入は、これらの購入を待たずに、M70q から始められる。
 - M70q は、Proxmox ホストとして稼働中である。ラックに移すには、全 VM を停止する必要がある。
 
 ## 基本方針
@@ -36,7 +36,7 @@
 
 ### Phase 1: 方式の決定とラックの購入
 
-- [ ] ラックの機種を決める。候補は DeskPi RackMate T1（8U、税込 21,999 円）。4U の T0 とも比べる（[候補と相性](../../architecture/lld/hardware/future/rack-10inch/README.md#ラックの候補)）
+- [ ] ラックの機種を決める。候補は DeskPi RackMate T1（8U、税込 21,999 円）。4U の T0 とも比べる（[候補と相性](../../../architecture/lld/hardware/future/rack-10inch/README.md#ラックの候補)）
 - [ ] ラックのネジの規格（M5 か #10-32）と付属品を確認する。足りないネジは別に買う
 - [ ] 電源の置き場所を決める（M70q、ER605、SG2210P は AC アダプター。ラックに電源タップ用の棚は無い）
 - [ ] ラックを購入する
@@ -52,17 +52,17 @@
 
 ### Phase 3: ER605 と SG2210P 用マウントの印刷
 
-- [ ] ER605 と SG2210P を購入する（[Omada 導入・VLAN 化](04-network-omada-vlan.md)の段階 1〜2）
+- [ ] ER605 と SG2210P を購入する（[Omada 導入・VLAN 化](omada-vlan.md)の段階 1〜2）
 - [ ] SG2210P の版数を確認する（Omada に対応する版か）
 - [ ] 機器の寸法を測り、モデルと合うか確認する
 - [ ] 注文する。Phase 2 の結果（素材、業者、公差）を反映する
 
 ### Phase 4: M70q のラックへの移設
 
-- [ ] バックアップを確認する（[バックアップと復旧](../runbooks/06-backup-restore.md)）
+- [ ] バックアップを確認する（[バックアップと復旧](../../runbooks/06-backup-restore.md)）
 - [ ] 作業の日を決める。**全 VM が止まり、家の DNS（`vm-infra`）も止まる**。作業中の名前解決をどうするかを決める
-- [ ] PVE ホストの 9.2 更新（[未着手の項目](01-backlog.md)）も、全 VM の停止を伴う。同じ日にまとめられるか検討する
-- [ ] VM を順序どおりに停止し（[VM 自動起動・停止](../runbooks/01-vm-startup-shutdown.md)）、M70q をラックに移す
+- [ ] PVE ホストの 9.2 更新（[未着手の項目](../01-backlog.md)）も、全 VM の停止を伴う。同じ日にまとめられるか検討する
+- [ ] VM を順序どおりに停止し（[VM 自動起動・停止](../../runbooks/01-vm-startup-shutdown.md)）、M70q をラックに移す
 - [ ] 起動し、全 VM とサービスが復旧したことを確認する（IP は変えない）
 
 ### Phase 5: 配線の整理と記録
@@ -73,7 +73,7 @@
 - [ ] 通気を確認する（ラックの後ろに 10 cm 程度の空間、M70q の発熱）
 - [ ] 設計書・構成図を更新する（物理設置の未決事項を決定に変える。必要なら ADR に残す）
 - [ ] 使った業者、素材、金額、合わなかった点を `docs/architecture/lld/hardware/future/rack-10inch/` に記録する
-- [ ] 完了したら [02-completed.md](02-completed.md) に一行残し、01 の項目を消す
+- [ ] 完了したら、この文書を `archive/` に移し、関係する Issue を閉じる
 
 ## 費用の目安
 
@@ -90,6 +90,6 @@
 
 ## 関連する検討
 
-- ER605 と SG2210P の導入（[Omada 導入・VLAN 化](04-network-omada-vlan.md)）に合わせて、ラックのマウントも、機器を購入するときに進める。
-- PVE ホストの更新（[未着手の項目](01-backlog.md)）は、全 VM を停止する必要があるので、移設と同じ日にまとめられるかを検討する。
-- 後から足す機器の置き場所は、8U の空きに確保する。対象は、OPNsense（[OPNsense 導入](08-network-opnsense.md)）、通信の受信用ホスト（[ネットワーク通信の収集・可視化](06-network-traffic-analysis.md)）、NAS、UPS である。
+- ER605 と SG2210P の導入（[Omada 導入・VLAN 化](omada-vlan.md)）に合わせて、ラックのマウントも、機器を購入するときに進める。
+- PVE ホストの更新（[未着手の項目](../01-backlog.md)）は、全 VM を停止する必要があるので、移設と同じ日にまとめられるかを検討する。
+- 後から足す機器の置き場所は、8U の空きに確保する。対象は、OPNsense（[OPNsense 導入](opnsense.md)）、通信の受信用ホスト（[ネットワーク通信の収集・可視化](network-traffic-analysis.md)）、NAS、UPS である。

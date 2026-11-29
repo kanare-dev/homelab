@@ -2,7 +2,7 @@
 
 [段階 3 の当日の作業](21-network-cutover-stage-3.md)の前に、**当日に初めて試すものをなくす**ためのリハーサル。計画の「3-A. 準備」のうち、実機で確かめる項目を、手順にした。**既存のホスト（Proxmox、VM、Wi-Fi の端末）は、動かさない。IP も付け替えない。**
 
-- 手順の根拠は[移行計画](../roadmap/10-er605-sg2210p-migration-plan.md)の「3-A. 準備」と「3-B. 設定の対応表」。結果は、計画の「3-A」のチェックボックスと、[段階 3 の Runbook](21-network-cutover-stage-3.md)に反映する。
+- 手順の根拠は[移行計画](../roadmap/archive/er605-sg2210p-migration-plan.md)の「3-A. 準備」と「3-B. 設定の対応表」。結果は、計画の「3-A」のチェックボックスと、[段階 3 の Runbook](21-network-cutover-stage-3.md)に反映する。
 - 秘密の値と、機器の MAC アドレスは、この文書に書かない（[シークレット](03-secrets.md)）。
 - メニューの名前は、Omada のバージョンで変わる。近い名前の項目を探す。
 - 各手順の「結果」には、日付と、実機で確かめた値を書く。
@@ -278,7 +278,7 @@ B が済んでいること。タイマー（B の 2）を仕掛けてから行�
 - SG2210P は SSH を受け付けない（ポート 22 が `Connection refused`）。
 - Omada Discovery Utility 5.2.4（機器に接続先の Inform URL を設定するツール）は、**Mac（arm64）では動かない**。Java 17（`openjdk@17`）では起動するが、同梱の JavaFX が Windows 用で、画面が出ない（`no suitable pipeline found`）。公式の対象は、Windows と Linux（x86 64-bit、JRE 17）。
 
-**機器の接続先を直す手段は、まだ決まっていない**（検討中。案は[移行計画](../roadmap/10-er605-sg2210p-migration-plan.md)の「3-A」）。決まるまで、`vm-omada` の IP 変更は実施しない。
+**機器の接続先を直す手段は、まだ決まっていない**（検討中。案は[移行計画](../roadmap/archive/er605-sg2210p-migration-plan.md)の「3-A」）。決まるまで、`vm-omada` の IP 変更は実施しない。
 
 - [ ] 機器の接続先を直す手段を決める（上の事実と、移行計画の検討中の案から）
 - [ ] 実施する前に、次を決める: 方法（`vm-omada` の IP を一時的に変える、など）、失敗したときの復旧手順（接続先の再設定、リセットと再採用）、戻す時刻
@@ -316,7 +316,7 @@ B が済んでいること。タイマー（B の 2）を仕掛けてから行�
 
 ## リハーサルの後
 
-1. 結果を、[移行計画](../roadmap/10-er605-sg2210p-migration-plan.md)の「3-A」のチェックボックスと、「未確認・要判断の事項」に反映する。
+1. 結果を、[移行計画](../roadmap/archive/er605-sg2210p-migration-plan.md)の「3-A」のチェックボックスと、「未確認・要判断の事項」に反映する。
 2. [段階 3 の Runbook](21-network-cutover-stage-3.md)の、「要判断」（DHCP が配る DNS のタイミング）、手順 3（`vmbr0.10`）、手順 4（`vm-omada` の追従）を、結果に合わせて直す（この 2 つは、段階 3b に移した）。
 3. 終わった作業の、設定の変更を、各機器の設定の文書（`omada-controller.md`、`wsr-1800ax4p.md`、`proxmox-host.md`）の変更履歴に足す。
 4. **検証用の ACL（`rh-` の 7 件）を削除する。** ルール 4 の確認は済んでいる。本番のルールは、[設計書](../../architecture/lld/network/acl.md)の決まり（`1xx`、`9xx`）で、別に作る（`rh-901`、`rh-902` を名前を直して流用せず、作り直す）。

@@ -32,4 +32,4 @@
 - Debian を再検討する条件は、snap が実際の問題になったとき、VM のメモリが足りなくなって OS 本体の使用量が効いてきたとき、PVE ホストと揃えて運用を単純にしたくなったときである。
 - VM のバックアップ（`vzdump` など）を導入したら、その場更新も選べるようになる。
 
-詳細: [システム構成・環境](../architecture/hld/01-system.md)、[見送り中の項目](../operations/roadmap/03-deferred.md)
+詳細: [システム構成・環境](../architecture/hld/01-system.md)、[見送りの理由と再検討の条件](../operations/roadmap/proposals/debian-for-vms.md)

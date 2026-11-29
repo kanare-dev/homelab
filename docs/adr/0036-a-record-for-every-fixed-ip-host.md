@@ -7,7 +7,7 @@
 
 `lab.kanare.dev` のゾーン（CoreDNS）には、サービスの名前（`grafana`、`omada` など。Caddy を指す）と、ホストの名前（そのホストを直接指す）がある。ホストの名前は、`vm-infra`、`vm-monitoring`、`vm-apps`、`vm-code`、`pve01` にだけ付いていた。`vm-omada`、`vm-dev`、ルーター、スイッチ、AP には無く、名前を引けるホストと引けないホストが混ざっていた。`vm-dev` は、手動で起動する VM なので、レコードを置いていなかった。
 
-ネットワーク機器の名前を `rtr01`、`sw01`、`ap01` に決めたこと（[ADR-0035](0035-network-device-names-by-role.md)）を受けて、運用者は、ホストの名前の扱いを揃えることにした（[ロードマップ 15](../operations/roadmap/15-host-names-and-dns-records.md) の案 1）。
+ネットワーク機器の名前を `rtr01`、`sw01`、`ap01` に決めたこと（[ADR-0035](0035-network-device-names-by-role.md)）を受けて、運用者は、ホストの名前の扱いを揃えることにした（[ホスト名と DNS の検討記録](../operations/roadmap/archive/host-names-and-dns-records.md) の案 1）。
 
 ## 決定
 
@@ -35,4 +35,4 @@
 - 反映したら、このステータスを「採用」にする。
 - （追記 2026-11-27）`.dev` のドメインは、ブラウザに HSTS preload として登録されていて、`http://` で開いても `https://` に書き換えられる。HTTPS に応答しない機器（Buffalo の管理画面は HTTP だけ）は、ホスト名ではブラウザで開けないので、管理画面は IP で開く（例: `http://10.77.30.50`）。
 
-詳細: [DNS](../architecture/lld/network/dns.md)、[IP アドレス一覧](../architecture/lld/network/ip-addresses.md#fqdn-の宛先)、[ロードマップ 15](../operations/roadmap/15-host-names-and-dns-records.md)
+詳細: [DNS](../architecture/lld/network/dns.md)、[IP アドレス一覧](../architecture/lld/network/ip-addresses.md#fqdn-の宛先)、[ホスト名と DNS の検討記録](../operations/roadmap/archive/host-names-and-dns-records.md)

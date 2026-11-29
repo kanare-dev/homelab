@@ -2,7 +2,7 @@
 
 この文書は、homelab の IP アドレスを 1 か所にまとめた一覧である。アドレスの範囲、VLAN、ホスト、FQDN の宛先を示す。**IP アドレスについては、この文書が正である。**
 
-- 設計の理由は、[第5章 ネットワーク](../../hld/05-network.md)と ADR（[0015](../../../adr/0015-vlan-address-scheme-10-77.md)、[0022](../../../adr/0022-vlan-set-and-ids.md)、[0024](../../../adr/0024-dhcp-dns-single-no-fallback.md)、[0025](../../../adr/0025-address-octets-by-role.md)、[0026](../../../adr/0026-vmid-from-vlan-and-octet.md)、[0027](../../../adr/0027-servers-octet-bands-and-emergency-dns.md)）にある。移行の手順は、[移行計画](../../../operations/roadmap/10-er605-sg2210p-migration-plan.md)。
+- 設計の理由は、[第5章 ネットワーク](../../hld/05-network.md)と ADR（[0015](../../../adr/0015-vlan-address-scheme-10-77.md)、[0022](../../../adr/0022-vlan-set-and-ids.md)、[0024](../../../adr/0024-dhcp-dns-single-no-fallback.md)、[0025](../../../adr/0025-address-octets-by-role.md)、[0026](../../../adr/0026-vmid-from-vlan-and-octet.md)、[0027](../../../adr/0027-servers-octet-bands-and-emergency-dns.md)）にある。移行の手順は、[移行計画](../../../operations/roadmap/archive/er605-sg2210p-migration-plan.md)。
 - 実際に設定している値は、VM の IP が `terraform/proxmox/terraform.tfvars`、ホストが `ansible/inventory/`、Caddy の転送先が `docker/compose/reverse-proxy/Caddyfile`、DNS のレコードが CoreDNS のゾーンにある（[更新のしかた](#更新のしかた)）。
 - 秘密の値と、機器の MAC アドレスは書かない。
 
@@ -24,7 +24,7 @@ VLAN の ID は、信頼度の高い順（内側から外側）に振る。外�
 | 40 | Lab | `10.77.40.0/24` | `.1` | `.100–.149` | 一時的な検証用 VM、開発環境（`vm-dev`） |
 | 50 | IoT | `10.77.50.0/24` | `.1` | `.100–.149` | テレビ（AirPlay / Google TV）などのデバイス |
 | 60 | Guests | `10.77.60.0/24` | `.1` | `.100–.199` | 来客の端末 |
-| 70 | DMZ | `10.77.70.0/24` | `.1` | なし（固定のみ） | ハニーポット、公開用の Web サーバー、`cloudflared`（[DMZ と外部公開](../../../operations/roadmap/07-dmz.md)）。VLAN は作成済みで、置くものは 07 の計画で追加する |
+| 70 | DMZ | `10.77.70.0/24` | `.1` | なし（固定のみ） | ハニーポット、公開用の Web サーバー、`cloudflared`（[DMZ と外部公開](../../../operations/roadmap/vision/dmz.md)）。VLAN は作成済みで、置くものは 07 の計画で追加する |
 | 999 | Blackhole | `10.77.99.0/24` | `.1` | なし | 使わないポートの native。どこにも繋がない |
 
 各 VLAN のゲートウェイは、ルーターの VLAN インターフェース（`.1`）。ルーター自身の管理アドレスは、Management の `10.77.10.1`。
@@ -60,7 +60,7 @@ Servers（`10.77.20.0/24`）の固定アドレス（`.10–.49`）は、役割�
 - Lab は、Terraform で固定 IP を振る VM（`vm-dev` など）と、手で立てる使い捨ての VM が混在する。前者は `.10–.49`、後者は DHCP の `.100–.149` に入れる。
 - Trusted の常用機は、DHCP 予約（`.50–.99`）で固定する。有線の PC（MacBook と仕事用の Windows）は、ディスプレイに内蔵されたドック（`dock01`）を通して繋ぐので、予約はドックに付ける。予約は MAC アドレスに付くため、ドックに挿した PC は、どれも同じ IP を使う（[ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)）。
 - Servers・DMZ は DHCP を配らない。DMZ に侵入した端末が自動でアドレスを得るのを避ける。
-- Management は、平時は使わない緊急用プール（`.240–.250`）だけを置く。Mac を直結する緊急の作業と、工場出荷時の機器の採用のため。工場出荷時の機器が DHCP の無い VLAN でどう振る舞うかを実機で確認できたら、外す（[ロードマップ](../../../operations/roadmap/12-ip-address-and-dhcp-review.md)）。Management に出せるのは SG2210P の物理ポートだけで、使わないポートは Management にしない。
+- Management は、平時は使わない緊急用プール（`.240–.250`）だけを置く。Mac を直結する緊急の作業と、工場出荷時の機器の採用のため。工場出荷時の機器が DHCP の無い VLAN でどう振る舞うかを実機で確認できたら、外す（[ロードマップ](../../../operations/roadmap/archive/ip-address-and-dhcp-review.md)）。Management に出せるのは SG2210P の物理ポートだけで、使わないポートは Management にしない。
 
 ## VMID
 

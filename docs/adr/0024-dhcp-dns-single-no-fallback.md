@@ -44,4 +44,4 @@ ER605 の DHCP が配る DNS は、`vm-infra`（段階 1 は `192.168.11.11`、V
   - 仕事用 PC の VPN の接続先が IP アドレスだと分かり、家の DNS が不要だと確認できた（この場合は、リスクが小さくなる）。
   - 別のホストを導入した（C を現実的にできる）。
 
-詳細: [第5章 ネットワーク](../architecture/hld/05-network.md)、[ER605・SG2210P の移行計画](../operations/roadmap/10-er605-sg2210p-migration-plan.md)、[障害時切り分け](../operations/runbooks/11-troubleshooting.md)
+詳細: [第5章 ネットワーク](../architecture/hld/05-network.md)、[ER605・SG2210P の移行計画](../operations/roadmap/archive/er605-sg2210p-migration-plan.md)、[障害時切り分け](../operations/runbooks/11-troubleshooting.md)

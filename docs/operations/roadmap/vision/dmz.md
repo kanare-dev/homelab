@@ -1,6 +1,6 @@
 # DMZ と外部公開（ハニーポット・Web サーバー）
 
-[ロードマップ](README.md)の大型計画で、まだ着手していない。外部に触れるものを置くための DMZ の VLAN を作り、そこにハニーポットや公開用の Web サーバーを置く。ハニーポットでは、外部からの攻撃（狙われるポート、ログインの試行、実行されるコマンド）を、実際のデータで観察する。この計画を通して、ネットワーク、セキュリティ、可観測性を合わせて学ぶ。方式を決めて導入に進むときは、設計書（`docs/architecture/`）と構成図を更新し、ADR を追加する。この 3 つは、同じ変更で行う。
+[ロードマップ](../README.md)の大型計画で、まだ着手していない。外部に触れるものを置くための DMZ の VLAN を作り、そこにハニーポットや公開用の Web サーバーを置く。ハニーポットでは、外部からの攻撃（狙われるポート、ログインの試行、実行されるコマンド）を、実際のデータで観察する。この計画を通して、ネットワーク、セキュリティ、可観測性を合わせて学ぶ。方式を決めて導入に進むときは、設計書（`docs/architecture/`）と構成図を更新し、ADR を追加する。この 3 つは、同じ変更で行う。
 
 ## 目的
 
@@ -16,10 +16,10 @@
 
 ## 前提
 
-- 進める順序は、(1) ER605 と SG2210P を導入する（Omada の段階 1〜2）、(2) VLAN 化する（段階 3）、(3) DMZ と Cowrie を検証する（Phase 1〜3。追加のハードは不要）、(4) [ネットワーク通信の収集・可視化](06-network-traffic-analysis.md)の受信用ホストの購入を判断する。DMZ 専用の機器への移行や VPS の利用は、外部公開（Phase 4）の前に決める
-- [Omada 導入・VLAN 化](04-network-omada-vlan.md)の段階 3 まで（ER605、SG2210P、VLAN の切り替え）を終える
-- DMZ は VLAN70（`10.77.70.0/24`）。[第5章 ネットワーク](../../architecture/hld/05-network.md)と [ADR 0022](../../adr/0022-vlan-set-and-ids.md) に反映済み。VLAN とルールは段階 3 で作り、置くものはこの計画で追加する
-- コントローラーモードの ACL で LAN→LAN を制限できることを実機で確認する（公式 FAQ では可能。[第5章 ネットワーク](../../architecture/hld/05-network.md)の未決事項）。DMZ → 内部の遮断はこれに依存する。使えない場合は、スイッチの ACL などの代替を先に決める
+- 進める順序は、(1) ER605 と SG2210P を導入する（Omada の段階 1〜2）、(2) VLAN 化する（段階 3）、(3) DMZ と Cowrie を検証する（Phase 1〜3。追加のハードは不要）、(4) [ネットワーク通信の収集・可視化](network-traffic-analysis.md)の受信用ホストの購入を判断する。DMZ 専用の機器への移行や VPS の利用は、外部公開（Phase 4）の前に決める
+- [Omada 導入・VLAN 化](omada-vlan.md)の段階 3 まで（ER605、SG2210P、VLAN の切り替え）を終える
+- DMZ は VLAN70（`10.77.70.0/24`）。[第5章 ネットワーク](../../../architecture/hld/05-network.md)と [ADR 0022](../../../adr/0022-vlan-set-and-ids.md) に反映済み。VLAN とルールは段階 3 で作り、置くものはこの計画で追加する
+- コントローラーモードの ACL で LAN→LAN を制限できることを実機で確認する（公式 FAQ では可能。[第5章 ネットワーク](../../../architecture/hld/05-network.md)の未決事項）。DMZ → 内部の遮断はこれに依存する。使えない場合は、スイッチの ACL などの代替を先に決める
 - 管理画面の外部到達（Caddy 経由）は、公開するものを置く前（Phase 4 の前）に、Tailscale の ACL で整理する（VLAN 設計の未決事項）
 - 現在は二重 NAT 環境で、外からポート開放ができない（VLAN 設計の前提）。外部公開は、次の「外部に公開する経路」のいずれかで行う
 
@@ -29,7 +29,7 @@
 
 | 対象 | 経路 | 内容 | 論点 |
 | --- | --- | --- | --- |
-| Web サーバー（HTTP / HTTPS） | Cloudflare Tunnel | DMZ の `cloudflared` が Cloudflare へ外向きに接続する。ポート開放も公開 IP も要らず、引っ越し後も変わらない | [ADR 0005](../../adr/0005-tailscale-only-remote-access.md) を見直す（新しい ADR を追加し、古い方を「置き換え済み」にする）。独自ドメインと Cloudflare の設定。`cloudflared` の外向きの通信の許可 |
+| Web サーバー（HTTP / HTTPS） | Cloudflare Tunnel | DMZ の `cloudflared` が Cloudflare へ外向きに接続する。ポート開放も公開 IP も要らず、引っ越し後も変わらない | [ADR 0005](../../../adr/0005-tailscale-only-remote-access.md) を見直す（新しい ADR を追加し、古い方を「置き換え済み」にする）。独自ドメインと Cloudflare の設定。`cloudflared` の外向きの通信の許可 |
 | ハニーポット（SSH など生の TCP） | VPS 上に置く | VPS の公開 IP で受け、ログだけ自宅の Loki へ送る | 最も安全。DMZ の学習にはならないので、自宅の DMZ での検証（Phase 1〜3）と併用する |
 | ハニーポット（SSH など生の TCP） | VPS からトンネルで自宅の DMZ へ転送 | VPS の公開 IP で受け、WireGuard や Tailscale で自宅の Cowrie に転送する。接続は自宅から外向きに張る | 攻撃が家まで届く。DMZ → 内部の遮断が確実なことが前提。VPS の IP が踏み台にされないか確認する |
 | ハニーポット（HTTP 系） | Cloudflare Tunnel | Web 向けのハニーポット（Snare / Tanner など）を DMZ に置き、`cloudflared` 経由で受ける。**VPS が要らない**。生の TCP（SSH など）は受けられない | Cloudflare 側のボット対策で攻撃の一部が弾かれ、見える量が減る。ハニーポットを通す運用が規約上問題ないか確認する。攻撃を受けるのは家の機器になる |
@@ -78,7 +78,7 @@ Tailscale Funnel や Cloudflare Tunnel は、不特定多数の生の TCP を受
 Cowrie → Alloy / Vector など（収集・正規化） → Loki（保存・検索） → Grafana（ダッシュボード・アラート）
 ```
 
-見る項目: 攻撃試行数の時系列、送信元 IP、ユーザー名・パスワードの試行傾向、実行されたコマンド。既存の Grafana（`vm-monitoring`）に統合し、[ネットワーク通信の収集・可視化](06-network-traffic-analysis.md)とは別のデータソースとして並べる。
+見る項目: 攻撃試行数の時系列、送信元 IP、ユーザー名・パスワードの試行傾向、実行されたコマンド。既存の Grafana（`vm-monitoring`）に統合し、[ネットワーク通信の収集・可視化](network-traffic-analysis.md)とは別のデータソースとして並べる。
 
 ## 注意点
 
@@ -90,9 +90,9 @@ Cowrie → Alloy / Vector など（収集・正規化） → Loki（保存・検
 
 ## ホストが侵害されたときの影響（検討中）
 
-**状況**: 採用前の検討。採用したら、`docs/architecture/hld/02-reliability.md` などの設計書に移し、必要なら ADR を追加する（[文書の運用](../../README.md#文書の運用)）。
+**状況**: 採用前の検討。採用したら、`docs/architecture/hld/02-reliability.md` などの設計書に移し、必要なら ADR を追加する（[文書の運用](../../../README.md#文書の運用)）。
 
-DMZ の VM から Proxmox ホストが侵害された場合（VM 脱出など）の影響範囲と、同じホストに置く間の緩和策。最終的にはホストを分ける（[ADR 0016](../../adr/0016-dmz-placement.md)）。
+DMZ の VM から Proxmox ホストが侵害された場合（VM 脱出など）の影響範囲と、同じホストに置く間の緩和策。最終的にはホストを分ける（[ADR 0016](../../../adr/0016-dmz-placement.md)）。
 
 ### 影響範囲
 
@@ -140,7 +140,7 @@ Mac やスマホのファイルは、ホストを通らないので直接は見�
 ### Phase 3: 可視化
 
 - [ ] Loki + Grafana で攻撃ログを可視化し、アラートを設定する
-- [ ] [監視](../../architecture/lld/platform/monitoring.md)の文書と「容量の上限設定」を更新する
+- [ ] [監視](../../../architecture/lld/platform/monitoring.md)の文書と「容量の上限設定」を更新する
 
 ### Phase 4: 外部に公開する
 
@@ -156,5 +156,5 @@ Mac やスマホのファイルは、ホストを通らないので直接は見�
 
 ## 関連する検討
 
-- DMZ の通信は、[ネットワーク通信の収集・可視化](06-network-traffic-analysis.md)の対象に含めるかを、06 の Phase 2 で決める
-- Cloudflare Tunnel と Split-Horizon DNS の着手条件（[未着手の項目](01-backlog.md)）は、公開用の Web サーバーを置くときに見直す
+- DMZ の通信は、[ネットワーク通信の収集・可視化](network-traffic-analysis.md)の対象に含めるかを、06 の Phase 2 で決める
+- Cloudflare Tunnel と Split-Horizon DNS の着手条件（[未着手の項目](../01-backlog.md)）は、公開用の Web サーバーを置くときに見直す

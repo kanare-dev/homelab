@@ -34,7 +34,7 @@
 | 導入済み | 現行構成で稼働している | [システム構成・環境](architecture/hld/01-system.md) |
 | 計画中 | 導入を決めて、ロードマップに載せている | [未着手の項目](operations/roadmap/01-backlog.md)、大型計画 |
 | 検討中 | 導入するか、条件が整ったら着手するかを検討している | [ロードマップ](operations/roadmap/README.md)、[ADR](adr/README.md) |
-| 見送り | 検討して導入しないと決めた | [見送り中の項目](operations/roadmap/03-deferred.md)、[ADR](adr/README.md) |
+| 見送り | 検討して導入しないと決めた | [ロードマップの提案](operations/roadmap/README.md#提案)、[ADR](adr/README.md) |
 | 廃止 | 導入して使っていたが、のちに外した | 外した理由を [ADR](adr/README.md) か[障害記録](operations/incidents/README.md)に残す |
 | 未検討 | 候補として挙げただけで、判断していない | — |
 
@@ -42,7 +42,7 @@
 
 - 構成や判断を変えたら、同じ変更で「状況」を更新する。会話に出たサービスは、導入するか決めていなくても「未検討」で行を追加する
 - 状況は、おおむね 未検討 → 検討中 → 計画中 → 導入済み → 廃止 の順に進む。見送りは、どの段階からでも決められる
-- 見送り・廃止にしたら、理由と再検討する条件を [見送り中の項目](operations/roadmap/03-deferred.md) か ADR に書き、「根拠・備考」からリンクする
+- 見送り・廃止にしたら、理由と再検討する条件を、[ロードマップの提案](operations/roadmap/README.md#提案)（状態を「見送り」にする）か ADR に書き、「根拠・備考」からリンクする
 - 計画中・検討中・導入済みの行は、「根拠・備考」から設計書・ロードマップ・ADR へリンクする
 - 同じ役割のツールが複数あるときは、末尾の「役割別の採用状況」も更新する
 
@@ -118,14 +118,14 @@
 
 | 状況 | ツール | 説明 | 根拠・備考 |
 | --- | --- | --- | --- |
-| 見送り | Packer | マルチクラウド対応 VM イメージビルダー | [見送り中の項目](operations/roadmap/03-deferred.md#方針のない候補) |
+| 見送り | Packer | マルチクラウド対応 VM イメージビルダー | [見送りの理由と再検討の条件](operations/roadmap/proposals/minor-candidates.md) |
 | 導入済み | cloud-init | クラウド / VM 初回起動時の初期化 | [システム構成・環境](architecture/hld/01-system.md) |
 
 ### 2.8 コンテナ管理
 
 | 状況 | ツール | 説明 | 根拠・備考 |
 | --- | --- | --- | --- |
-| 見送り | portainer/portainer-ce | Docker / Kubernetes 管理 UI | [見送り中の項目](operations/roadmap/03-deferred.md#方針のない候補) |
+| 見送り | portainer/portainer-ce | Docker / Kubernetes 管理 UI | [見送りの理由と再検討の条件](operations/roadmap/proposals/minor-candidates.md) |
 | 未検討 | containerrr/watchtower | コンテナイメージの自動更新 | — |
 | 未検討 | amir20/dozzle | Docker コンテナのログをブラウザでリアルタイム表示 | — |
 
@@ -136,7 +136,7 @@
 | 状況 | ツール | 説明 | 根拠・備考 |
 | --- | --- | --- | --- |
 | 導入済み | Ubuntu | Debian 系 Linux ディストリビューション。VM は 24.04 LTS | [ADR 0021](adr/0021-ubuntu-lts-for-vms.md)、[システム構成・環境](architecture/hld/01-system.md) |
-| 見送り | Debian | 汎用 Linux ディストリビューション。PVE ホストは Debian 13 ベース | [ADR 0021](adr/0021-ubuntu-lts-for-vms.md)、[見送り中の項目](operations/roadmap/03-deferred.md) |
+| 見送り | Debian | 汎用 Linux ディストリビューション。PVE ホストは Debian 13 ベース | [ADR 0021](adr/0021-ubuntu-lts-for-vms.md)、[見送りの理由と再検討の条件](operations/roadmap/proposals/debian-for-vms.md) |
 | 未検討 | Arch | ロールリリース型 Linux ディストリビューション | — |
 | 未検討 | openSUSE | SUSE 系 Linux ディストリビューション | — |
 
@@ -148,7 +148,7 @@
 
 | 状況 | ツール | 説明 | 根拠・備考 |
 | --- | --- | --- | --- |
-| 計画中 | OPNSense | オープンソースファイアウォール・ルーター | [OPNsense 導入](operations/roadmap/08-network-opnsense.md) |
+| 計画中 | OPNSense | オープンソースファイアウォール・ルーター | [OPNsense 導入](operations/roadmap/vision/opnsense.md) |
 | 未検討 | pfSense | オープンソースファイアウォール・ルーター | — |
 | 未検討 | FRITZ!Box（fritz.box） | AVM 製ルーター（管理画面は `fritz.box`） | — |
 
@@ -188,13 +188,13 @@
 | 状況 | ツール | 説明 | 根拠・備考 |
 | --- | --- | --- | --- |
 | 未検討 | Ubiquiti UniFi | ネットワーク機器・管理プラットフォーム | — |
-| 計画中 | TP-Link Omada | ネットワーク機器・管理プラットフォーム | [Omada 導入・VLAN 化](operations/roadmap/04-network-omada-vlan.md)。コントローラーは `vm-omada` で稼働中（2026-11-03、[システム構成・環境](architecture/hld/01-system.md)）。ER605・SG2210P の本設置はこれから（[移行計画](operations/roadmap/10-er605-sg2210p-migration-plan.md)） |
+| 計画中 | TP-Link Omada | ネットワーク機器・管理プラットフォーム | [Omada 導入・VLAN 化](operations/roadmap/vision/omada-vlan.md)。コントローラーは `vm-omada` で稼働中（2026-11-03、[システム構成・環境](architecture/hld/01-system.md)）。ER605・SG2210P の本設置はこれから（[移行計画](operations/roadmap/archive/er605-sg2210p-migration-plan.md)） |
 | 未検討 | terraform-provider-omada（コミュニティ製） | Omada の設定を Terraform で管理する | [バックログ](operations/roadmap/01-backlog.md)。対応範囲は未確認。公式のプロバイダーはない |
 | 導入済み | RCooLeR/omada_exporter（OmadaBridge） | Omada の機器・ポート・クライアント・WAN の状態を Prometheus に出し、Grafana で見る。v2.4.5 にダイジェストで固定（2026-11-27 に導入。コントローラー 6.3.0.111） | [ADR 0039](adr/0039-omada-metrics-via-omada-exporter.md)、[監視・アラート](architecture/lld/platform/monitoring.md#omada-の機器クライアントの状態) |
-| 見送り | charlie-haley/omada_exporter | Omada の exporter（ダッシュボード 16343、20854）。2024 年 8 月から更新が止まっている | [ADR 0039](adr/0039-omada-metrics-via-omada-exporter.md)、[見送り中の項目](operations/roadmap/03-deferred.md#omada-の-exporter-の他の候補) |
+| 見送り | charlie-haley/omada_exporter | Omada の exporter（ダッシュボード 16343、20854）。2024 年 8 月から更新が止まっている | [ADR 0039](adr/0039-omada-metrics-via-omada-exporter.md)、[見送りの理由と再検討の条件](operations/roadmap/proposals/omada-exporter-alternatives.md) |
 | 検討中 | Omada Cloud | Omada コントローラーをクラウド経由で開く機能 | 2026-11-03 から有効にして試用中。最終的に無効にするかもしれない（[検討中の項目](operations/roadmap/01-backlog.md)） |
 | 未検討 | LibreNMS | ネットワーク監視 (SNMP) | — |
-| 廃止 | Scanopy | ネットワーク探索・トポロジー図の自動作成 | [見送り中の項目](operations/roadmap/03-deferred.md#scanopyネットワーク探索トポロジー図) |
+| 廃止 | Scanopy | ネットワーク探索・トポロジー図の自動作成 | [見送りの理由と再検討の条件](operations/roadmap/proposals/scanopy.md) |
 | 未検討 | nmap | ネットワーク・ポートのスキャン | — |
 | 未検討 | NetAlertX | ネットワーク上の端末の検出と新規端末の通知 | — |
 | 未検討 | netbox-community/netbox | IPAM / DCIM（IP アドレス・機器の台帳） | — |
@@ -234,7 +234,7 @@
 | --- | --- | --- | --- |
 | 未検討 | postgres/postgres | リレーショナルデータベース | — |
 | 未検討 | clickhouse/clickhouse-server | 列指向分析用 DB | — |
-| 見送り | influxdata/influxdb | 時系列データベース | [見送り中の項目](operations/roadmap/03-deferred.md#方針のない候補) |
+| 見送り | influxdata/influxdb | 時系列データベース | [見送りの理由と再検討の条件](operations/roadmap/proposals/minor-candidates.md) |
 
 ---
 
@@ -247,22 +247,22 @@
 | 導入済み | prom/node-exporter | Prometheus 用ホストメトリクス | [監視・アラート](architecture/lld/platform/monitoring.md) |
 | 導入済み | prom/blackbox-exporter | Blackbox プローブ（HTTP/HTTPS/DNS/TCP 等） | [監視・アラート](architecture/lld/platform/monitoring.md) |
 | 導入済み | henrywhitaker3/adguard-exporter | AdGuard Home の統計（クエリ数、ブロック率、上流の応答時間）を Prometheus に出す。v1.2.3 にダイジェストで固定（2026-11-27 に導入） | [ADR 0038](adr/0038-adguard-stats-via-adguard-exporter.md)、[監視・アラート](architecture/lld/platform/monitoring.md#adguard-home-の統計) |
-| 見送り | JonanekDev/AdGuardHome-Exporter | AdGuard Home の exporter（ダッシュボード 24520）。リリースが無く、利用者が少ない | [ADR 0038](adr/0038-adguard-stats-via-adguard-exporter.md)、[見送り中の項目](operations/roadmap/03-deferred.md#adguard-home-の-exporter-の他の候補) |
-| 見送り | ebrianne/adguard-exporter | AdGuard Home の古い exporter（ダッシュボード 13330、14038）。元のプロジェクトが無くなっている | [ADR 0038](adr/0038-adguard-stats-via-adguard-exporter.md)、[見送り中の項目](operations/roadmap/03-deferred.md#adguard-home-の-exporter-の他の候補) |
+| 見送り | JonanekDev/AdGuardHome-Exporter | AdGuard Home の exporter（ダッシュボード 24520）。リリースが無く、利用者が少ない | [ADR 0038](adr/0038-adguard-stats-via-adguard-exporter.md)、[見送りの理由と再検討の条件](operations/roadmap/proposals/adguard-exporter-alternatives.md) |
+| 見送り | ebrianne/adguard-exporter | AdGuard Home の古い exporter（ダッシュボード 13330、14038）。元のプロジェクトが無くなっている | [ADR 0038](adr/0038-adguard-stats-via-adguard-exporter.md)、[見送りの理由と再検討の条件](operations/roadmap/proposals/adguard-exporter-alternatives.md) |
 | 導入済み | grafana/grafana | ダッシュボード・可視化 | [監視・アラート](architecture/lld/platform/monitoring.md) |
-| 検討中 | grafana/loki | ログ集約・検索。ネットワーク機器の syslog 用に検討中。全ホストのログ集約は見送り | [syslog 収集](operations/roadmap/14-syslog-collection.md)、[見送り中の項目](operations/roadmap/03-deferred.md#loki--grafana-alloyログ収集基盤) |
-| 検討中 | grafana/alloy | syslog の受信と Loki への転送（案 B-1）。promtail の後継 | [syslog 収集](operations/roadmap/14-syslog-collection.md) |
-| 検討中 | fluent/fluent-bit | syslog の受信と Loki への転送（案 B-2。Alloy が RFC3164 に対応しない場合の代替） | [syslog 収集](operations/roadmap/14-syslog-collection.md) |
-| 検討中 | rsyslog | syslog の受信とファイル保存（案 A。Loki の負担が大きい場合の代替） | [syslog 収集](operations/roadmap/14-syslog-collection.md) |
-| 見送り | grafana/promtail | Loki 用ログ収集エージェント | [見送り中の項目](operations/roadmap/03-deferred.md#loki--grafana-alloyログ収集基盤) |
-| 見送り | influxdata/telegraf | メトリクス・ログ収集エージェント | [見送り中の項目](operations/roadmap/03-deferred.md#方針のない候補) |
-| 見送り | louislam/uptime-kuma | サービス稼働監視・ステータスページ | [見送り中の項目](operations/roadmap/03-deferred.md#uptime-kuma) |
+| 検討中 | grafana/loki | ログ集約・検索。ネットワーク機器の syslog 用に検討中。全ホストのログ集約は見送り | [syslog 収集](operations/roadmap/proposals/syslog-collection.md)、[見送りの理由と再検討の条件](operations/roadmap/proposals/loki-alloy.md) |
+| 検討中 | grafana/alloy | syslog の受信と Loki への転送（案 B-1）。promtail の後継 | [syslog 収集](operations/roadmap/proposals/syslog-collection.md) |
+| 検討中 | fluent/fluent-bit | syslog の受信と Loki への転送（案 B-2。Alloy が RFC3164 に対応しない場合の代替） | [syslog 収集](operations/roadmap/proposals/syslog-collection.md) |
+| 検討中 | rsyslog | syslog の受信とファイル保存（案 A。Loki の負担が大きい場合の代替） | [syslog 収集](operations/roadmap/proposals/syslog-collection.md) |
+| 見送り | grafana/promtail | Loki 用ログ収集エージェント | [見送りの理由と再検討の条件](operations/roadmap/proposals/loki-alloy.md) |
+| 見送り | influxdata/telegraf | メトリクス・ログ収集エージェント | [見送りの理由と再検討の条件](operations/roadmap/proposals/minor-candidates.md) |
+| 見送り | louislam/uptime-kuma | サービス稼働監視・ステータスページ | [見送りの理由と再検討の条件](operations/roadmap/proposals/uptime-kuma.md) |
 | 未検討 | binwiederhier/ntfy | セルフホストのプッシュ通知（Alertmanager・n8n の通知先） | — |
 | 未検討 | gotify/server | セルフホストのプッシュ通知 | — |
 | 未検討 | prometheus-community/smartctl_exporter | ディスクの SMART 情報を Prometheus に出す | — |
 | 未検討 | allinurl/goaccess | Web サーバーのアクセスログのリアルタイム解析（Caddy / nginx のログ向け） | — |
 | 未検討 | AnalogJ/scrutiny | ディスクの SMART 情報の Web ダッシュボード・故障予兆の検知 | — |
-| 見送り | miguelndecarvalho/speedtest-exporter | インターネット回線速度の定期測定（Ookla Speedtest CLI）を Prometheus に出す。scrape のたびに回線を使い切り、時間帯を指定できない | [見送り中の項目](operations/roadmap/03-deferred.md#回線速度の定期測定speedtest) |
+| 見送り | miguelndecarvalho/speedtest-exporter | インターネット回線速度の定期測定（Ookla Speedtest CLI）を Prometheus に出す。scrape のたびに回線を使い切り、時間帯を指定できない | [見送りの理由と再検討の条件](operations/roadmap/proposals/speedtest.md) |
 | 未検討 | iperf3_exporter | iperf3 で LAN 内の速度を測り Prometheus に出す（回線速度の監視の LAN 拡張用） | [家庭内 LAN への拡張](architecture/lld/platform/monitoring.md#家庭内-lan-への拡張未実装) |
 | 未検討 | gnmyt/myspeed | インターネット回線速度の定期測定・履歴表示（Prometheus・Alertmanager に載らない） | — |
 | 未検討 | librespeed/speedtest | セルフホストの回線速度テスト（LAN 内の速度測定にも使える） | — |
@@ -276,7 +276,7 @@
 | 導入済み | Slack | Alertmanager の通知先（SaaS） | [監視・アラート](architecture/lld/platform/monitoring.md) |
 | 導入済み | healthchecks.io | 外部 Heartbeat（Alertmanager の Watchdog が途絶えたら通知。SaaS） | [ADR 0010](adr/0010-external-heartbeat.md) |
 | 未検討 | linuxserver/tautulli | Plex 利用状況監視 | — |
-| 見送り | nicolargo/glances | システムリソース監視（CPU・メモリ・ディスク・ネットワーク） | [見送り中の項目](operations/roadmap/03-deferred.md#glanceshomepage-の-vm-別バー表示) |
+| 見送り | nicolargo/glances | システムリソース監視（CPU・メモリ・ディスク・ネットワーク） | [見送りの理由と再検討の条件](operations/roadmap/proposals/glances.md) |
 | 未検討 | netdata/netdata | リアルタイムのシステム監視 | — |
 
 ---
@@ -444,7 +444,7 @@
 | 未検討 | searxng/searxng | プライバシー重視のメタ検索エンジン（SearX の後継） | — |
 | 未検討 | sysadminsmedia/homebox | 家庭用の物品・備品の在庫管理 | — |
 | 未検討 | pterodactyl/panel | ゲームサーバーの管理パネル | — |
-| 未検討 | AWS（EC2 / Lightsail） | クラウドの VPS。ハニーポットの受け口（VPS からトンネルで自宅の DMZ へ転送）や外部監視の候補。利用規約でハニーポットが許されるかを確認する（[DMZ と外部公開](operations/roadmap/07-dmz.md)） | — |
+| 未検討 | AWS（EC2 / Lightsail） | クラウドの VPS。ハニーポットの受け口（VPS からトンネルで自宅の DMZ へ転送）や外部監視の候補。利用規約でハニーポットが許されるかを確認する（[DMZ と外部公開](operations/roadmap/vision/dmz.md)） | — |
 | 未検討 | Oracle Cloud Always Free | Oracle Cloud の無料枠 VPS（外部監視の案 C など、外部ホストの候補。[監視・アラート](architecture/lld/platform/monitoring.md)） | — |
 | 未検討 | AltServer | AltStore 用 AltServer（iOS サイドロード） | — |
 | 未検討 | AirMessage | iMessage を Android で利用 | — |
@@ -455,15 +455,15 @@
 
 | 状況 | ツール | 説明 | 根拠・備考 |
 | --- | --- | --- | --- |
-| 計画中 | ntopng/ntopng | フロー・パケットの可視化（端末ごとのアクセス先、通信量） | [通信の収集・可視化](operations/roadmap/06-network-traffic-analysis.md) |
-| 計画中 | tcpdump | パケットキャプチャ | [通信の収集・可視化](operations/roadmap/06-network-traffic-analysis.md) |
-| 計画中 | tshark / Wireshark | パケットの詳細解析（tshark は CLI 版） | [通信の収集・可視化](operations/roadmap/06-network-traffic-analysis.md) |
-| 検討中 | Arkime | PCAP の保存と検索 | [通信の収集・可視化](operations/roadmap/06-network-traffic-analysis.md) |
-| 検討中 | Zeek | プロトコルごとの接続・DNS・TLS のログ生成 | [通信の収集・可視化](operations/roadmap/06-network-traffic-analysis.md) |
-| 検討中 | Suricata | IDS（不審な通信の検出） | [通信の収集・可視化](operations/roadmap/06-network-traffic-analysis.md) |
+| 計画中 | ntopng/ntopng | フロー・パケットの可視化（端末ごとのアクセス先、通信量） | [通信の収集・可視化](operations/roadmap/vision/network-traffic-analysis.md) |
+| 計画中 | tcpdump | パケットキャプチャ | [通信の収集・可視化](operations/roadmap/vision/network-traffic-analysis.md) |
+| 計画中 | tshark / Wireshark | パケットの詳細解析（tshark は CLI 版） | [通信の収集・可視化](operations/roadmap/vision/network-traffic-analysis.md) |
+| 検討中 | Arkime | PCAP の保存と検索 | [通信の収集・可視化](operations/roadmap/vision/network-traffic-analysis.md) |
+| 検討中 | Zeek | プロトコルごとの接続・DNS・TLS のログ生成 | [通信の収集・可視化](operations/roadmap/vision/network-traffic-analysis.md) |
+| 検討中 | Suricata | IDS（不審な通信の検出） | [通信の収集・可視化](operations/roadmap/vision/network-traffic-analysis.md) |
 | 未検討 | Malcolm | Zeek・Suricata・Arkime などを統合した通信解析基盤 | — |
 
-根拠: [ネットワーク通信の収集・可視化](operations/roadmap/06-network-traffic-analysis.md)
+根拠: [ネットワーク通信の収集・可視化](operations/roadmap/vision/network-traffic-analysis.md)
 
 ---
 
@@ -471,13 +471,13 @@
 
 | 状況 | ツール | 説明 | 根拠・備考 |
 | --- | --- | --- | --- |
-| 計画中 | Cowrie | SSH / Telnet のハニーポット | [DMZ と外部公開](operations/roadmap/07-dmz.md) |
-| 検討中 | T-Pot | 複数のハニーポットを統合したプラットフォーム | [DMZ と外部公開](operations/roadmap/07-dmz.md) |
-| 検討中 | Dionaea | サービスへの攻撃とマルウェアを収集するハニーポット | [DMZ と外部公開](operations/roadmap/07-dmz.md) |
-| 未検討 | Snare / Tanner | Web アプリを模倣するハニーポット（HTTP 系の攻撃を記録） | [DMZ と外部公開](operations/roadmap/07-dmz.md) |
-| 未検討 | OpenCanary | 内部ネットワーク向けの検知用ハニーポット（触られたら通知） | [DMZ と外部公開](operations/roadmap/07-dmz.md) |
+| 計画中 | Cowrie | SSH / Telnet のハニーポット | [DMZ と外部公開](operations/roadmap/vision/dmz.md) |
+| 検討中 | T-Pot | 複数のハニーポットを統合したプラットフォーム | [DMZ と外部公開](operations/roadmap/vision/dmz.md) |
+| 検討中 | Dionaea | サービスへの攻撃とマルウェアを収集するハニーポット | [DMZ と外部公開](operations/roadmap/vision/dmz.md) |
+| 未検討 | Snare / Tanner | Web アプリを模倣するハニーポット（HTTP 系の攻撃を記録） | [DMZ と外部公開](operations/roadmap/vision/dmz.md) |
+| 未検討 | OpenCanary | 内部ネットワーク向けの検知用ハニーポット（触られたら通知） | [DMZ と外部公開](operations/roadmap/vision/dmz.md) |
 
-根拠: [DMZ と外部公開](operations/roadmap/07-dmz.md)
+根拠: [DMZ と外部公開](operations/roadmap/vision/dmz.md)
 
 ---
 

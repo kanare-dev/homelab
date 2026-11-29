@@ -47,7 +47,7 @@
 - 障害時の切り分けが、3層ぶん増える（[監視](../architecture/lld/platform/monitoring.md)の `dns-lab` と `dns-external` で層を分けて検知する）。
 - 次のいずれかになったら、再検討する（新しい ADR を追加して、この ADR を置き換える）。
   - 内部名が少なく、運用が重いと感じ、CoreDNS を DNS rewrite に畳みたくなった。
-  - [VLAN 化](../operations/roadmap/04-network-omada-vlan.md)や DMZ で、DNS の置き場所や参照先を変える必要が出た（DMZ の DNS は未決事項）。
+  - [VLAN 化](../operations/roadmap/vision/omada-vlan.md)や DMZ で、DNS の置き場所や参照先を変える必要が出た（DMZ の DNS は未決事項）。
   - Cloudflare Tunnel による外部公開で、Split-Horizon DNS が必要になった（[ADR 0005](0005-tailscale-only-remote-access.md)）。
   - `vm-infra` の単一障害点を解消するため、DNS を冗長化したくなった。
 
