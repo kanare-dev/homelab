@@ -1,6 +1,6 @@
 # 既定のネットワークを Management（VLAN10）に統合する
 
-**状態: 実施済み（2026-11-20）。** 当日の記録と、次にやるなら直す点は、末尾の「実施の記録（2026-11-20）」。 [ADR-0032](../../adr/0032-merge-default-network-into-management-vlan10.md) の実施の手順。既定のネットワーク（VLAN1、`10.77.1.0/24`。2026-11-19 の夜に、`192.168.11.0/24` から付け替えた）を、VLAN10（`10.77.10.1/24`）にして、別にある「Management」ネットワークと統合する。VLAN1 は使わなくなる。**ER605 の全面停止（約 30〜40 分）を伴う。** 今夜（2026-11-19）の ER605 の再採用（[管理系の VLAN10 化の提案](../roadmap/proposals/management-vlan10.md#er605-の再採用の手順と結果2026-11-19-に実施)）と同じ形の作業。
+**状態: 実施済み（2026-11-20）。** 当日の記録と、次にやるなら直す点は、末尾の「実施の記録（2026-11-20）」。 [ADR-0032](../../adr/0032-merge-default-network-into-management-vlan10.md) の実施の手順。既定のネットワーク（VLAN1、`10.77.1.0/24`。2026-11-19 の夜に、`192.168.11.0/24` から付け替えた）を、VLAN10（`10.77.10.1/24`）にして、別にある「Management」ネットワークと統合する。VLAN1 は使わなくなる。**ER605 の全面停止（約 30〜40 分）を伴う。** 今夜（2026-11-19）の ER605 の再採用（[管理系の VLAN10 化の記録](../roadmap/archive/management-vlan10.md#er605-の再採用の手順と結果2026-11-19-に実施)）と同じ形の作業。
 
 - **先に、[Proxmox ホストの移動](24-pve-move-to-vmbr0-10.md)を済ませる。** ホストが p2 のタグなし（VLAN1）に居る間は、p2 の native を `Blackhole` にできない。
 - 秘密の値と、機器の MAC アドレスは書かない（台帳へ）。ER605 の管理者のパスワードは、再採用のたびに作り直す（台帳へ）。
@@ -76,12 +76,12 @@ Mac を p6 に繋ぎ、`https://10.77.10.3:8043`（サイトのビュー `kanare
 ## 6. 後始末
 
 - [ ] `vm-omada` の UFW から、`10.77.1.1`（ER605 の今の LAN の住所）の許可を消す（`ansible/inventory/group_vars/omada/vars.yml`。ER605 の送信元が、`10.77.10.1`（`10.77.10.0/24` の許可の中）になったため）。
-- [ ] 文書を直す: [第5章 ネットワーク](../../architecture/hld/05-network.md)、[IP アドレス一覧](../../architecture/lld/network/ip-addresses.md)、[ER605 の設定](../../architecture/lld/network/omada-controller.md#er605ルーター)、[SG2210P の設定](../../architecture/lld/network/omada-controller.md#sg2210pスイッチ)（ポート表）、[Omada コントローラー](../../architecture/lld/network/omada-controller.md)、[システム構成・環境](../../architecture/hld/01-system.md)、`README.md`。管理系の VLAN10 化の提案、ADR-0032 のステータスを「採用（実施済み）」に。
+- [ ] 文書を直す: [第5章 ネットワーク](../../architecture/hld/05-network.md)、[IP アドレス一覧](../../architecture/lld/network/ip-addresses.md)、[ER605 の設定](../../architecture/lld/network/omada-controller.md#er605ルーター)、[SG2210P の設定](../../architecture/lld/network/omada-controller.md#sg2210pスイッチ)（ポート表）、[Omada コントローラー](../../architecture/lld/network/omada-controller.md)、[システム構成・環境](../../architecture/hld/01-system.md)、`README.md`。管理系の VLAN10 化の記録、ADR-0032 のステータスを「採用（実施済み）」に。
 - [ ] as-is の構成図を直す（VLAN1 のゾーンを無くし、ER605 の住所を `10.77.10.1`、p2 の native を `Blackhole` に）。**as-is の構成図は、削除しない**（常に実機の状態を表す）。to-be の構成図（`to-be-diagram/`）も、ADR-0032 の最終形（VLAN1 なし、p2 の native `Blackhole`、p6 の緊急用の入口）に合わせて、更新する。
 
 ## 戻し方
 
-- 設定が壊れて、ER605 が再採用できないとき: Omada のバックアップ（手順 0）から、サイトの設定を復元し、今夜の 2 回目と同じ手順（[管理系の VLAN10 化の提案](../roadmap/proposals/management-vlan10.md#er605-の再採用の手順と結果2026-11-19-に実施)）で、ER605 を再採用する。
+- 設定が壊れて、ER605 が再採用できないとき: Omada のバックアップ（手順 0）から、サイトの設定を復元し、今夜の 2 回目と同じ手順（[管理系の VLAN10 化の記録](../roadmap/archive/management-vlan10.md#er605-の再採用の手順と結果2026-11-19-に実施)）で、ER605 を再採用する。
 - p2 の native を戻す: ポートの設定で、ネイティブを Default(1) に戻す。
 - 最悪、案 A（既定の LAN を `10.77.1.0/24` に付け替える）に切り替える。
 
@@ -119,5 +119,5 @@ Mac を p6 に繋ぎ、`https://10.77.10.3:8043`（サイトのビュー `kanare
 ### 後始末（2026-11-20 に実施）
 
 - `vm-omada` の UFW から、`10.77.1.1` の許可を消した（Ansible。ER605 の接続は、`10.77.10.0/24` の許可の中で、そのまま繋がっている）。
-- 文書: [ER605 の設定](../../architecture/lld/network/omada-controller.md#er605ルーター)、[SG2210P の設定](../../architecture/lld/network/omada-controller.md#sg2210pスイッチ)、[Omada コントローラー](../../architecture/lld/network/omada-controller.md)、[第5章 ネットワーク](../../architecture/hld/05-network.md)、[IP アドレス一覧](../../architecture/lld/network/ip-addresses.md)、[システム構成・環境](../../architecture/hld/01-system.md)、[システム構成・環境](../../architecture/hld/01-system.md)、管理系の VLAN10 化の提案、ADR-0032（実施済み）。構成図も直した。
+- 文書: [ER605 の設定](../../architecture/lld/network/omada-controller.md#er605ルーター)、[SG2210P の設定](../../architecture/lld/network/omada-controller.md#sg2210pスイッチ)、[Omada コントローラー](../../architecture/lld/network/omada-controller.md)、[第5章 ネットワーク](../../architecture/hld/05-network.md)、[IP アドレス一覧](../../architecture/lld/network/ip-addresses.md)、[システム構成・環境](../../architecture/hld/01-system.md)、[システム構成・環境](../../architecture/hld/01-system.md)、管理系の VLAN10 化の記録、ADR-0032（実施済み）。構成図も直した。
 - 残り（未確認）: `Blackhole` の確認（p2 にタグなしの VM を繋いだとき、どこにも出られないこと）。Trusted（`10.77.30.1`）が ping に応えない件（ICMP の仕様の可能性。端末の通信は、確認する）。ER605 のクラウド管理を無効にする。ER605 の管理者のパスワードを、台帳に控える。

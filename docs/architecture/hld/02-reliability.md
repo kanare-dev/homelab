@@ -168,7 +168,7 @@
 | Omada コントローラーの設定（VLAN、DHCP、ACL、ポートの割り当てなど） | 手動（画面の Backup & Restore）。自動バックアップは毎週日曜 03:00 | 手動の分は iCloud Drive（暗号化なし）。自動の分は `vm-omada` の中 | 設定を変えたあとに取る。自動の分は VM と一緒に失われる。設定の記録はこのバックアップしか無い（[Omada コントローラーの設定値](../lld/network/omada-controller.md)） |
 | PVE ホストの設定 | **なし** | — | `ansible/roles/proxmox/` で再現できる範囲のみ。ストレージ設定などは手作業 |
 
-バックアップの方針を再検討する条件は、[ADR-0001](../../adr/0001-no-vm-backup.md#影響と再検討の条件)に書いてある。その条件に当たったときは、Proxmox Backup Server か `vzdump` を、別のストレージに向けて設定する。これは、ロードマップの「NAS の導入」に当たる（[未着手の項目](../../operations/roadmap/01-backlog.md)）。
+バックアップの方針を再検討する条件は、[ADR-0001](../../adr/0001-no-vm-backup.md#影響と再検討の条件)に書いてある。その条件に当たったときは、Proxmox Backup Server か `vzdump` を、別のストレージに向けて設定する。これは、ロードマップの「NAS の導入」に当たる（[NAS の提案](../../operations/roadmap/proposals/nas.md)）。
 
 ### 災害対策の目標（暫定）
 

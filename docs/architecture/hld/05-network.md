@@ -12,7 +12,7 @@
 
 - Proxmox ホスト（Lenovo ThinkCentre M70q Tiny）の物理 NIC は 1 つである。複数の VLAN に VM を置くため、スイッチのポートを trunk にし、Proxmox のブリッジを VLAN-aware にしている。
 - DNS（AdGuard Home）、Caddy、Tailscale は `vm-infra` 1 台に載っている。ここが止まると全 VLAN の名前解決が止まる（INC-2026-10-22）。この構造は VLAN に分けても変わらないので、VLAN を増やすほど `vm-infra` への依存が目立つ。
-- 設定の大半は Omada コントローラーの中に入り、今は Git で管理していない。バックアップが唯一の記録になる。Open API とコミュニティ製の Terraform プロバイダーでコード化できる可能性がある（未検証。[バックログ](../../operations/roadmap/01-backlog.md)）。
+- 設定の大半は Omada コントローラーの中に入り、今は Git で管理していない。バックアップが唯一の記録になる。Open API とコミュニティ製の Terraform プロバイダーでコード化できる可能性がある（未検証。[ロードマップの提案](../../operations/roadmap/proposals/drift-detection.md)）。
 - 現在は二重 NAT 環境である（集合住宅で、建物の共用ルーターの下に ER605 を置いている）。外からポート開放ができないため、外出先からのアクセスは Tailscale に頼っている。数年のうちに引っ越す予定があり、新居の上流ネットワークは分からない。
 - 家に AirPlay と Google Cast（Google TV）に対応したテレビがある。現在は有線で接続している。VLAN をまたぐと機器の発見（mDNS）が届かなくなるため、設計に織り込む（後述）。
 
@@ -200,7 +200,7 @@ Omada コントローラー（`omada.lab.kanare.dev`）と Proxmox（`pve.lab.ka
 - 想定する脅威は、Tailscale に参加している端末（スマホ・iPad など）の紛失や乗っ取り。攻撃者はログイン画面まで到達できるが、その先は各機器のパスワードが防御になる。
 - Caddy は転送するだけで追加の認証をかけていない。Omada コントローラーはルーター・スイッチ・AP の設定をすべて握っているため、ここのログイン画面を晒す影響は大きい。
 - `pve.lab.kanare.dev` は、外出先から Proxmox を使うために意図的に届く状態にしてある。
-- Omada Cloud（クラウドアクセス）を有効にすると、Tailscale と Caddy を通らない、コントローラーの管理画面への外部の経路がもう 1 つ増える（TP-Link ID の認証が防御になる）。**有効にしている**。便利そうなので当面は試しに使う。最終的に無効にするかもしれず、受け入れるか無効にするかは決めていない（[検討中の項目](../../operations/roadmap/01-backlog.md)、[外部サービスへの依存](#外部サービスへの依存)）。
+- Omada Cloud（クラウドアクセス）を有効にすると、Tailscale と Caddy を通らない、コントローラーの管理画面への外部の経路がもう 1 つ増える（TP-Link ID の認証が防御になる）。**有効にしている**。便利そうなので当面は試しに使う。最終的に無効にするかもしれず、受け入れるか無効にするかは決めていない（[ロードマップの提案](../../operations/roadmap/proposals/omada-cloud.md)、[外部サービスへの依存](#外部サービスへの依存)）。
 
 **受け入れる理由**: VLAN の導入作業のリスクを増やさないために、整理を後回しにした。ACL は Servers と Management が分かれたあとのほうが書きやすい。
 

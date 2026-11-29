@@ -4,7 +4,7 @@
 
 - ホストの設定を変えるだけで、**VM は動き続ける**（ブリッジ `vmbr0` は変えない）。止まるのは、ホストへの接続（Web UI、SSH、Terraform、Prometheus の `pve` の監視、Homepage の表示）だけで、数分。
 - **物理コンソールと、自動で元に戻るタイマーを使う。** 誤ると、SSH も Web UI も使えなくなる。
-- この作業は、[既定の LAN の付け替え](../roadmap/proposals/management-vlan10.md#既定の-lan-のアドレス検討中)（案 A・案 B どちらも）の**前**に行う。ホストが移れば、旧 LAN（`192.168.11.0/24`）には、ER605 の住所以外、何も残らない。
+- この作業は、[既定の LAN の付け替え](../roadmap/archive/management-vlan10.md#既定の-lan-のアドレス検討中)（案 A・案 B どちらも）の**前**に行う。ホストが移れば、旧 LAN（`192.168.11.0/24`）には、ER605 の住所以外、何も残らない。
 - 秘密の値と、機器の MAC アドレスは書かない（台帳へ）。
 
 ## 今の状態（2026-11-19 に確認）
@@ -125,7 +125,7 @@ systemctl list-timers netrevert.timer   # 何も出ないこと
 - [ ] 手順書: [VM 自動起動・停止](01-vm-startup-shutdown.md)、[トラブルシュート](11-troubleshooting.md)（`ssh root@192.168.11.10` を `10.77.10.10` に）。
 - [ ] 監視: [監視・アラート](../../architecture/lld/platform/monitoring.md)（`curl` の宛先）、Homepage の文書。
 - [ ] as-is の構成図（`pve` の IP、`vmbr0.10`）。`docs/diagrams/as-is-diagram/make-as-is-diagram.py` を直し、PNG を書き出して確認する。
-- [ ] [管理系の VLAN10 化の提案](../roadmap/proposals/management-vlan10.md) に、結果を書く。
+- [ ] [管理系の VLAN10 化の記録](../roadmap/archive/management-vlan10.md) に、結果を書く。
 
 ## 戻し方
 
@@ -141,7 +141,7 @@ systemctl list-timers netrevert.timer   # 何も出ないこと
 
 ## このあとの作業
 
-- 既定の LAN の付け替え（案 A: `10.77.1.0/24`、案 B: VLAN10 に統合）。[管理系の VLAN10 化の提案](../roadmap/proposals/management-vlan10.md#既定の-lan-のアドレス検討中)。
+- 既定の LAN の付け替え（案 A: `10.77.1.0/24`、案 B: VLAN10 に統合）。[管理系の VLAN10 化の記録](../roadmap/archive/management-vlan10.md#既定の-lan-のアドレス検討中)。
 - ACL を絞る（[ADR-0029](../../adr/0029-stage3-acl-allow-all-then-tighten.md)）。
 
 ## 実績（2026-11-19）

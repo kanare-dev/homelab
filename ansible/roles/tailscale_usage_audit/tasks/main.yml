@@ -1,6 +1,6 @@
 ---
 # Tailscale 経由の通信の使い方を数える。Tailscale の ACL を決めるための一時的な記録
-# （docs/operations/roadmap/01-backlog.md）。集計は tools/tailscale-usage.py
+# （docs/operations/roadmap/proposals/vm-infra-split.md）。集計は tools/tailscale-usage.py
 - name: Install and start the Tailscale usage audit
   when: tailscale_usage_audit_enabled | bool
   block:

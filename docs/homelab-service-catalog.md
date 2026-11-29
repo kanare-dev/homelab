@@ -32,7 +32,7 @@
 | 状況 | 意味 | 根拠 |
 | --- | --- | --- |
 | 導入済み | 現行構成で稼働している | [システム構成・環境](architecture/hld/01-system.md) |
-| 計画中 | 導入を決めて、ロードマップに載せている | [未着手の項目](operations/roadmap/01-backlog.md)、大型計画 |
+| 計画中 | 導入を決めて、ロードマップに載せている | [ロードマップ](operations/roadmap/README.md)、大型計画 |
 | 検討中 | 導入するか、条件が整ったら着手するかを検討している | [ロードマップ](operations/roadmap/README.md)、[ADR](adr/README.md) |
 | 見送り | 検討して導入しないと決めた | [ロードマップの提案](operations/roadmap/README.md#提案)、[ADR](adr/README.md) |
 | 廃止 | 導入して使っていたが、のちに外した | 外した理由を [ADR](adr/README.md) か[障害記録](operations/incidents/README.md)に残す |
@@ -74,7 +74,7 @@
 
 | 状況 | ツール | 説明 | 根拠・備考 |
 | --- | --- | --- | --- |
-| 検討中 | k3s | 軽量 Kubernetes ディストリビューション | [未着手の項目](operations/roadmap/01-backlog.md) |
+| 検討中 | k3s | 軽量 Kubernetes ディストリビューション | [提案](operations/roadmap/proposals/k3s-cluster.md) |
 | 未検討 | k0s | ゼロフリック Kubernetes ディストリビューション | — |
 | 未検討 | MicroK8s | Canonical 製軽量 Kubernetes | — |
 | 未検討 | Talos | イミュータブル OS ベースの Kubernetes | — |
@@ -93,7 +93,7 @@
 | 未検討 | Helm | Kubernetes パッケージマネージャ | — |
 | 未検討 | Rancher | Kubernetes クラスタ管理 UI | — |
 | 未検討 | Longhorn | Kubernetes 向け分散ストレージ | — |
-| 検討中 | Argo CD | Kubernetes 向けの GitOps（Git のマニフェストをクラスタに同期） | [未着手の項目](operations/roadmap/01-backlog.md)（k3s を入れるとき） |
+| 検討中 | Argo CD | Kubernetes 向けの GitOps（Git のマニフェストをクラスタに同期） | [提案](operations/roadmap/proposals/k3s-cluster.md)（k3s を入れるとき） |
 
 ### 2.5 コンテナランタイム
 
@@ -172,7 +172,7 @@
 | 見送り | jc21/nginx-proxy-manager | Nginx の Web UI 管理ツール | [ADR 0019](adr/0019-caddy-reverse-proxy.md) |
 | 導入済み | caddy/caddy | 自動 HTTPS 対応の Web サーバー | [ADR 0019](adr/0019-caddy-reverse-proxy.md)、[リバースプロキシ・TLS](architecture/lld/network/reverse-proxy-tls.md) |
 | 導入済み | Let's Encrypt | 無料の TLS 証明書（Caddy が DNS-01 で取得。SaaS） | [リバースプロキシ・TLS](architecture/lld/network/reverse-proxy-tls.md) |
-| 計画中 | traefik/traefik | 動的リバースプロキシ・ロードバランサ（`vm-apps` で学習用に試す。Caddy は置き換えない） | [ADR 0019](adr/0019-caddy-reverse-proxy.md)、[未着手の項目](operations/roadmap/01-backlog.md) |
+| 計画中 | traefik/traefik | 動的リバースプロキシ・ロードバランサ（`vm-apps` で学習用に試す。Caddy は置き換えない） | [ADR 0019](adr/0019-caddy-reverse-proxy.md)、[#89](https://github.com/kanare-dev/homelab/issues/89) |
 
 ### 4.4 VPN
 
@@ -189,10 +189,10 @@
 | --- | --- | --- | --- |
 | 未検討 | Ubiquiti UniFi | ネットワーク機器・管理プラットフォーム | — |
 | 計画中 | TP-Link Omada | ネットワーク機器・管理プラットフォーム | [Omada 導入・VLAN 化](operations/roadmap/vision/omada-vlan.md)。コントローラーは `vm-omada` で稼働中（2026-11-03、[システム構成・環境](architecture/hld/01-system.md)）。ER605・SG2210P の本設置はこれから（[移行計画](operations/roadmap/archive/er605-sg2210p-migration-plan.md)） |
-| 未検討 | terraform-provider-omada（コミュニティ製） | Omada の設定を Terraform で管理する | [バックログ](operations/roadmap/01-backlog.md)。対応範囲は未確認。公式のプロバイダーはない |
+| 未検討 | terraform-provider-omada（コミュニティ製） | Omada の設定を Terraform で管理する | [提案](operations/roadmap/proposals/drift-detection.md)。対応範囲は未確認。公式のプロバイダーはない |
 | 導入済み | RCooLeR/omada_exporter（OmadaBridge） | Omada の機器・ポート・クライアント・WAN の状態を Prometheus に出し、Grafana で見る。v2.4.5 にダイジェストで固定（2026-11-27 に導入。コントローラー 6.3.0.111） | [ADR 0039](adr/0039-omada-metrics-via-omada-exporter.md)、[監視・アラート](architecture/lld/platform/monitoring.md#omada-の機器クライアントの状態) |
 | 見送り | charlie-haley/omada_exporter | Omada の exporter（ダッシュボード 16343、20854）。2024 年 8 月から更新が止まっている | [ADR 0039](adr/0039-omada-metrics-via-omada-exporter.md)、[見送りの理由と再検討の条件](operations/roadmap/proposals/omada-exporter-alternatives.md) |
-| 検討中 | Omada Cloud | Omada コントローラーをクラウド経由で開く機能 | 2026-11-03 から有効にして試用中。最終的に無効にするかもしれない（[検討中の項目](operations/roadmap/01-backlog.md)） |
+| 検討中 | Omada Cloud | Omada コントローラーをクラウド経由で開く機能 | 2026-11-03 から有効にして試用中。最終的に無効にするかもしれない（[提案](operations/roadmap/proposals/omada-cloud.md)） |
 | 未検討 | LibreNMS | ネットワーク監視 (SNMP) | — |
 | 廃止 | Scanopy | ネットワーク探索・トポロジー図の自動作成 | [見送りの理由と再検討の条件](operations/roadmap/proposals/scanopy.md) |
 | 未検討 | nmap | ネットワーク・ポートのスキャン | — |
@@ -207,16 +207,16 @@
 
 | 状況 | ツール | 説明 | 根拠・備考 |
 | --- | --- | --- | --- |
-| 計画中 | truenas/core | NAS 用オープンソース OS（将来の NAS 専用機で） | [未着手の項目](operations/roadmap/01-backlog.md) |
-| 検討中 | Samba | USB SSD の NAS（ホストでマウント + LXC で配る） | [未着手の項目](operations/roadmap/01-backlog.md) |
+| 計画中 | truenas/core | NAS 用オープンソース OS（将来の NAS 専用機で） | [提案](operations/roadmap/proposals/nas.md) |
+| 検討中 | Samba | USB SSD の NAS（ホストでマウント + LXC で配る） | [提案](operations/roadmap/proposals/nas.md) |
 | 未検討 | nextcloud/nextcloud | セルフホスト型クラウドストレージ | — |
 | 未検討 | linuxserver/duplicati | バックアップ・リストア | — |
 | 未検討 | linuxserver/syncthing | P2P ファイル同期 | — |
 | 検討中 | Proxmox Backup Server (PBS) | Proxmox 向けの差分バックアップ（NAS 導入後に見直す） | [ADR 0001](adr/0001-no-vm-backup.md) |
-| 検討中 | restic | 暗号化・重複排除つきの CLI バックアップ。取り直せないデータを S3 に送る案 | [未着手の項目](operations/roadmap/01-backlog.md)、[ADR 0001](adr/0001-no-vm-backup.md) |
-| 検討中 | Amazon S3 | AWS のオブジェクトストレージ。restic のバックアップの保存先の案（ハイブリッドクラウドの練習も兼ねる） | [未着手の項目](operations/roadmap/01-backlog.md) |
-| 未検討 | Cloudflare R2 | オブジェクトストレージ（10GB まで無料、取り出しの転送料が無料）。S3 と比べる候補 | [未着手の項目](operations/roadmap/01-backlog.md) |
-| 未検討 | Backblaze B2 | 単価の安いオブジェクトストレージ。S3 と比べる候補 | [未着手の項目](operations/roadmap/01-backlog.md) |
+| 検討中 | restic | 暗号化・重複排除つきの CLI バックアップ。取り直せないデータを S3 に送る案 | [提案](operations/roadmap/proposals/offsite-backup.md)、[ADR 0001](adr/0001-no-vm-backup.md) |
+| 検討中 | Amazon S3 | AWS のオブジェクトストレージ。restic のバックアップの保存先の案（ハイブリッドクラウドの練習も兼ねる） | [提案](operations/roadmap/proposals/offsite-backup.md) |
+| 未検討 | Cloudflare R2 | オブジェクトストレージ（10GB まで無料、取り出しの転送料が無料）。S3 と比べる候補 | [提案](operations/roadmap/proposals/offsite-backup.md) |
+| 未検討 | Backblaze B2 | 単価の安いオブジェクトストレージ。S3 と比べる候補 | [提案](operations/roadmap/proposals/offsite-backup.md) |
 | 未検討 | borgbackup/borg | 重複排除つきのバックアップ | — |
 | 未検討 | kopia/kopia | 暗号化・重複排除つきのバックアップ（Web UI あり） | — |
 | 未検討 | rclone/rclone | クラウドストレージとの同期・転送 | — |
@@ -270,9 +270,9 @@
 | 未検討 | statping-ng/statping-ng | サービス稼働監視・ステータスページ | — |
 | 未検討 | Monit | プロセス・ファイル・ホストの監視と自動復旧 | — |
 | 未検討 | Zabbix | エージェント型の統合監視プラットフォーム | — |
-| 検討中 | google/cadvisor | コンテナごとのリソース使用量メトリクス（Prometheus 連携可）。`vm-omada` だけに入れる案。同じコンテナ内の Java と MongoDB は分けられない | [未着手の項目](operations/roadmap/01-backlog.md) |
-| 未検討 | ncabatoff/process-exporter | プロセス名ごとの CPU・メモリを Prometheus に出す。`vm-omada` で、Java と MongoDB を分けて見る案（cAdvisor の代案） | [未着手の項目](operations/roadmap/01-backlog.md) |
-| 未検討 | NUT (Network UPS Tools) | UPS の監視と自動シャットダウン（UPS 導入が前提） | [未着手の項目](operations/roadmap/01-backlog.md) |
+| 検討中 | google/cadvisor | コンテナごとのリソース使用量メトリクス（Prometheus 連携可）。`vm-omada` だけに入れる案。同じコンテナ内の Java と MongoDB は分けられない | [提案](operations/roadmap/proposals/omada-process-memory.md) |
+| 未検討 | ncabatoff/process-exporter | プロセス名ごとの CPU・メモリを Prometheus に出す。`vm-omada` で、Java と MongoDB を分けて見る案（cAdvisor の代案） | [提案](operations/roadmap/proposals/omada-process-memory.md) |
+| 未検討 | NUT (Network UPS Tools) | UPS の監視と自動シャットダウン（UPS 導入が前提） | [#90](https://github.com/kanare-dev/homelab/issues/90) |
 | 導入済み | Slack | Alertmanager の通知先（SaaS） | [監視・アラート](architecture/lld/platform/monitoring.md) |
 | 導入済み | healthchecks.io | 外部 Heartbeat（Alertmanager の Watchdog が途絶えたら通知。SaaS） | [ADR 0010](adr/0010-external-heartbeat.md) |
 | 未検討 | linuxserver/tautulli | Plex 利用状況監視 | — |
@@ -286,7 +286,7 @@
 | 状況 | ツール | 説明 | 根拠・備考 |
 | --- | --- | --- | --- |
 | 見送り | authelia/authelia | SSO・2FA 認証プロキシ（Caddy forward_auth 経由で Grafana/PVE/AdGuardHome 等のログインを一元化する案。見送り） | [ADR 0008](adr/0008-no-authelia.md) |
-| 検討中 | goauthentik/authentik | オープンソース SSO・アイデンティティプロバイダー（IdP） | [バックログ](operations/roadmap/01-backlog.md)。[ADR 0008](adr/0008-no-authelia.md) が「過剰」としていた前提を、置き場所と目的から見直す |
+| 検討中 | goauthentik/authentik | オープンソース SSO・アイデンティティプロバイダー（IdP） | [提案](operations/roadmap/proposals/authentik-sso.md)。[ADR 0008](adr/0008-no-authelia.md) が「過剰」としていた前提を、置き場所と目的から見直す |
 | 未検討 | vaultwarden/server | Bitwarden 互換パスワードマネージャ | — |
 | 未検討 | crowdsecurity/crowdsec | 侵入検知・ファイアウォール | — |
 | 未検討 | gravitational/teleport | セキュアなインフラアクセス | — |
@@ -305,9 +305,9 @@
 
 | 状況 | ツール | 説明 | 根拠・備考 |
 | --- | --- | --- | --- |
-| 検討中 | jellyfin/jellyfin | オープンソースメディアサーバー | [未着手の項目](operations/roadmap/01-backlog.md) |
-| 検討中 | plexinc/pms-docker | メディアサーバー | [未着手の項目](operations/roadmap/01-backlog.md) |
-| 検討中 | emby/embyserver | メディアサーバー | [未着手の項目](operations/roadmap/01-backlog.md) |
+| 検討中 | jellyfin/jellyfin | オープンソースメディアサーバー | [提案](operations/roadmap/proposals/media-server.md) |
+| 検討中 | plexinc/pms-docker | メディアサーバー | [提案](operations/roadmap/proposals/media-server.md) |
+| 検討中 | emby/embyserver | メディアサーバー | [提案](operations/roadmap/proposals/media-server.md) |
 | 未検討 | gotson/komga | コミック・漫画サーバー | — |
 | 未検討 | stashapp/stash | メディアコレクションの整理・タグ付け | — |
 | 未検討 | airsonic/airsonic | 音楽ストリーミングサーバー | — |
@@ -353,7 +353,7 @@
 
 | 状況 | ツール | 説明 | 根拠・備考 |
 | --- | --- | --- | --- |
-| 検討中 | immichapp/immich | セルフホスト型写真管理 | [未着手の項目](operations/roadmap/01-backlog.md)（USB SSD の NAS。DB は内蔵の NVMe、原本は NAS） |
+| 検討中 | immichapp/immich | セルフホスト型写真管理 | [提案](operations/roadmap/proposals/nas.md)（USB SSD の NAS。DB は内蔵の NVMe、原本は NAS） |
 | 未検討 | paperless-ngx/paperless-ngx | ドキュメント管理・アーカイブ | — |
 
 ---
@@ -364,10 +364,10 @@
 | --- | --- | --- | --- |
 | 導入済み | homeassistant/home-assistant | スマートホーム統合プラットフォーム | [Home Assistant](architecture/lld/apps/home-assistant.md) |
 | 導入済み | Home Assistant の Prometheus 連携（組み込み） | SwitchBot Hub 2 の温度・湿度（将来は CO2）を Prometheus に出し、湿度の異常を Slack に通知する | [ADR-0037](adr/0037-room-sensors-via-home-assistant-prometheus.md)、[監視・アラート](architecture/lld/platform/monitoring.md#室内の温度湿度) |
-| 計画中 | blakeblackshear/frigate | NVR・AI 物体検知 | [未着手の項目](operations/roadmap/01-backlog.md#ホームオートメーション)。カメラ（[Tapo C200](architecture/lld/hardware/tapo-c200.md)）は購入済み。AP の段階 4 のあとに入れる。録画は、ストレージの基盤ができるまで最小限にする |
+| 計画中 | blakeblackshear/frigate | NVR・AI 物体検知 | [提案](operations/roadmap/proposals/frigate.md)。カメラ（[Tapo C200](architecture/lld/hardware/tapo-c200.md)）は購入済み。AP の段階 4 のあとに入れる。録画は、ストレージの基盤ができるまで最小限にする |
 | 未検討 | koush/scrypted | カメラ・デバイスの HomeKit ブリッジ | — |
 | 未検討 | oznu/homebridge | HomeKit ブリッジ | — |
-| 計画中 | eclipse-mosquitto/eclipse-mosquitto | MQTT ブローカー | [未着手の項目](operations/roadmap/01-backlog.md) |
+| 計画中 | eclipse-mosquitto/eclipse-mosquitto | MQTT ブローカー | [#92](https://github.com/kanare-dev/homelab/issues/92) |
 | 未検討 | nodered/node-red | フローベースの自動化・IoT 連携 | — |
 | 未検討 | OctoPrint | 3D プリンターの Web 管理・遠隔操作 | — |
 | 未検討 | AlarmPi | Raspberry Pi で作る目覚まし時計・アラーム | — |

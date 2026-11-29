@@ -61,7 +61,7 @@
 
 - [ ] バックアップを確認する（[バックアップと復旧](../../runbooks/06-backup-restore.md)）
 - [ ] 作業の日を決める。**全 VM が止まり、家の DNS（`vm-infra`）も止まる**。作業中の名前解決をどうするかを決める
-- [ ] PVE ホストの 9.2 更新（[未着手の項目](../01-backlog.md)）も、全 VM の停止を伴う。同じ日にまとめられるか検討する
+- [ ] PVE ホストの 9.2 更新（[#86](https://github.com/kanare-dev/homelab/issues/86)）も、全 VM の停止を伴う。同じ日にまとめられるか検討する
 - [ ] VM を順序どおりに停止し（[VM 自動起動・停止](../../runbooks/01-vm-startup-shutdown.md)）、M70q をラックに移す
 - [ ] 起動し、全 VM とサービスが復旧したことを確認する（IP は変えない）
 
@@ -91,5 +91,5 @@
 ## 関連する検討
 
 - ER605 と SG2210P の導入（[Omada 導入・VLAN 化](omada-vlan.md)）に合わせて、ラックのマウントも、機器を購入するときに進める。
-- PVE ホストの更新（[未着手の項目](../01-backlog.md)）は、全 VM を停止する必要があるので、移設と同じ日にまとめられるかを検討する。
+- PVE ホストの更新（[#86](https://github.com/kanare-dev/homelab/issues/86)）は、全 VM を停止する必要があるので、移設と同じ日にまとめられるかを検討する。
 - 後から足す機器の置き場所は、8U の空きに確保する。対象は、OPNsense（[OPNsense 導入](opnsense.md)）、通信の受信用ホスト（[ネットワーク通信の収集・可視化](network-traffic-analysis.md)）、NAS、UPS である。

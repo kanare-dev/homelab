@@ -7,7 +7,7 @@
 
 Grafana には、ESP32 の温湿度のダッシュボード（`esp32-environment.json`）が残っていた。ダッシュボードは別のリポジトリ（`iot-env-monitor`）の JSON を Ansible がダウンロードして置いていたが、ESP32 は止めていて、2026-10-22 に scrape の対象からも外していた（[INC-2026-10-22](../operations/incidents/2026-10-22-lvm-thin-exhaustion.md)）。そのため、ダッシュボードには何も表示されていなかった。
 
-一方、Home Assistant は SwitchBot Cloud 経由で SwitchBot Hub 2 の温度と湿度（`sensor.switchbot_hub_2_temperature` / `sensor.switchbot_hub_2_humidity`）を取得している。この値は Homepage のウィジェットで現在値を見るだけで、履歴もアラートも無かった（[バックログ](../operations/roadmap/01-backlog.md)に「検討中」として残していた）。
+一方、Home Assistant は SwitchBot Cloud 経由で SwitchBot Hub 2 の温度と湿度（`sensor.switchbot_hub_2_temperature` / `sensor.switchbot_hub_2_humidity`）を取得している。この値は Homepage のウィジェットで現在値を見るだけで、履歴もアラートも無かった（[完了済みの項目](../operations/roadmap/archive/completed.md)に「検討中」として残していた）。
 
 運用者は、ESP32 のダッシュボードを消し、Home Assistant の温度・湿度を Grafana で見られるようにし、湿度のアラートを Slack に送ることにした（2026-11-27）。
 

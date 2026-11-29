@@ -151,10 +151,10 @@ AP を SG2210P の p3 に繋ぎ（Buffalo と差し替える。2026-11-28 に、
   - **書いた・適用した（2026-11-03）**: `terraform/proxmox/terraform.tfvars`（`vm-omada`: 2 vCPU、メモリ 3GB、ディスク 20G）、`ansible/playbooks/omada.yml`、`ansible/inventory/group_vars/omada/vars.yml`、`docker/compose/omada/docker-compose.yml`。
   - 案: Ubuntu VM + Docker Compose で Omada コントローラーを動かす（イメージ `mbentley/omada-controller:6.3.0.111`、host ネットワーク）。VM か LXC か Docker かは VLAN 設計の未決事項で、ここで決める。
   - コントローラーは、mDNS の中継に v5.9 以降が要る（設計書より）。ER605 V2 の最新ファームウェアが動作確認されているのは 6.3.0（[ER605 の資料](../../../architecture/lld/hardware/er605.md)）。SG2210P V5.30 との対応は、公式の対応表で確認する。
-  - **適用すると、thin pool の過剰割当が 1.5 を超えてアラートが出た**（2026-11-03 に適用し、1.44 → 1.57）。2026-11-05 に、`vm-dev` の縮小と `vm-windows` の削除で解消した（約 1.05。[未着手の項目](../01-backlog.md)）。
+  - **適用すると、thin pool の過剰割当が 1.5 を超えてアラートが出た**（2026-11-03 に適用し、1.44 → 1.57）。2026-11-05 に、`vm-dev` の縮小と `vm-windows` の削除で解消した（約 1.05。[バックアップの手順](../../runbooks/06-backup-restore.md)）。
   - 適用する手順: `terraform apply -target='module.vm["vm-omada"]'`（**`-target` を付ける**。付けないと、手動起動の `vm-dev` も `running` にする差分が一緒に適用される）→ `make setup-omada` → 管理画面（初回は `ssh -L 8043:localhost:8043 vm-omada` で `https://localhost:8043`）で初期設定。
-  - バックアップの保存先: **当面は Mac と iCloud Drive（決定 2026-11-03）**。暗号化はしない（運用者が、今の段階では厳密さを求めないと判断。バックアップには、コントローラーの設定と認証情報が入る）。コントローラーの自動バックアップは `/opt/omada/data/autobackup`（VM のローカルディスク）に出るので、そこから Mac に取り出して置く。Mac 以外（S3 など）にするかは検討中（[バックログ](../01-backlog.md)）。Mac だけだと、Mac と `vm-omada` が同時に失われたときに戻せない。この間は、Mac と同時に壊れにくい別の場所への写しは、まだ無い。
-- [ ] `vm-omada` のホスト DNS と、バックアップ、監視（Prometheus の scrape、死活監視）を設計に加える。**文書と構成図の反映は済み（2026-11-03）**: [システム構成・環境](../../../architecture/hld/01-system.md)の表と割当、[起動順序](../../runbooks/01-vm-startup-shutdown.md)、[信頼性](../../../architecture/hld/02-reliability.md)、[システム構成・環境](../../../architecture/hld/01-system.md)の図、README、[ネットワーク](../../../architecture/hld/05-network.md)の IP 表と外部サービス（Omada Cloud）、[第5章 ネットワーク](../../../architecture/hld/05-network.md)のリスク、構成図（SVG）。Prometheus の scrape 対象（`192.168.11.12:9100`）は、**2026-11-03 に追加して反映した**（`TargetDown` の対象。Omada の画面の外形監視は、`omada.lab.kanare.dev` を足したあと。[バックログ](../01-backlog.md)）。**残り**: Caddy と DNS の `omada.lab.kanare.dev`、バックアップの保存先、ホスト DNS。反映の対象は次のとおり: `terraform.tfvars` の反映に合わせた[システム構成・環境](../../../architecture/hld/01-system.md)の表と[起動順序](../../runbooks/01-vm-startup-shutdown.md)、Prometheus の scrape 対象（`192.168.11.12:9100`）、Caddy と DNS の `omada.lab.kanare.dev`（段階 1 の「同じ変更で直すもの」）、構成図。あわせて、**Omada Cloud（コントローラーをクラウド経由で開く外部依存）を、[ネットワーク](../../../architecture/hld/05-network.md#外部サービスへの依存)の表と構成図の外部サービスに足す**（止まっても、コントローラーと LAN の通信には影響しない見込み。管理画面の外部到達の経路が 1 つ増えるので、[第5章 ネットワーク](../../../architecture/hld/05-network.md#管理画面への外部到達リスクを受け入れる)のリスクの記述にも足す）。
+  - バックアップの保存先: **当面は Mac と iCloud Drive（決定 2026-11-03）**。暗号化はしない（運用者が、今の段階では厳密さを求めないと判断。バックアップには、コントローラーの設定と認証情報が入る）。コントローラーの自動バックアップは `/opt/omada/data/autobackup`（VM のローカルディスク）に出るので、そこから Mac に取り出して置く。Mac 以外（S3 など）にするかは検討中（[バックアップの提案](../proposals/offsite-backup.md)）。Mac だけだと、Mac と `vm-omada` が同時に失われたときに戻せない。この間は、Mac と同時に壊れにくい別の場所への写しは、まだ無い。
+- [ ] `vm-omada` のホスト DNS と、バックアップ、監視（Prometheus の scrape、死活監視）を設計に加える。**文書と構成図の反映は済み（2026-11-03）**: [システム構成・環境](../../../architecture/hld/01-system.md)の表と割当、[起動順序](../../runbooks/01-vm-startup-shutdown.md)、[信頼性](../../../architecture/hld/02-reliability.md)、[システム構成・環境](../../../architecture/hld/01-system.md)の図、README、[ネットワーク](../../../architecture/hld/05-network.md)の IP 表と外部サービス（Omada Cloud）、[第5章 ネットワーク](../../../architecture/hld/05-network.md)のリスク、構成図（SVG）。Prometheus の scrape 対象（`192.168.11.12:9100`）は、**2026-11-03 に追加して反映した**（`TargetDown` の対象。Omada の画面の外形監視は、`omada.lab.kanare.dev` を足したあと。[監視・アラート](../../../architecture/lld/platform/monitoring.md)）。**残り**: Caddy と DNS の `omada.lab.kanare.dev`、バックアップの保存先、ホスト DNS。反映の対象は次のとおり: `terraform.tfvars` の反映に合わせた[システム構成・環境](../../../architecture/hld/01-system.md)の表と[起動順序](../../runbooks/01-vm-startup-shutdown.md)、Prometheus の scrape 対象（`192.168.11.12:9100`）、Caddy と DNS の `omada.lab.kanare.dev`（段階 1 の「同じ変更で直すもの」）、構成図。あわせて、**Omada Cloud（コントローラーをクラウド経由で開く外部依存）を、[ネットワーク](../../../architecture/hld/05-network.md#外部サービスへの依存)の表と構成図の外部サービスに足す**（止まっても、コントローラーと LAN の通信には影響しない見込み。管理画面の外部到達の経路が 1 つ増えるので、[第5章 ネットワーク](../../../architecture/hld/05-network.md#管理画面への外部到達リスクを受け入れる)のリスクの記述にも足す）。
 - [x] ケーブルを用意する（**2026-11-03 に用意済み**。ER605 と Proxmox 用、ER605 と SG2210P p1 用の短いケーブル）。
 - [x] 停止してよい時間帯を決める → **決めない（決定 2026-11-03）**。決まった時間帯は設けず、作業できるタイミングで行う。段階 1 は 30 分〜1 時間の見込みなので、その時間を続けて取れるときにする。開始する前に、「ここまでに終わらなければ戻す」という時刻だけ決める（[戻し方](#段階-12-の戻し方)）。
 
@@ -212,7 +212,7 @@ ER605 と SG2210P は同時に購入済みで、すでに繋いである（ER605
    | p7–p8 | 空き | 段階 4 の AP 用に PoE を残す |
    | p9–p10 | SFP（使わない） | |
 
-10. Omada コントローラーのバックアップを取り、iCloud Drive に保存する（当面。暗号化なし。Mac と iCloud 以外は検討中、[バックログ](../01-backlog.md)）。
+10. Omada コントローラーのバックアップを取り、iCloud Drive に保存する（当面。暗号化なし。Mac と iCloud 以外は検討中、[バックアップの提案](../proposals/offsite-backup.md)）。
 
 ### 同じ変更で直すもの
 
@@ -257,15 +257,15 @@ ER605 と SG2210P は同時に購入済みで、すでに繋いである（ER605
   - Management の緊急用プールで受けた端末が、ER605 の DNS プロキシで外部の名前を引ける（[ADR-0027](../../../adr/0027-servers-octet-bands-and-emergency-dns.md)。DNS プロキシが Management で有効かを確かめる）。
 - **コントローラーの IP 変更への追従（段階 3b の前提に移した。段階 3 では行わない）**: `vm-omada` が `192.168.11.12` から `10.77.10.3` に変わったとき、ER605 と SG2210P が付いてくるか。付いてこない場合の手順（コントローラーの接続先の再設定、または機器のリセットと再採用）を、リハーサルで確かめて書く。
   - **確認できたこと（2026-11-09）**: 機器は採用時の住所を覚えている。機器の Web UI は、採用済みの間は入れず、SG2210P は SSH も閉じている。Discovery Utility は Mac で動かない。詳細は[リハーサルの C-2](../../runbooks/22-network-stage-3-rehearsal.md)。
-  - **採用（2026-11-09）: C-2 を避けるため、管理系を今の LAN に残し、VLAN10 化を段階 3b に分ける**（[ADR-0028](../../../adr/0028-defer-management-vlan10.md)）。段階 3b の前提と未決事項は[管理系の VLAN10 化の提案](../proposals/management-vlan10.md)。
+  - **採用（2026-11-09）: C-2 を避けるため、管理系を今の LAN に残し、VLAN10 化を段階 3b に分ける**（[ADR-0028](../../../adr/0028-defer-management-vlan10.md)）。段階 3b の前提と未決事項は[管理系の VLAN10 化の記録](../archive/management-vlan10.md)。
   - **検討中（段階 3b の前提）: 機器の接続先を直す手段。** (A) Linux の VM（`vm-dev`）で Discovery Utility を動かす（Mac に XQuartz が要る）。(B) Windows の PC で動かす（**仕事用 PC は使えない（運用者）**。ほかに Windows の PC が無ければ、この案は成り立たない）。(C) コントローラーで機器の SSH を有効にし、CLI で直す（CLI の対応は未確認）。(D) ER605 の静的ルートで、旧アドレス `192.168.11.12` を `vm-omada` に中継する（旧 LAN を消すときに、結局、機器の接続先を直す必要がある）。(E) C-2 を省き、付いてこなければ再採用する前提で時間を組む（ER605 のリセットで、インターネットが止まる）。
 - [x] **Proxmox の準備**（[ADR-0023](../../../adr/0023-proxmox-trunk-all-tagged.md): 全 VLAN をタグ付き）: `vmbr0` を VLAN-aware にする（`bridge-vlan-aware yes`）。IP は `192.168.11.10`（タグなし）のまま。SG2210P p2 に、tagged 10/20/40/50/70 を足す（untagged VLAN1 はそのまま。今の通信に影響しない）。1 つの検証用 VM をタグ付きで繋ぎ、動作を確かめる。（2026-11-17 までに確認した）
   - **ホストの `vmbr0.10` を試す（リハーサル済み。2026-11-09。本番の `vmbr0.10` は段階 3b）**: ER605 に VLAN10 を作ったうえで、`vmbr0.10` に `10.77.10.10/24` を足し（旧 `192.168.11.10` は残す）、Mac から届くことを確かめる。届かなければ、`vmbr0.10` を外す。
   - 全 VM は、VLAN ID を指定する（`vm-omada` は、段階 3b まで、タグなし（VLAN1）を明示する）。
   - `bridge-vlan-aware` への変更は、物理コンソールから行う。
-- [x] **コードの準備**: 別ブランチで Terraform・Ansible・Caddyfile・Prometheus・Homepage・ドキュメントを新アドレスに書き換える（一覧は[設計書](er605-sg2210p-migration-plan.md)）。`vlan_id` を Terraform の VM モジュールに追加する。**必須（既定値なし）にして、全 VM に指定する**（`vm-omada` は、段階 3b まで、タグなし（VLAN1）を明示する）。 UFW の許可元も、新しいアドレスに直す（`vm-infra` の 8043、`vm-monitoring` の 9100。`vm-omada` は段階 3 で動かさないので、**直し忘れやすい**。[管理系の VLAN10 化の提案](../proposals/management-vlan10.md)）。（2026-11-17。実機に流した）
+- [x] **コードの準備**: 別ブランチで Terraform・Ansible・Caddyfile・Prometheus・Homepage・ドキュメントを新アドレスに書き換える（一覧は[設計書](er605-sg2210p-migration-plan.md)）。`vlan_id` を Terraform の VM モジュールに追加する。**必須（既定値なし）にして、全 VM に指定する**（`vm-omada` は、段階 3b まで、タグなし（VLAN1）を明示する）。 UFW の許可元も、新しいアドレスに直す（`vm-infra` の 8043、`vm-monitoring` の 9100。`vm-omada` は段階 3 で動かさないので、**直し忘れやすい**。[管理系の VLAN10 化の記録](../archive/management-vlan10.md)）。（2026-11-17。実機に流した）
 - [x] **Omada に本番設定を作る（有効にしない）**: VLAN 10/20/30/40/50/60/70、DHCP、mDNS、スイッチのポートプロファイル（ACL は、絞る日に作る）。画面で行う項目は、[Omada の本番設定の一覧](#omada-の本番設定の一覧段階-3-の準備画面操作)にある。（2026-11-11。下の一覧のとおり）
-- [x] **バックアップ**: Omada、Proxmox の `/etc/network/interfaces`、`terraform.tfstate`、Buffalo の設定を、Mac 以外にも保存する（Omada は当面 Mac だけ。[バックログ](../01-backlog.md)）。（2026-11-11 と 2026-11-17。iCloud Drive）
+- [x] **バックアップ**: Omada、Proxmox の `/etc/network/interfaces`、`terraform.tfstate`、Buffalo の設定を、Mac 以外にも保存する（Omada は当面 Mac だけ。[バックアップの提案](../proposals/offsite-backup.md)）。（2026-11-11 と 2026-11-17。iCloud Drive）
 - [x] **戻しの手順**（下記）を書く。**戻す時刻は決めない（決定 2026-11-10、[ADR-0030](../../../adr/0030-stage3-no-rollback-deadline.md)）**: 完了するまで作業する。作業中にインターネットが要るときは、建物（壁）の Wi-Fi に繋ぐ。（3-E に書いた）
 - [x] Tailscale の ACL・経路の承認の手順を確認する（`--advertise-routes=10.77.20.0/24,10.77.40.0/24`）。（2026-11-11 に確認。2026-11-17 に新しい 2 経路を承認した）
 
@@ -341,7 +341,7 @@ ER605 と SG2210P は同時に購入済みで、すでに繋いである（ER605
 | p3 | Buffalo（AP） | access VLAN30（untagged） |
 | p4 | メインディスプレイ（Dell U2725QE） | access VLAN30（untagged） |
 | p5 | リハーサル | 作業後に未使用にする |
-| p6 | 緊急用の入口（決定 2026-11-10） | native VLAN1 のまま（今の LAN に入る）。段階 3b で見直す（[管理系の VLAN10 化の提案](../proposals/management-vlan10.md#緊急用の入口)） |
+| p6 | 緊急用の入口（決定 2026-11-10） | native VLAN1 のまま（今の LAN に入る）。段階 3b で見直す（[管理系の VLAN10 化の記録](../archive/management-vlan10.md#緊急用の入口)） |
 | p7–p8 | 空き | 段階 4 で AP の trunk にする |
 
 スイッチ自身の管理 VLAN は、段階 3b まで VLAN1（`192.168.11.x`）のまま。段階 3b で 10（`10.77.10.2`）にする。
@@ -396,8 +396,8 @@ ER605 と SG2210P は同時に購入済みで、すでに繋いである（ER605
 | コントローラーの IP 変更 | **段階 3b に移した**（[ADR-0028](../../../adr/0028-defer-management-vlan10.md)）。ER605・SG2210P が追従するか。機器の接続先を直す手段が未定（検討中。3-A） |
 | 既定の LAN（VLAN1）の扱い | 段階 3b まで消さない（管理系が使う。[ADR-0028](../../../adr/0028-defer-management-vlan10.md)）。段階 3b のあとに、消せるか確かめる。消せなければ、使わない状態で残す |
 | 今の LAN の DHCP が配る DNS | **決定（2026-11-10）: ルーター（`192.168.11.1`）**（[ADR-0028](../../../adr/0028-defer-management-vlan10.md)）。ER605 の DNS プロキシが、今の LAN で外部の名前を引けることを確認した。内部の名前は引けない（IP で入る） |
-| 今の LAN の ACL | 管理系が今の LAN（VLAN1）に残るので、許可表の「Management」の行を、「今の LAN」に読み替えて作る（Trusted → 今の LAN は管理ポートだけ、Servers → 今の LAN は Caddy と node_exporter、Lab・IoT・Guests・DMZ → 今の LAN は拒否、今の LAN → 他は拒否）。リハーサルの `rh-` は、今の LAN を Servers の代理にした形なので、作り直す。**段階 3b までの暫定**なので、案は[管理系の VLAN10 化の提案](../proposals/management-vlan10.md#今の-lan-の-acl段階-3b-までの暫定)に書く。ACL を絞る日の前に、実機で確かめる（[ADR-0028](../../../adr/0028-defer-management-vlan10.md)、[ADR-0029](../../../adr/0029-stage3-acl-allow-all-then-tighten.md)。段階 3 の当日は全許可） |
-| 緊急用の入口 | 段階 3b まで、VLAN10 に端末を繋ぐ口がない。**決定（2026-11-10）: SG2210P の p6**（native VLAN1 で、今の LAN に入る）。ACL を絞る日の前に、届くことを確かめる（[管理系の VLAN10 化の提案](../proposals/management-vlan10.md#緊急用の入口)） |
+| 今の LAN の ACL | 管理系が今の LAN（VLAN1）に残るので、許可表の「Management」の行を、「今の LAN」に読み替えて作る（Trusted → 今の LAN は管理ポートだけ、Servers → 今の LAN は Caddy と node_exporter、Lab・IoT・Guests・DMZ → 今の LAN は拒否、今の LAN → 他は拒否）。リハーサルの `rh-` は、今の LAN を Servers の代理にした形なので、作り直す。**段階 3b までの暫定**なので、案は[管理系の VLAN10 化の記録](../archive/management-vlan10.md#今の-lan-の-acl段階-3b-までの暫定)に書く。ACL を絞る日の前に、実機で確かめる（[ADR-0028](../../../adr/0028-defer-management-vlan10.md)、[ADR-0029](../../../adr/0029-stage3-acl-allow-all-then-tighten.md)。段階 3 の当日は全許可） |
+| 緊急用の入口 | 段階 3b まで、VLAN10 に端末を繋ぐ口がない。**決定（2026-11-10）: SG2210P の p6**（native VLAN1 で、今の LAN に入る）。ACL を絞る日の前に、届くことを確かめる（[管理系の VLAN10 化の記録](../archive/management-vlan10.md#緊急用の入口)） |
 | ディスプレイの接続先 | **決定（運用者）: SG2210P の p4 に繋ぐ。** Buffalo は段階 4 で退役し、Buffalo が止まると有線のディスプレイも止まるため。ポート単位の VLAN 割り当てやミラーリングもしやすい。ケーブル C は届く |
 | Proxmox の NIC | `INC-2026-10-25` の e1000e の送信停止。ポートを付け替えるたびに、再発していないことを確認する |
 

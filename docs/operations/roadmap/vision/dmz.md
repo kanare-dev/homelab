@@ -157,4 +157,4 @@ Mac やスマホのファイルは、ホストを通らないので直接は見�
 ## 関連する検討
 
 - DMZ の通信は、[ネットワーク通信の収集・可視化](network-traffic-analysis.md)の対象に含めるかを、06 の Phase 2 で決める
-- Cloudflare Tunnel と Split-Horizon DNS の着手条件（[未着手の項目](../01-backlog.md)）は、公開用の Web サーバーを置くときに見直す
+- Cloudflare Tunnel と Split-Horizon DNS の着手条件（[提案](../proposals/cloudflare-tunnel.md)）は、公開用の Web サーバーを置くときに見直す

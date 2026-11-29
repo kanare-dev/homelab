@@ -7,7 +7,7 @@
 - **採用（未適用）**: 段階 3 の範囲の変更。決めたことは [ADR-0028](../../../adr/0028-defer-management-vlan10.md)、[ADR-0004](../../../adr/0004-vlan-cutover-all-at-once.md)、[移行計画](../archive/er605-sg2210p-migration-plan.md)の段階 3 に移した。この文書には、二重に書かない。
 - **採用（実施済み。2026-11-19）**: 段階 3b の順序（**機器を先に VLAN10 へ移し、そのあとコントローラーを移す**。[ADR-0031](../../../adr/0031-stage3b-devices-before-controller.md)、手順は[段階 3b の作業](../../runbooks/23-network-stage-3b-management-vlan10.md)）。下の「確かめる順序」の記録は、この決定に至った経緯。
 - **採用（実施済み。2026-11-20）**: 既定のネットワークの VLAN10 への統合（案 B。[ADR-0032](../../../adr/0032-merge-default-network-into-management-vlan10.md)、[手順書 25](../../runbooks/25-merge-default-network-into-vlan10.md)）。段階 3b は、これで完了。
-- **検討中**: ACL を絞る日の前に決める未決事項（[ADR-0029](../../../adr/0029-stage3-acl-allow-all-then-tighten.md)）。下に書く。
+- **不要になった（2026-11-30 に確認）**: ACL を絞る日の前に決める未決事項（[ADR-0029](../../../adr/0029-stage3-acl-allow-all-then-tighten.md)）。段階 3b（2026-11-19）と既定のネットワークの統合（2026-11-20）が、ACL を絞る日（2026-11-27）より前に終わったので、下の暫定のルールや今の LAN の扱いは要らなくなった。この文書は、経緯の記録として `archive/` に置く。
 
 ## 最終形（確定）
 
@@ -252,7 +252,7 @@ ER605 を初期化して、コントローラーに採用し直す案。
 
 絞る日の前に、次の 2 点を決める。
 
-- Tailscale 経由の管理アクセスを許すかどうか。許す場合は、`130` に 22 などを足すか、別のルールを作る。ただし、送信元が `vm-infra` に見えるので、ER605 の ACL では端末を区別できない。端末ごとに絞るなら、Tailscale 側の ACL（[バックログ](../01-backlog.md)）で行う。
+- Tailscale 経由の管理アクセスを許すかどうか。許す場合は、`130` に 22 などを足すか、別のルールを作る。ただし、送信元が `vm-infra` に見えるので、ER605 の ACL では端末を区別できない。端末ごとに絞るなら、Tailscale 側の ACL（[vm-infra の分割の提案](../proposals/vm-infra-split.md)）で行う。
 - 今の LAN を、広告し続けるかどうか。広告をやめると、外出先から管理系に入れなくなる。入るときは、緊急用の入口か、別の方法を使う。
 
 **同じ日に直すコード**: `vm-omada` の UFW は、Caddy からの 8043 を、`vm-infra` の旧アドレス（`192.168.11.11`）からだけ許可している（`ansible/inventory/group_vars/omada/vars.yml`）。段階 3 で `vm-infra` が `10.77.20.10` に移るので、**段階 3 のコードの準備で、`10.77.20.10` に直す**（直さないと、ACL と関係なく、`omada.lab.kanare.dev` が開けなくなる）。**9100（node_exporter）も同じ**: `vm-omada` の UFW は、`vm-monitoring` の旧アドレス（`192.168.11.13`）からだけ許可している（同じ `vars.yml` の 9 行目）。`vm-monitoring` が `10.77.20.11` に移るので、これも直す（直さないと、ACL が全許可でも、UFW で止まり、`vm-omada` の `TargetDown` が出る）。`vm-omada` は段階 3 で動かさないので、**直し忘れやすい**。`vm-infra`・`vm-apps`・`vm-code` の 9100 の許可も、同じ旧アドレスで書いてある（`group_vars/*/vars.yml`）ので、同じ作業で直す。機器のファームウェアの取得用の許可（`192.168.11.0/24` から 8043）は、機器が今の LAN に残るので、そのままでよい。

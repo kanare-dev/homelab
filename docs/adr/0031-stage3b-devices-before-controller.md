@@ -7,7 +7,7 @@
 
 [ADR-0028](0028-defer-management-vlan10.md) で、管理系（Proxmox ホスト、`vm-omada`、ER605・SG2210P）の VLAN10 化を、段階 3b に分けた。段階 3b の前提は、「`vm-omada` の住所が変わったとき、採用済みの機器（ER605・SG2210P）が付いてくること」だった。
 
-2026-11-18 に、実機で 2 回確かめた（[管理系の VLAN10 化の提案](../operations/roadmap/proposals/management-vlan10.md)）。
+2026-11-18 に、実機で 2 回確かめた（[管理系の VLAN10 化の記録](../operations/roadmap/archive/management-vlan10.md)）。
 
 - `vm-omada` に VLAN10 の NIC（`10.77.10.3`）を足し、「デバイス管理アクセス」で新しい住所を機器に伝えた。新しい住所は伝わった（機器が `10.77.10.3` に接続を試した）が、接続は完了しなかった。
 - 原因の一つは、非対称ルーティング（機器が旧 LAN から VLAN10 のアドレスに来た接続の返事が、`vm-omada` の旧 LAN 側の NIC から出る）だった。直しても、機器は付いてこなかった。
@@ -41,9 +41,9 @@
 
 ## 影響と再検討の条件
 
-- 未確認のことが残る: SG2210P の管理 VLAN を変える画面の場所と、そのときに切れないか。ER605 が、旧 LAN の自分の住所を送信元にする影響。「デバイス管理アクセス」が効くか。結果は、手順書と管理系の VLAN10 化の提案に記録する。
+- 未確認のことが残る: SG2210P の管理 VLAN を変える画面の場所と、そのときに切れないか。ER605 が、旧 LAN の自分の住所を送信元にする影響。「デバイス管理アクセス」が効くか。結果は、手順書と管理系の VLAN10 化の記録に記録する。
 - 手順 2 で SG2210P が付いてこなければ、「デバイス管理アクセス」は効かないと確定する。再採用を前提にした新しい ADR で、この判断を置き換える。
 - **実施の結果（2026-11-19）**: 手順 1・2 は成功した（SG2210P は `10.77.10.3` に付いてきた）。手順 3 の ER605 は、旧 LAN で導入されたまま、付いてこなかった（1 回目の再採用で、旧 LAN で発見・導入させても、同じだった）。**ER605 を初期化して、VLAN10 側だけで再採用する（2 回目）と、ER605 が `10.77.10.3` を覚え、手順 4（`vm-omada` を NIC 1 枚にする）まで完了した。** 決定の方向（機器を先に動かす）は正しかった。ER605 は、導入のときの住所を覚える、という知見は、[手順書 23](../operations/runbooks/23-network-stage-3b-management-vlan10.md) の補正に書いた。残りは、Proxmox ホストの移動と、既定の LAN の付け替え。
 - ADR-0028 は置き換えない。段階 3 の範囲の決定は、そのまま有効。
 
-詳細: [段階 3b の作業](../operations/runbooks/23-network-stage-3b-management-vlan10.md)、[段階 3b の前提と未決事項](../operations/roadmap/proposals/management-vlan10.md)、[第5章 ネットワーク](../architecture/hld/05-network.md)
+詳細: [段階 3b の作業](../operations/runbooks/23-network-stage-3b-management-vlan10.md)、[段階 3b の前提と未決事項](../operations/roadmap/archive/management-vlan10.md)、[第5章 ネットワーク](../architecture/hld/05-network.md)
