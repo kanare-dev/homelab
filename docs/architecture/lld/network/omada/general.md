@@ -59,7 +59,7 @@ ER605・SG2210P に共通の管理者のアカウントである（サイト設�
 
 | キー | 値 | 意味 | 理由・備考 |
 | --- | --- | --- | --- |
-| `remote-logging.remoteLog.enable` | `false` | 機器のログを syslog で送る | 受け手がまだ無い。syslog の収集は[ロードマップ 14](../../../../operations/roadmap/14-syslog-collection.md) で検討中。ゲートウェイ ACL のログを使うにも、これが要る |
+| `remote-logging.remoteLog.enable` | `false` | 機器のログを syslog で送る | 受け手がまだ無い。syslog の収集は[syslog 収集の提案](../../../../operations/roadmap/proposals/syslog-collection.md) で検討中。ゲートウェイ ACL のログを使うにも、これが要る |
 | `remote-logging.remoteLog.port` | `514` | syslog のポート | 既定 |
 | `remote-logging.remoteLog.moreClientLog` | `false` | クライアントのログも送る | 既定 |
 
@@ -69,7 +69,7 @@ API の呼び方を確かめていないので、書き出していない。値�
 
 | 項目 | 値 | 理由・備考 |
 | --- | --- | --- |
-| ルール | `mdns-trusted-iot`（**無効** → **有効（未適用）**） | 段階 4 で、テレビを `Onda-IoT` に移すときに有効にして、実機で確かめる（[ロードマップ 04](../../../../operations/roadmap/04-network-omada-vlan.md#段階-4-apeap)） |
+| ルール | `mdns-trusted-iot`（**無効** → **有効（未適用）**） | 段階 4 で、テレビを `Onda-IoT` に移すときに有効にして、実機で確かめる（[Omada・VLAN 化の構想](../../../../operations/roadmap/vision/omada-vlan.md#段階-4-apeap)） |
 | Bonjour サービス | AirPlay | **2026-11-28 に画面（ルールの編集）で見ると、選ばれていたのは AirPlay だけだった**。この文書は「AirPlay と Google Cast」と書いていた（ずれ）。テレビが Google TV なら Google Cast も要るので、有効にするときに足すかを決める。Google Cast は一覧に無いので、`Google Cast` / `_googlecast._tcp.local` を追加した（サービス ID は `_A._B.local` の形）。`_googlezone._tcp` などの追加が要るかは、有効にするときに確かめる |
 | バンド VLAN | VLAN ID 別 | |
 | サービスネットワーク VLAN | 50（IoT） | 機器（テレビなど）を置く側 |

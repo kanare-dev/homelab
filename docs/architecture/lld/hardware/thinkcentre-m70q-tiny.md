@@ -74,9 +74,9 @@ PSREF の Web ページは、表示にブラウザーが要る（取得は PDF �
 
 | 論点 | 分かること |
 | --- | --- |
-| NIC の増設 | PCIe スロットがなく、増設用の LAN もない（M.2 は WLAN 用と SSD 用）。OPNsense 用には別の PC が要る（[OPNsense 導入](../../../operations/roadmap/08-network-opnsense.md)）。通信の取得でも、Proxmox に USB NIC を足さない方針（[ネットワーク通信の収集・可視化](../../../operations/roadmap/06-network-traffic-analysis.md)） |
-| 単一の NIC と VLAN | NIC は 1 つで、SG2210P の p2 を trunk にして使う（[移行計画](../../../operations/roadmap/10-er605-sg2210p-migration-plan.md)）。この NIC（I219）では `e1000e` の送信停止が起きた（[INC-2026-10-25](../../../operations/incidents/2026-10-25-nic-hardware-unit-hang.md)）。ポートを付け替えるたびに再発を確認する |
+| NIC の増設 | PCIe スロットがなく、増設用の LAN もない（M.2 は WLAN 用と SSD 用）。OPNsense 用には別の PC が要る（[OPNsense 導入](../../../operations/roadmap/vision/opnsense.md)）。通信の取得でも、Proxmox に USB NIC を足さない方針（[ネットワーク通信の収集・可視化](../../../operations/roadmap/vision/network-traffic-analysis.md)） |
+| 単一の NIC と VLAN | NIC は 1 つで、SG2210P の p2 を trunk にして使う（[移行計画](../../../operations/roadmap/archive/er605-sg2210p-migration-plan.md)）。この NIC（I219）では `e1000e` の送信停止が起きた（[INC-2026-10-25](../../../operations/incidents/2026-10-25-nic-hardware-unit-hang.md)）。ポートを付け替えるたびに再発を確認する |
 | ストレージの余地 | M.2 の NVMe は 1 枚で、2.5 インチ HDD のベイが 1 つある（この機体で空いているかは未確認）。冗長化はしない方針（[システム構成・環境](../../hld/01-system.md#前提と制約)） |
 | メモリの速度 | 3200MHz のメモリを載せていても、i5-10400T では 2666MHz で動く（PSREF の注記） |
 | ラックへの収納 | 本体の幅は 179mm。10 インチラックに収まる（[10 インチラック](future/rack-10inch/README.md)）。動作温度は 35 ℃ まで。ラックの中で熱がこもらないようにする |
-| 電源 | 外付けアダプター。ラックに電源タップ用の棚は無い（[ラックの導入](../../../operations/roadmap/09-rack.md)） |
+| 電源 | 外付けアダプター。ラックに電源タップ用の棚は無い（[ラックの導入](../../../operations/roadmap/vision/rack.md)） |

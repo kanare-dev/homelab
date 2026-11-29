@@ -13,7 +13,7 @@ PNG（physical-diagram.png、ダーク版は physical-diagram-dark.png）も書�
 
 必要なもの: --png には Google Chrome（ヘッドレスで撮る。Playwright は要らない）。
 フォントは ../fonts/（Geist と JetBrains Mono。OFL。VLAN 化のあとの図と共通）を HTML に埋め込む。
-内容は docs/operations/roadmap/10-er605-sg2210p-migration-plan.md の「段階 3 の後」「ケーブルと電源」、
+内容は docs/operations/roadmap/archive/er605-sg2210p-migration-plan.md の「段階 3 の後」「ケーブルと電源」、
 docs/architecture/lld/network/omada-controller.md（ER605・SG2210P）のポート表、docs/architecture/hld/05-network.md に合わせる。
 食い違ったら、docs/ の文書のほうが正。
 

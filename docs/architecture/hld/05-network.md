@@ -1,6 +1,6 @@
 # 第5章 ネットワーク
 
-この章では、ネットワークの設計として、アドレス体系と VLAN による分割、機器の配置、通信ポリシー、外部との接続をまとめる。アドレスや DHCP の具体的な値は [IP アドレス一覧](../lld/network/ip-addresses.md)、ACL の書き方は [ACL の名前と説明の付け方](../lld/network/acl.md)、DNS とリバースプロキシの詳細は [DNS 構成](../lld/network/dns.md)と[リバースプロキシと TLS](../lld/network/reverse-proxy-tls.md)にある。まだ決まっていない項目は、[Omada 導入・VLAN 化のロードマップ](../../operations/roadmap/04-network-omada-vlan.md)で扱う。
+この章では、ネットワークの設計として、アドレス体系と VLAN による分割、機器の配置、通信ポリシー、外部との接続をまとめる。アドレスや DHCP の具体的な値は [IP アドレス一覧](../lld/network/ip-addresses.md)、ACL の書き方は [ACL の名前と説明の付け方](../lld/network/acl.md)、DNS とリバースプロキシの詳細は [DNS 構成](../lld/network/dns.md)と[リバースプロキシと TLS](../lld/network/reverse-proxy-tls.md)にある。まだ決まっていない項目は、[Omada 導入・VLAN 化のロードマップ](../../operations/roadmap/vision/omada-vlan.md)で扱う。
 
 ## 目的
 
@@ -46,7 +46,7 @@ VLAN の ID は、信頼度の高い順（内側から外側）に振り、外�
 | 40 | Lab | 一時的な検証用 VM、開発環境（`vm-dev`） |
 | 50 | IoT | テレビ（AirPlay / Google TV）などのデバイス |
 | 60 | Guests | 来客の端末 |
-| 70 | DMZ | ハニーポット、公開用 Web サーバー、`cloudflared`（検討中。[DMZ と外部公開](../../operations/roadmap/07-dmz.md)） |
+| 70 | DMZ | ハニーポット、公開用 Web サーバー、`cloudflared`（検討中。[DMZ と外部公開](../../operations/roadmap/vision/dmz.md)） |
 | 999 | Blackhole | 使わないポートの native。どこにも繋がない（[ADR-0032](../../adr/0032-merge-default-network-into-management-vlan10.md)） |
 
 ### WAN 側は設計から切り離す
@@ -55,7 +55,7 @@ VLAN の ID は、信頼度の高い順（内側から外側）に振り、外�
 
 **根拠**: 引っ越しで上流が変わる（共用ルーター、ONU、ホームゲートウェイなど）。LAN 側の VLAN・アドレス・ファイアウォールを上流から独立させておけば、引っ越し時に直すのは新ルーターの WAN 設定だけで済む。Tailscale は外向きの接続だけで成立するので、上流が二重 NAT でも CGNAT でも変わらず使える。
 
-**注意**: ルーターの WAN 側と LAN 側が同じアドレス帯だと、ルーターが正しく動かないことがある。上流が `10.x` 系を配っていると、`10.77.0.0/16` と被りうる。引っ越し先では、最初に、上流から受け取っているアドレス帯を確認する（[ロードマップ 04](../../operations/roadmap/04-network-omada-vlan.md)）。
+**注意**: ルーターの WAN 側と LAN 側が同じアドレス帯だと、ルーターが正しく動かないことがある。上流が `10.x` 系を配っていると、`10.77.0.0/16` と被りうる。引っ越し先では、最初に、上流から受け取っているアドレス帯を確認する（[Omada・VLAN 化の構想](../../operations/roadmap/vision/omada-vlan.md)）。
 
 ## ドメイン命名規約
 
@@ -86,16 +86,16 @@ Trusted は、WPA2 と WPA3 を兼ねる `Onda` の 1 つだけにする。Omada
 - **VM は VLAN タグ付きで割り当てる。** Proxmox のブリッジ（`vmbr0`）を VLAN-aware にし、VM ごとに VLAN ID を指定する。Terraform の VM モジュールに `vlan_id` を持たせる。
 - **スイッチの Proxmox 向けポートは trunk で、全 VLAN をタグ付きにする**（判断の記録: [ADR-0023](../../adr/0023-proxmox-trunk-all-tagged.md)）。Management・Servers・Trusted・Lab・IoT・Guests・DMZ を tagged で通し、native（untagged）は、どこにも繋がない `Blackhole`（VLAN 999）にする（2026-11-20 から。それまでは未使用の VLAN1）。**タグ付きに Management を必ず含める**（含めないと、VLAN10 が untagged になり、Proxmox・`vm-omada` に届かない）。全 VM は VLAN ID を必ず指定する（Management の `vm-omada` も `tag=10`）。タグなしの通信は、どこの VLAN にも入らない。native を `Blackhole` にした判断は [ADR-0032](../../adr/0032-merge-default-network-into-management-vlan10.md) に記録している。
 - **Omada コントローラーは Management の VM に置く。** 管理機器と同じ面に置き、Trusted・Servers・Lab から直接触れないようにする。現在は `10.77.10.3`（VLAN10）に置いている（[ADR-0031](../../adr/0031-stage3b-devices-before-controller.md)）。
-- **DMZ の VM は、Proxmox の同じブリッジに載せる場合、ホスト侵害のリスクが VLAN 分離だけでは消えない。** Proxmox の管理面を DMZ に出さず、仮想 NIC とブリッジの設定を確認する。DMZ の置き場所は、まず同じホストで検証し、将来は別の機器（小型 PC やラズパイなど）にする（検討中。[ロードマップ 04](../../operations/roadmap/04-network-omada-vlan.md)）。
+- **DMZ の VM は、Proxmox の同じブリッジに載せる場合、ホスト侵害のリスクが VLAN 分離だけでは消えない。** Proxmox の管理面を DMZ に出さず、仮想 NIC とブリッジの設定を確認する。DMZ の置き場所は、まず同じホストで検証し、将来は別の機器（小型 PC やラズパイなど）にする（検討中。[Omada・VLAN 化の構想](../../operations/roadmap/vision/omada-vlan.md)）。
 - **`vm-dev` は Lab、`vm-code` と `vm-apps` は Servers に置く。** 開発環境と一時的な検証用 VM は、常時稼働のサーバーと分け、Lab から他の VLAN へは入れないようにする。`vm-code` は常時稼働にしたいので Servers に置く。他の VM とは性質が違うので、`.30–.39` の「開発・作業用」の帯に置く（番号の整理のためで、隔離ではない。[ADR-0027](../../adr/0027-servers-octet-bands-and-emergency-dns.md)）。
 - **テレビは IoT に置く。** ベンダーのクラウドに繋がる機器であり、他の VLAN から隔離したい。ただし AirPlay・Cast の発見のために mDNS の中継が必要（次節）。
-- **Wi-Fi は、Buffalo（AP モード）が出す 1 つの SSID だけで、Trusted に入る。** Buffalo は VLAN に対応していないので、IoT と Guests の Wi-Fi は、Omada の AP を導入するまで作れない。AP モードの Buffalo の管理画面は Trusted にあり、実装が簡素な管理画面を Trusted から届く場所に置くことになる。AP を導入するまでの、期間を限った構成として受け入れている（[ロードマップ 04](../../operations/roadmap/04-network-omada-vlan.md)）。
+- **Wi-Fi は、Buffalo（AP モード）が出す 1 つの SSID だけで、Trusted に入る。** Buffalo は VLAN に対応していないので、IoT と Guests の Wi-Fi は、Omada の AP を導入するまで作れない。AP モードの Buffalo の管理画面は Trusted にあり、実装が簡素な管理画面を Trusted から届く場所に置くことになる。AP を導入するまでの、期間を限った構成として受け入れている（[Omada・VLAN 化の構想](../../operations/roadmap/vision/omada-vlan.md)）。
 
 ## mDNS（AirPlay / Google Cast）
 
 AirPlay も Google Cast も、機器の発見に mDNS を使う。mDNS の呼びかけは同じ VLAN の中にしか届かないため、Trusted のスマホ・Mac から IoT のテレビが見えなくなる。
 
-**対処**: ルーターまたは AP で mDNS の中継（リフレクター）を有効にし、Trusted と IoT の間でだけ中継する。Omada に該当機能がある（機種とコントローラーのバージョンによる）。実機で動くことは、まだ確かめていない（[ロードマップ 04](../../operations/roadmap/04-network-omada-vlan.md)）。
+**対処**: ルーターまたは AP で mDNS の中継（リフレクター）を有効にし、Trusted と IoT の間でだけ中継する。Omada に該当機能がある（機種とコントローラーのバージョンによる）。実機で動くことは、まだ確かめていない（[Omada・VLAN 化の構想](../../operations/roadmap/vision/omada-vlan.md)）。
 
 **関連する通信**:
 
@@ -132,7 +132,7 @@ AirPlay も Google Cast も、機器の発見に mDNS を使う。mDNS の呼び
 
 ### 個別の許可
 
-- **Management → Servers**: 許可するものがない。Management のホストは、DNS をルーター（`10.77.10.1`）に、NTP をインターネットのサーバーに向ける（[ADR-0007](../../adr/0007-vm-host-dns-is-router.md)。`vm-infra` に向けると、Proxmox ホストが、自分の上で動く VM に頼る循環になる）。syslog の収集（[ロードマップ 14](../../operations/roadmap/14-syslog-collection.md)。検討中）を採用したら、機器から `vm-monitoring` への 514 番だけを足す。
+- **Management → Servers**: 許可するものがない。Management のホストは、DNS をルーター（`10.77.10.1`）に、NTP をインターネットのサーバーに向ける（[ADR-0007](../../adr/0007-vm-host-dns-is-router.md)。`vm-infra` に向けると、Proxmox ホストが、自分の上で動く VM に頼る循環になる）。syslog の収集（[syslog 収集の提案](../../operations/roadmap/proposals/syslog-collection.md)。検討中）を採用したら、機器から `vm-monitoring` への 514 番だけを足す。
 - **Servers → Management**:
   - `vm-infra`（Caddy）→ Omada コントローラーの管理画面ポート（`10.77.10.3:8043`）、Proxmox `:8006`（`10.77.10.10`）。`omada.lab.kanare.dev`、`pve.lab.kanare.dev` の転送先である。ルーター・スイッチ・AP 本体の管理画面は、転送先にしない（下記「Trusted → Management」のとおり、採用中は設定に使えない）。
   - `vm-monitoring`（Prometheus）→ Proxmox と `vm-omada` の `:9100`（node_exporter）。
@@ -149,7 +149,7 @@ AirPlay も Google Cast も、機器の発見に mDNS を使う。mDNS の呼び
   - Lab からサーバーへの取得は許可しない（DNS を除く）。Lab の VM が Servers の何かを必要とするときは、その都度、宛先とポートを限って追加する。
 - **Servers → IoT**: 今は、許可するものがない（IoT に置く機器が決まったら、その都度、宛先とポートを限って追加する）。IoT からサーバーへの取得は許可しない。
 - **Management 以外の全 VLAN → `vm-infra:53`**: Management 以外の VLAN は、DNS を AdGuard に向ける。DHCP が配る DNS サーバーは `10.77.20.10`。Management は、緊急用プールもホストの設定もルーターの `10.77.10.1` を使うので、`vm-infra:53` を許可しない（[ADR-0027](../../adr/0027-servers-octet-bands-and-emergency-dns.md)）。
-- **インターネット → DMZ**: Tunnel（`cloudflared`）の外向き接続で届く通信が基本。ポート転送で受ける場合は、公開するポートだけ許可する（[DMZ と外部公開](../../operations/roadmap/07-dmz.md)）。
+- **インターネット → DMZ**: Tunnel（`cloudflared`）の外向き接続で届く通信が基本。ポート転送で受ける場合は、公開するポートだけ許可する（[DMZ と外部公開](../../operations/roadmap/vision/dmz.md)）。
 - **Lab・Guests・IoT・DMZ の隔離**: 他の VLAN のプライベートアドレス（`10.0.0.0/8`、`172.16.0.0/12`、`192.168.0.0/16`）への通信は、DNS と上記の例外を除きすべて拒否する。
 
 ## 回線と WAN
@@ -249,4 +249,4 @@ Omada コントローラー（`omada.lab.kanare.dev`）と Proxmox（`pve.lab.ka
 | Tailscale の ACL で管理画面を除外 | 未実施 |
 | 引っ越し後の上流ネットワーク対応 | 未定（[移行性](03-operations.md)） |
 
-VLAN の設計に関する未決事項（DMZ、mDNS の中継、テレビの追加通信、Wi-Fi の SSID、AP の機種など）は、[ロードマップ 04](../../operations/roadmap/04-network-omada-vlan.md#vlan-設計の未決事項検討中)にある。
+VLAN の設計に関する未決事項（DMZ、mDNS の中継、テレビの追加通信、Wi-Fi の SSID、AP の機種など）は、[Omada・VLAN 化の構想](../../operations/roadmap/vision/omada-vlan.md#vlan-設計の未決事項検討中)にある。

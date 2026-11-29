@@ -5,7 +5,7 @@
 
 ## 背景
 
-2026-11-28 に、運用者は、Omada の AP（EAP653）を購入した。[ロードマップ 04 の段階 4](../operations/roadmap/04-network-omada-vlan.md#段階-4-apeap) で、Buffalo（AP モード）を EAP653 に置き換え、SSID ごとに Trusted・IoT・Guests の VLAN を出す（SSID の名前は [ADR-0042](0042-ssid-names-by-vlan.md)）。
+2026-11-28 に、運用者は、Omada の AP（EAP653）を購入した。[Omada・VLAN 化の段階 4](../operations/roadmap/vision/omada-vlan.md#段階-4-apeap) で、Buffalo（AP モード）を EAP653 に置き換え、SSID ごとに Trusted・IoT・Guests の VLAN を出す（SSID の名前は [ADR-0042](0042-ssid-names-by-vlan.md)）。
 
 置き換える前に、AP を繋ぐスイッチのポート、ポートの VLAN、AP の IP を決める必要があった。以前の計画では、AP は SG2210P の p7 に繋ぐことになっていた。
 
@@ -25,7 +25,7 @@
 
 ## 受け入れるリスク
 
-- p3 は、部屋に出ている AP に繋がる。ネイティブが Management なので、AP を外して、そのケーブルに PC を挿すと、Management に入り、緊急用プールから IP を受け取れる。p8（復旧ポート）と違い、スイッチのそばではない場所に、Management の口が出ることになる。今の家の中で、他人がそのケーブルに PC を挿すことは考えにくいので、受け入れる。物理的に触られる心配が出たら、下の代替案 2 に切り替える（検討中として [ロードマップ 04](../operations/roadmap/04-network-omada-vlan.md#段階-4-apeap) に残す）。
+- p3 は、部屋に出ている AP に繋がる。ネイティブが Management なので、AP を外して、そのケーブルに PC を挿すと、Management に入り、緊急用プールから IP を受け取れる。p8（復旧ポート）と違い、スイッチのそばではない場所に、Management の口が出ることになる。今の家の中で、他人がそのケーブルに PC を挿すことは考えにくいので、受け入れる。物理的に触られる心配が出たら、下の代替案 2 に切り替える（検討中として [Omada・VLAN 化の構想](../operations/roadmap/vision/omada-vlan.md#段階-4-apeap) に残す）。
 - p3 で Buffalo と差し替えるので、Buffalo と EAP653 を並べて動かす時間は作れない。p3 の設定の変更と、機器の差し替えの間は、Wi-Fi が止まる。止まる時間を短くするため、EAP653 の SSID と VLAN は、コントローラーで先に作っておく。戻すときは、p3 を access（VLAN30）に戻し、Buffalo を挿し直す。
 
 ## 代替案
@@ -43,4 +43,4 @@
 - 段階 4 の前に、p3 と AP の設定値を、Omada のパラメーターシートに書く。書く前に、画面で項目と選択肢を確かめる（[ADR-0044](0044-verify-parameters-on-screen-before-writing.md)）。
 - 実機を変えたら、[IP アドレス一覧](../architecture/lld/network/ip-addresses.md)、`ap01.lab.kanare.dev` の A レコード（[ADR-0036](0036-a-record-for-every-fixed-ip-host.md)。今は Buffalo の `10.77.30.50` を指す）、as-is の構成図、物理構成図を直す。
 
-詳細: [ロードマップ 04](../operations/roadmap/04-network-omada-vlan.md#段階-4-apeap)、[EAP653 の資料](../architecture/lld/hardware/eap653.md)
+詳細: [Omada・VLAN 化の構想](../operations/roadmap/vision/omada-vlan.md#段階-4-apeap)、[EAP653 の資料](../architecture/lld/hardware/eap653.md)

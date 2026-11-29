@@ -50,7 +50,7 @@ VLAN を次の 7 本にする。ID は信頼度の高い順（内側から外側
 ## 影響と再検討の条件
 
 - 許可表は 6×7 から 7×8 になる。ADR 0015 の時点の「VLAN の数の妥当性」の判断（運用してから負荷を見て見直す）は引き継ぐ。
-- DMZ は VLAN60 から VLAN70 に変わる（[ADR 0016](0016-dmz-placement.md)、[DMZ と外部公開](../operations/roadmap/07-dmz.md)）。
+- DMZ は VLAN60 から VLAN70 に変わる（[ADR 0016](0016-dmz-placement.md)、[DMZ と外部公開](../operations/roadmap/vision/dmz.md)）。
 - ESP32 とテレビは `10.77.50.x`、`vm-dev` は `10.77.40.21` になる。
 - Tailscale の ACL（管理画面の外部到達の見直し）は、Servers と Lab の 2 つの範囲を前提に書く。
 - Containers VLAN は、次のいずれかが起きたときに再検討する。K8s の Pod や LoadBalancer の通信を、他の VLAN と別のルールで制限したくなった。LoadBalancer 用の IP 帯を独立して持ちたくなった。ノードが増えて Servers と混ぜたくなくなった。そのときは ID `80` を使う。

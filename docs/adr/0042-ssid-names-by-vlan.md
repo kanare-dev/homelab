@@ -7,7 +7,7 @@
 
 2026-11-03 に、運用者は、Buffalo（AP モード）の SSID を `Onda`（WPA2）と `Onda-Forte`（WPA3）に変えた。名前は、`canale` の由来のイタリア語から取った。Onda は波、Forte は強いという意味である。どちらも Trusted（VLAN30）に入る。
 
-2026-11-28 に、運用者は、Omada の AP（EAP653）を購入した。これで、[ロードマップ 04 の段階 4](../operations/roadmap/04-network-omada-vlan.md#段階-4-apeap) で、IoT と Guests の SSID を出せるようになる。ロードマップには、VLAN ごとの SSID を `Onda-iot`、`Onda-guest` にする案が書いてあった。しかし、この案は、`Forte`（先頭が大文字のイタリア語）と書き方がそろっていなかった。また、SSID を足すたびに名前を考えずに済むように、付け方を規約として決めることにした。
+2026-11-28 に、運用者は、Omada の AP（EAP653）を購入した。これで、[Omada・VLAN 化の段階 4](../operations/roadmap/vision/omada-vlan.md#段階-4-apeap) で、IoT と Guests の SSID を出せるようになる。ロードマップには、VLAN ごとの SSID を `Onda-iot`、`Onda-guest` にする案が書いてあった。しかし、この案は、`Forte`（先頭が大文字のイタリア語）と書き方がそろっていなかった。また、SSID を足すたびに名前を考えずに済むように、付け方を規約として決めることにした。
 
 ## 決定
 
@@ -50,4 +50,4 @@
 - SSID を足すときは、この規約で名前を決め、[第5章 ネットワーク](../architecture/hld/05-network.md#ssid-の命名規約)の表を更新する。
 - Omada の SSID の設定は GUI でしか変えられないので、文書を先に直し、マージしてから実機を変える（[ADR-0033](0033-docs-first-by-change-type-and-diagram-order.md)）。
 
-詳細: [第5章 ネットワーク](../architecture/hld/05-network.md#ssid-の命名規約)、[ロードマップ 04](../operations/roadmap/04-network-omada-vlan.md)、[ADR-0035](0035-network-device-names-by-role.md)（ネットワーク機器のホスト名）
+詳細: [第5章 ネットワーク](../architecture/hld/05-network.md#ssid-の命名規約)、[Omada・VLAN 化の構想](../operations/roadmap/vision/omada-vlan.md)、[ADR-0035](0035-network-device-names-by-role.md)（ネットワーク機器のホスト名）

@@ -9,7 +9,7 @@
 
 [第5章 ネットワーク](../architecture/hld/05-network.md)の初版は、SG2210P の Proxmox 向けポート（p2）を、Management を native（untagged）、そのほかの VLAN をタグ付きにする trunk としていた。Proxmox ホストは `vmbr0` に直接 IP を付け、ホストが落ちたときに、タグなしで届くようにするためだった。
 
-[移行計画](../operations/roadmap/10-er605-sg2210p-migration-plan.md)の検討で、次の問題が見えた。
+[移行計画](../operations/roadmap/archive/er605-sg2210p-migration-plan.md)の検討で、次の問題が見えた。
 
 - Terraform で `vlan_id` を付け忘れた VM は、タグなしで出て、native の Management に入る。最も強い VLAN に、事故で入る。
 - Management の VM（`vm-omada`）は、タグなしで繋ぐ特別扱いになる。Proxmox のブリッジは、タグ付きの VLAN10 の VM と、タグなしのホストを、別の面として扱うため。

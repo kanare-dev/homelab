@@ -64,7 +64,7 @@ IoT の端末の多くは、端末の側でホスト名を決められない。�
 ## 影響と再検討の条件
 
 - 構成図（as-is と to-be）のラベルを、この決まりで書き直した。to-be の図は、3 行目の製品名が長いので、IoT と Guests の枠を同じ幅のまま広げ、図の幅も広げた。
-- 段階 4 で、Omada のクライアント名を登録し、`tv01` と `cam01` の DHCP 予約と A レコードを足す（[ロードマップ 04](../operations/roadmap/04-network-omada-vlan.md)、[IP アドレス一覧](../architecture/lld/network/ip-addresses.md)）。
+- 段階 4 で、Omada のクライアント名を登録し、`tv01` と `cam01` の DHCP 予約と A レコードを足す（[Omada・VLAN 化の構想](../operations/roadmap/vision/omada-vlan.md)、[IP アドレス一覧](../architecture/lld/network/ip-addresses.md)）。
 - 同じ役割の端末が増えたら、番号を進める（`hub02`）。役割の略が決まっていない端末を足すときは、同じ形で略を決め、この ADR の表に足さずに IP アドレス一覧と構成図に書く。
 - macOS の「プライベート Wi-Fi アドレス」を「ローテーション」にすると、アドレスが変わるたびに、Omada のクライアントが増える。`Onda` では「固定」にする（iPhone と iPad も「固定」にしてある）。
 - `dock01` に付けた予約や ACL は、ドックに挿したどの PC にも効く。PC ごとに通信を分けて扱う必要が出たら（Mac だけを許可したいなど）、PC ごとに MAC アドレスを分ける案を考え直す。

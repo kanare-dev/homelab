@@ -15,7 +15,8 @@
 
 ## 運用ドキュメント
 
-- 検討と採用の分け方: 案・選択肢・リスクは、採用前は `docs/operations/roadmap/` に「検討中」と明記して書く。設計書と ADR に書くのは、ユーザーが採用を決めたあと（同じ変更で両方に移す）。会話に出ただけの案を設計書・ADR に書かない。詳細は `docs/README.md` の「文書の運用」。
+- 検討と採用の分け方: 案・選択肢・リスクは、採用前は `docs/operations/roadmap/proposals/` に「検討中」と明記して書く。設計書と ADR に書くのは、ユーザーが採用を決めたあと（同じ変更で両方に移す）。会話に出ただけの案を設計書・ADR に書かない。詳細は `docs/README.md` の「文書の運用」。
+- ロードマップの置き方（[ADR-0047](docs/adr/0047-roadmap-split-by-kind.md)）: 案の比較が要らず 1 つの作業で終わるタスクは GitHub Issues に、本文を短く書く（理由や案は提案へリンク）。案の比較があるものは `roadmap/proposals/<名前>.md` に 1 件 1 ファイルで書き、冒頭に状態（検討中 / 採用 / 見送り / 廃止）を書く。長い期間の目標は `roadmap/vision/` に書く。番号は付けない。採用・完了したら `roadmap/archive/` に移し、Issue は閉じる。完了の一覧は作らない。ファイルを足したら `roadmap/README.md` の一覧を更新する。
 - ネットワーク機器の設定値: ER605・SG2210P と Omada コントローラーの設定は `docs/architecture/lld/network/omada/`（画面の区分ごとのパラメーターシート。構成・運用・変更履歴は `omada-controller.md`）、Buffalo の設定は `docs/architecture/lld/network/wsr-1800ax4p.md`、ThinkCentre（Proxmox ホスト）の設定は `docs/architecture/lld/platform/proxmox-host.md` を正とする。機器の仕様と公式資料は `docs/architecture/lld/hardware/<型番>.md` に置く。Omada の設定を変えたら、`make omada-export` で実機の値を `docs/architecture/lld/network/omada/snapshot/` に書き出し、`git diff` で意図した変更だけかを確かめて、文書と同じ変更でコミットする（[ADR-0041](docs/adr/0041-omada-settings-exported-by-open-api.md)）。**文書を、いつ更新するかは、変更の種類で分ける**: GUI でしか変えられない設定（Omada）と、壊れると影響が大きい変更（VLAN、ACL、DNS、ルーター）は、**文書が先**（変更後の値を PR で書き、マージしてから、実機を変える。**パラメーターシートに書く値は、机上で決めず、実機の画面を開いて、項目があり、その値を選べることを確かめてから書く。確かめる間は保存・適用・削除をしない**。画面で確かめていない値は、パラメーターシートに書かず、ロードマップか手順書に「未確認」で書く。[ADR-0044](docs/adr/0044-verify-parameters-on-screen-before-writing.md)）。コードで管理する設定（Terraform、Ansible、AdGuard の設定ファイル、Tailscale の ACL）と、小さく戻しやすい変更は、**同じ変更（同じ PR）**で文書を更新する。どちらも、実施のあと、「確認済み」にして、**予測が外れた点を同じ文書に書き**、変更履歴に 1 行足す。秘密の値と機器の MAC アドレスは書かない（台帳へ）。
 - 設定値の正（[ADR-0040](docs/adr/0040-config-source-of-truth-by-location.md)）: 正は置き場所ごとに 1 か所にする。コードで管理する設定（Terraform、Ansible、Docker Compose）はコードが正で、詳細設計書には意図とコードへのリンクを書き、値を写さない。コードに移せる設定（Tailscale の ACL のポリシー、AdGuard Home の設定）は、コードに移す。画面にしか置けない設定（Omada、Buffalo、Cloudflare など）は、詳細設計書（パラメーターシート）を正とする。
 - 設計書: 基本設計（HLD）は `docs/architecture/hld/`（第1章 システム構成・環境、第2章 信頼性、第3章 運用・保守、第4章 性能・拡張性、第5章 ネットワーク、第6章 セキュリティ。構成と方式の方針を書く）、詳細設計（LLD）は `docs/architecture/lld/`（サービス別の詳細と、IP アドレス一覧のような具体的な値を書く）。構成を変えたら、該当する設計書を更新する（タイミングは、上の「文書を、いつ更新するか」の分け方に従う）。目次は `docs/architecture/README.md`、`docs/README.md`。
@@ -25,7 +26,7 @@
 - `docs/README.md`: ディレクトリやファイルを追加・削除・改名したら、「リポジトリ構成」とディレクトリの表を更新する。`README.md`（リポジトリのトップ）は、最初の画面（ロゴ、説明、バッジ、構成図）を簡潔に保ち、設計書の一覧が変わったら「Documents」の表を更新する。細かい設計内容は README に書かず、設計書に書く。
 - 監視・アラート: `docs/architecture/lld/platform/monitoring.md`
 - 障害記録: `docs/operations/incidents/`
-- サービスカタログ（`docs/homelab-service-catalog.md`）: ツールの導入・削除・見送りの判断、新しい候補が話題に出たとき、計画や検討の状況が変わったときは、同じ変更で表の「状況」（導入済み / 計画中 / 検討中 / 見送り / 未検討）を更新する。表に無いツールは行を追加する。会話に出たサービスは、導入するか分からなくても「未検討」で積極的に追記する（網羅するほどよい）。外したものは「廃止」にして行を残す。根拠は「根拠・備考」の列に、設計書・ADR・ロードマップへのリンクで示す。見送り・廃止の理由と再検討の条件は `docs/operations/roadmap/03-deferred.md` に書く。同じ役割のツールは末尾の「役割別の採用状況」も更新する。
+- サービスカタログ（`docs/homelab-service-catalog.md`）: ツールの導入・削除・見送りの判断、新しい候補が話題に出たとき、計画や検討の状況が変わったときは、同じ変更で表の「状況」（導入済み / 計画中 / 検討中 / 見送り / 未検討）を更新する。表に無いツールは行を追加する。会話に出たサービスは、導入するか分からなくても「未検討」で積極的に追記する（網羅するほどよい）。外したものは「廃止」にして行を残す。根拠は「根拠・備考」の列に、設計書・ADR・ロードマップへのリンクで示す。見送り・廃止の理由と再検討の条件は、`docs/operations/roadmap/proposals/` の提案に、状態を「見送り」か「廃止」にして書く。同じ役割のツールは末尾の「役割別の採用状況」も更新する。
 - 新しい設計書・手順を追加したら、`docs/README.md` と該当ディレクトリの README の一覧も更新する。
 - 設定変更で監視や容量に影響する場合は、`docs/architecture/lld/platform/monitoring.md` の「容量の上限設定」の表も更新する。
 

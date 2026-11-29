@@ -23,7 +23,7 @@ API では読んでいない（書き出していない）。画面で見た値�
 | `general.name` | `kanare-homelab` | コントローラーの名前 | |
 | `general.region` / `general.timeZone` | `Japan` / `Asia/Tokyo` | 国・地域、タイムゾーン | |
 | `general.dst.enable` | `false` | 夏時間 | 日本に夏時間は無い |
-| `syslog.enable` / `syslog.port` | `false` / `514` | コントローラー自身のログを syslog で送る | 受け手がまだ無い（[ロードマップ 14](../../../../operations/roadmap/14-syslog-collection.md)） |
+| `syslog.enable` / `syslog.port` | `false` / `514` | コントローラー自身のログを syslog で送る | 受け手がまだ無い（[syslog 収集の提案](../../../../operations/roadmap/proposals/syslog-collection.md)） |
 | `webhook` | なし | Webhook の送り先 | 使わない。通知は Prometheus と Alertmanager で行う |
 
 ## データの保持（retention）
