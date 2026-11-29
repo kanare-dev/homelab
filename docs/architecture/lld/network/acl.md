@@ -1,6 +1,6 @@
 # ACL の名前と説明の付け方
 
-この文書では、Omada のゲートウェイの ACL（LAN → LAN）に作るルールについて、名前と説明の付け方を決める。ルールの元になる許可表は、[第5章 ネットワーク](../../hld/05-network.md#通信ポリシー)にある。**リハーサル（[Runbook](../../../operations/runbooks/22-network-stage-3-rehearsal.md)）でも、本番（[段階 3 の Runbook](../../../operations/runbooks/21-network-cutover-stage-3.md)）でも、同じ書き方にする。**
+この文書では、Omada のゲートウェイの ACL（LAN → LAN）に作るルールについて、名前と説明の付け方を決める。ルールの元になる許可表は、[第5章 ネットワーク](../../hld/05-network.md#通信ポリシー)にある。**リハーサル（[変更作業の手順](../../../operations/changes/network-stage-3-rehearsal.md)）でも、本番（[段階 3 の作業](../../../operations/changes/network-cutover-stage-3.md)）でも、同じ書き方にする。**
 
 - **評価は上から順**。順序が分かるように、**名前の頭に番号を付ける**（間を空けて振り、あとで間に足せるようにする）。
   - `1xx`: 個別の許可（許可表の「許可」「のみ」の行）

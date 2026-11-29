@@ -1,6 +1,8 @@
 # ゲートウェイの ACL を絞る
 
-段階 3 のあと全許可のまま運用している ER605 のゲートウェイ ACL（LAN → LAN）を、[通信ポリシー](../../architecture/hld/05-network.md#通信ポリシー)の内容に絞る（[ADR-0029](../../adr/0029-stage3-acl-allow-all-then-tighten.md)、[ADR-0034](../../adr/0034-acl-for-vlan-boundaries-ufw-for-ports.md)）。[段階 3 の当日の作業](21-network-cutover-stage-3.md)の手順 8 を、この手順書で置き換える。
+**状態: 実施済み（2026-11-27）。**
+
+段階 3 のあと全許可のまま運用している ER605 のゲートウェイ ACL（LAN → LAN）を、[通信ポリシー](../../architecture/hld/05-network.md#通信ポリシー)の内容に絞る（[ADR-0029](../../adr/0029-stage3-acl-allow-all-then-tighten.md)、[ADR-0034](../../adr/0034-acl-for-vlan-boundaries-ufw-for-ports.md)）。[段階 3 の当日の作業](network-cutover-stage-3.md)の手順 8 を、この手順書で置き換える。
 
 - 作るルールとグループの値は、[Omada コントローラーの設定値](../../architecture/lld/network/omada/security.md#ゲートウェイ-acl)を正とする。名前と説明の付け方は、[ACL の名前と説明の付け方](../../architecture/lld/network/acl.md)にある。
 - **文書が先**の変更である（[ADR-0033](../../adr/0033-docs-first-by-change-type-and-diagram-order.md)）。この手順書と設定値をマージしてから、実機を変える。
@@ -15,7 +17,7 @@
 
 ## 確認に使う端末
 
-**Tailscale をオンにした Mac では、確認しない。** その Mac から Servers・Lab への通信は、ER605 を通らず、Tailscale の subnet router（`vm-infra`）を経由するので、ACL を確かめたことにならない（[段階 3 の手順 7](21-network-cutover-stage-3.md#7-疎通の確認)）。
+**Tailscale をオンにした Mac では、確認しない。** その Mac から Servers・Lab への通信は、ER605 を通らず、Tailscale の subnet router（`vm-infra`）を経由するので、ACL を確かめたことにならない（[段階 3 の手順 7](network-cutover-stage-3.md#7-疎通の確認)）。
 
 | 端末 | VLAN | 使い方 |
 | --- | --- | --- |

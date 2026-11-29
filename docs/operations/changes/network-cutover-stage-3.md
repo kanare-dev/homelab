@@ -1,19 +1,21 @@
 # 段階 3 の当日の作業（VLAN と `10.77.x.x` への一斉切り替え）
 
-VLAN を有効にし、全ホストの IP を `192.168.11.x` から `10.77.<VLAN>.x` に付け替える日の手順。**ホストのアドレス付け替えは 1 回だけ**（[ADR-0004](../../adr/0004-vlan-cutover-all-at-once.md)）。段階 1・2（[当日の作業](20-network-cutover-stage-1-2.md)）が済んでいることが前提。作業時間は、数時間を見込む。
+**状態: 実施済み（2026-11-17）。**
+
+VLAN を有効にし、全ホストの IP を `192.168.11.x` から `10.77.<VLAN>.x` に付け替える日の手順。**ホストのアドレス付け替えは 1 回だけ**（[ADR-0004](../../adr/0004-vlan-cutover-all-at-once.md)）。段階 1・2（[当日の作業](network-cutover-stage-1-2.md)）が済んでいることが前提。作業時間は、数時間を見込む。
 
 - 当日の順にチェックしながら進めるための文書。手順の根拠と、決めた経緯は[移行計画](../roadmap/archive/er605-sg2210p-migration-plan.md)の「段階 3」と、[第5章 ネットワーク](../../architecture/hld/05-network.md)にある。手順を変えたら、計画も同じ変更で直す。
 - 新しい IP は [IP アドレス一覧](../../architecture/lld/network/ip-addresses.md)、設定の対応表（ER605 の VLAN インターフェース、SG2210P のポート、Proxmox）は計画の「3-B」にある。
-- 秘密の値と、機器の MAC アドレスは、この文書に書かない（台帳へ。[シークレット](03-secrets.md)）。
+- 秘密の値と、機器の MAC アドレスは、この文書に書かない（台帳へ。[シークレット](../runbooks/03-secrets.md)）。
 - **管理系（Proxmox ホスト、`vm-omada`、ER605・SG2210P）は、段階 3 では動かさない**（[ADR-0028](../../adr/0028-defer-management-vlan10.md)）。手順 3・4 は、段階 3b に移した（この文書では行わない。下書きとして残す）。今の LAN（VLAN1）は、止めず、消さない。
 - **ACL は、当日は全許可のまま切り替え、絞るのは別の日に行う**（[ADR-0029](../../adr/0029-stage3-acl-allow-all-then-tighten.md)）。手順 8 は、別の日の作業。
-- **この文書は、実機でのリハーサルの前に書いた。** リハーサルの結果は、[リハーサル](22-network-stage-3-rehearsal.md)にある。結果で、手順が変わりうる。
+- **この文書は、実機でのリハーサルの前に書いた。** リハーサルの結果は、[リハーサル](network-stage-3-rehearsal.md)にある。結果で、手順が変わりうる。
 
 ## 0. 前提の確認（開始の前に）
 
 計画の「3-A. 準備」が、すべて済んでいること。
 
-- [x] **リハーサルが済んでいる**: 検証端末を SG2210P の p5（VLAN30）と p6（VLAN50）に繋ぎ、本番と同じ設定で次を確かめた。（2026-11-06・11-09。結果は[リハーサル](22-network-stage-3-rehearsal.md)）
+- [x] **リハーサルが済んでいる**: 検証端末を SG2210P の p5（VLAN30）と p6（VLAN50）に繋ぎ、本番と同じ設定で次を確かめた。（2026-11-06・11-09。結果は[リハーサル](network-stage-3-rehearsal.md)）
   - Gateway ACL で、Trusted → IoT は通り、IoT → Trusted は拒否される。戻りの通信が通る。末尾の全拒否が効く。
   - DHCP が VLAN ごとに配る（DNS は `10.77.20.10`）。
 - **（段階 3b の前提に移した。段階 3 では不要）コントローラーの IP 変更への追従を確かめる**: `vm-omada` が `192.168.11.12` から `10.77.10.3` に変わったとき、ER605 と SG2210P が付いてくる。付いてこない場合の手順（接続先の再設定、または機器のリセットと再採用）を、リハーサルで確かめて書いてある。
@@ -31,7 +33,7 @@ VLAN を有効にし、全ホストの IP を `192.168.11.x` から `10.77.<VLAN
 
 - **戻す時刻は決めない**（決定 2026-11-10、[ADR-0030](../../adr/0030-stage3-no-rollback-deadline.md)）。完了するまで作業する。
 - [x] 作業中にインターネットが要るとき（調べもの、ファームウェアの取得）に、端末を建物（壁）の Wi-Fi に繋げることを確かめておく。（実施済み。2026-11-17。運用者の報告）
-- [x] 物理コンソール（キーボードとモニター）を、Proxmox にすぐ繋げられる状態にする（成功すれば使わない。ホストのネットワーク設定を誤ると、SSH も Web UI も使えなくなるための保険）。自動で元に戻るタイマーを仕掛ける方法もある（[リハーサル](22-network-stage-3-rehearsal.md)の B）。（実施済み。2026-11-17。運用者の報告）
+- [x] 物理コンソール（キーボードとモニター）を、Proxmox にすぐ繋げられる状態にする（成功すれば使わない。ホストのネットワーク設定を誤ると、SSH も Web UI も使えなくなるための保険）。自動で元に戻るタイマーを仕掛ける方法もある（[リハーサル](network-stage-3-rehearsal.md)の B）。（実施済み。2026-11-17。運用者の報告）
 - [x] Mac に、有線の口（手順 2 で Buffalo の画面に入るときに使う）と、固定 IP を振る手段がある。外出先との確認用に、スマホを用意する。（実施済み。2026-11-17。運用者の報告）
 - [x] 作業中に出るアラート（`GatewayUnreachable`、`TargetDown`、`PveVmStopped`、Heartbeat）は、想定内。（実施済み。2026-11-17。運用者の報告）
 
@@ -58,7 +60,7 @@ VLAN を有効にし、全ホストの IP を `192.168.11.x` から `10.77.<VLAN
 ## 2. Omada の本番設定を有効にする
 
 1. `vm-dev` を止める。最終のバックアップ（Omada、Proxmox の `/etc/network/interfaces`、`terraform.tfstate`）を取る。
-2. Omada: 本番の設定を有効にする（VLAN、DHCP、ACL。**ACL は最初は緩め（全許可）**）。SG2210P の p1・p3 を、新しい設定にする。**ポートの設定は、ネットワークを作るウィザードの「Select Device Port」ではなく、ポートの画面（Devices → `sg2210p` → Ports → Edit Port）で行う**（ウィザードでポートを選ぶと、そのポートが、その VLAN のアクセスポート（Native が書き換わり、タグ付きは Block All）になる。トランクの p1・p2 は選ばない。[INC-2026-11-08](../incidents/2026-11-08-sg2210p-native-vlan-overwrite.md)）。変更のたびに、**Proxmox（p2）に届くか**を確認する。届かなくなったら、[障害時切り分け](11-troubleshooting.md#proxmox-ホストと全-vm-にlan-から届かない)の切り戻し（ER605 の LAN ポートに直結）。
+2. Omada: 本番の設定を有効にする（VLAN、DHCP、ACL。**ACL は最初は緩め（全許可）**）。SG2210P の p1・p3 を、新しい設定にする。**ポートの設定は、ネットワークを作るウィザードの「Select Device Port」ではなく、ポートの画面（Devices → `sg2210p` → Ports → Edit Port）で行う**（ウィザードでポートを選ぶと、そのポートが、その VLAN のアクセスポート（Native が書き換わり、タグ付きは Block All）になる。トランクの p1・p2 は選ばない。[INC-2026-11-08](../incidents/2026-11-08-sg2210p-native-vlan-overwrite.md)）。変更のたびに、**Proxmox（p2）に届くか**を確認する。届かなくなったら、[障害時切り分け](../runbooks/11-troubleshooting.md#proxmox-ホストと全-vm-にlan-から届かない)の切り戻し（ER605 の LAN ポートに直結）。
    - p1: untagged VLAN1、tagged 10/20/30/40/50/60/70
    - p3（Buffalo）: access VLAN30（untagged）
    - p4（ディスプレイ）: access VLAN30（untagged）
@@ -87,7 +89,7 @@ VLAN を有効にし、全ホストの IP を `192.168.11.x` から `10.77.<VLAN
 
 1. 現在の `/etc/network/interfaces` を、退避する（戻すときに使う）。
 2. `vmbr0` の IP を外し、タグ付きの `vmbr0.10` に `10.77.10.10/24`（ゲートウェイ `10.77.10.1`）を設定する。
-3. 反映する。**`ifreload -a -n`（ドライラン）は、VLAN を作る設定ではエラーになる**（ifupdown2 の不具合。リハーサルで確認）ので、事前の検証には使えない。リハーサルでは、`ifup vmbr0.10` で `vmbr0.10` だけを上げて成功した（[リハーサル C-1](22-network-stage-3-rehearsal.md#c-1-vmbr010-の試験)）。当日は、`vmbr0` の IP を変えるので、`ifreload -a`（または再起動）が要る。物理コンソールかタイマーを必ず使う。
+3. 反映する。**`ifreload -a -n`（ドライラン）は、VLAN を作る設定ではエラーになる**（ifupdown2 の不具合。リハーサルで確認）ので、事前の検証には使えない。リハーサルでは、`ifup vmbr0.10` で `vmbr0.10` だけを上げて成功した（[リハーサル C-1](network-stage-3-rehearsal.md#c-1-vmbr010-の試験)）。当日は、`vmbr0` の IP を変えるので、`ifreload -a`（または再起動）が要る。物理コンソールかタイマーを必ず使う。
 4. 確認: [ ] Proxmox が `10.77.10.10` で、Mac（Trusted）から届く。[ ] `nic0` が up で、e1000e の送信停止（`INC-2026-10-25`）が再発していない（`dmesg` に `Hardware Unit Hang` が出ていない）　[ ] VM が動き続けている
 
 届かないとき: `vmbr0.10` を外し、退避した `/etc/network/interfaces` に戻す（[戻し方](#戻し方)の 2）。
@@ -96,7 +98,7 @@ p2 のスイッチ側の設定は、準備（手順 0）のまま（untagged VLA
 
 ## 4. `vm-omada` を `10.77.10.3` にする（段階 3b に移した。段階 3 では行わない）
 
-> **段階 3b に移した**（[ADR-0028](../../adr/0028-defer-management-vlan10.md)）。機器の接続先を直す手段が決まってから行う（[リハーサルの C-2](22-network-stage-3-rehearsal.md)）。以下は、下書き。
+> **段階 3b に移した**（[ADR-0028](../../adr/0028-defer-management-vlan10.md)）。機器の接続先を直す手段が決まってから行う（[リハーサルの C-2](network-stage-3-rehearsal.md)）。以下は、下書き。
 
 1. `vm-omada` の IP を `10.77.10.3`、VLAN を 10（`tag=10`）にする。
 2. ER605・SG2210P が追従することを確かめる（手順 0 で確かめた手順）。追従しないときは、そこで書いた手順に従う（接続先の再設定、または機器のリセットと再採用）。
@@ -108,7 +110,7 @@ p2 のスイッチ側の設定は、準備（手順 0）のまま（untagged VLA
 **`vm-infra` を最初にする**（DNS を先に戻す）。
 
 0. `vm-omada` は、変えない（段階 3b まで、`192.168.11.12`・タグなし）。今の LAN の DHCP が配る DNS は、ルーター（`192.168.11.1`）にする（決定。[ADR-0028](../../adr/0028-defer-management-vlan10.md)）。Wi-Fi の端末が Trusted に移った（手順 2 のあと）ら変える。今は、Wi-Fi の端末が AdGuard を外れるので、変えない。
-1. `terraform apply` で、`vm-infra` の IP（`10.77.20.10`）と VLAN（20）を変える。VM ごとに分けるときは、`-target='module.vm["vm-infra"]'` のように指定する。`vm_state` は `ignore_changes` なので、止まっている `vm-dev` は、`apply` で起動しない（`vm-dev` だけの `apply` で確認済み。[リハーサルの D](22-network-stage-3-rehearsal.md#d-vm-dev-で-terraform-apply-を試す2026-11-11)）。**`apply` の前に、`plan` を見て、各 VM の VLAN タグの差分（`0 -> 20` など）が出ていること**を確かめる。apply で VM が再起動するときは、[apply による再起動](15-terraform-apply-restart.md)。
+1. `terraform apply` で、`vm-infra` の IP（`10.77.20.10`）と VLAN（20）を変える。VM ごとに分けるときは、`-target='module.vm["vm-infra"]'` のように指定する。`vm_state` は `ignore_changes` なので、止まっている `vm-dev` は、`apply` で起動しない（`vm-dev` だけの `apply` で確認済み。[リハーサルの D](network-stage-3-rehearsal.md#d-vm-dev-で-terraform-apply-を試す2026-11-11)）。**`apply` の前に、`plan` を見て、各 VM の VLAN タグの差分（`0 -> 20` など）が出ていること**を確かめる。apply で VM が再起動するときは、[apply による再起動](../runbooks/15-terraform-apply-restart.md)。
 2. `vm-infra` が上がったら確認する: [ ] `10.77.20.10` で届く　[ ] AdGuard が `:53` で応答する
 3. 残りの VM を、順に変える。
 
@@ -122,15 +124,15 @@ p2 のスイッチ側の設定は、準備（手順 0）のまま（untagged VLA
 
    VMID は変えない（付け替えは、切り替えのあとの VM の作り直しで行う。[ADR-0026](../../adr/0026-vmid-from-vlan-and-octet.md)）。
 
-   **実施の記録（2026-11-17）**: 新アドレスのコードを `docs/stage3-prep` に取り込み（`stage3/new-addresses` に本線を merge してから、本線を fast-forward）、`terraform plan` が「5 台の in-place 更新」になることを確かめた。`vm-infra`、`vm-monitoring`、`vm-apps`、`vm-code`、`vm-dev` の順に、`-target` で 1 台ずつ `apply` した。**IP とタグの変更でも、VM は自動で再起動する**（[Runbook 15](15-terraform-apply-restart.md)）。新しい IP で届くまで、約 12 秒（ping の 4 回目）。`vm-dev` は停止したまま、設定だけ変わった。最後の `terraform plan` は `No changes`。`vm_ips` の出力は、`-target` の途中では、ほかの VM の値が先に新しくなって見える。
+   **実施の記録（2026-11-17）**: 新アドレスのコードを `docs/stage3-prep` に取り込み（`stage3/new-addresses` に本線を merge してから、本線を fast-forward）、`terraform plan` が「5 台の in-place 更新」になることを確かめた。`vm-infra`、`vm-monitoring`、`vm-apps`、`vm-code`、`vm-dev` の順に、`-target` で 1 台ずつ `apply` した。**IP とタグの変更でも、VM は自動で再起動する**（[Runbook 15](../runbooks/15-terraform-apply-restart.md)）。新しい IP で届くまで、約 12 秒（ping の 4 回目）。`vm-dev` は停止したまま、設定だけ変わった。最後の `terraform plan` は `No changes`。`vm_ips` の出力は、`-target` の途中では、ほかの VM の値が先に新しくなって見える。
 
-   `vm-dev` は止めたまま、IP と VLAN の設定だけを変えられる（`vm-dev` だけの `apply` で確認済み。2026-11-11。[リハーサルの D](22-network-stage-3-rehearsal.md#d-vm-dev-で-terraform-apply-を試す2026-11-11)）。
+   `vm-dev` は止めたまま、IP と VLAN の設定だけを変えられる（`vm-dev` だけの `apply` で確認済み。2026-11-11。[リハーサルの D](network-stage-3-rehearsal.md#d-vm-dev-で-terraform-apply-を試す2026-11-11)）。
 
 ## 6. Ansible で反映する
 
 0. Mac の `~/.ssh/config` の `HostName` を、新しいアドレスに直す（`vm-infra` `10.77.20.10`、`vm-monitoring` `10.77.20.11`、`vm-apps` `10.77.20.20`、`vm-code` `10.77.20.30`、`vm-dev` `10.77.40.10`。`pve`・`vm-omada` は、段階 3b まで変えない）。IP を直接指定するときは、`-i ~/.ssh/id_ed25519_homelab` を付ける（`Host *` の `IdentitiesOnly yes` のため）。
 
-1. `ansible-playbook` を流して、DNS のレコード、UFW、Caddy、Prometheus（scrape 対象）、Tailscale の経路を反映する（Terraform の VM ごとの `gateway`・`nameserver` は、手順 5 の `terraform apply` で変わる）。この `ansible-playbook` は、cloud-init の再実行でロックされた `ubuntu` も解除する（[apply のあとに `ubuntu` がロックされる](15-terraform-apply-restart.md#apply-のあとに-ubuntu-がロックされる)）。
+1. `ansible-playbook` を流して、DNS のレコード、UFW、Caddy、Prometheus（scrape 対象）、Tailscale の経路を反映する（Terraform の VM ごとの `gateway`・`nameserver` は、手順 5 の `terraform apply` で変わる）。この `ansible-playbook` は、cloud-init の再実行でロックされた `ubuntu` も解除する（[apply のあとに `ubuntu` がロックされる](../runbooks/15-terraform-apply-restart.md#apply-のあとに-ubuntu-がロックされる)）。
 2. **Tailscale**: 新しい経路（`10.77.20.0/24`、`10.77.40.0/24`）を、Admin Console で承認する。**旧経路（`192.168.11.0/24`）は外さない**（管理系が今の LAN に残るため。外すのは段階 3b のあと。[ADR-0028](../../adr/0028-defer-management-vlan10.md)）。
 
    1. `ansible-playbook` の Tailscale の手順（`tailscale up --advertise-routes=10.77.20.0/24,10.77.40.0/24,192.168.11.0/24`）が終わると、新しい 2 経路は「承認待ち」になる（承認するまで、外出先からは届かない）。
@@ -168,7 +170,7 @@ p2 のスイッチ側の設定は、準備（手順 0）のまま（untagged VLA
 ## 8. ACL を絞る（別の日）
 
 > [!NOTE]
-> **この手順 8 は、[ゲートウェイの ACL を絞る](27-network-acl-tighten.md)（手順書 27）で置き換えた（2026-11-26）。** 段階 3b が、ACL を絞る前に完了したので、下の「今の LAN の ACL」と緊急用の入口 p6 は使わない（緊急用の入口は、復旧ポート p8 になった）。以下は、経緯の記録として残す。
+> **この手順 8 は、[ゲートウェイの ACL を絞る](network-acl-tighten.md)（ACL を絞る作業）で置き換えた（2026-11-26）。** 段階 3b が、ACL を絞る前に完了したので、下の「今の LAN の ACL」と緊急用の入口 p6 は使わない（緊急用の入口は、復旧ポート p8 になった）。以下は、経緯の記録として残す。
 
 **当日は行わない**（[ADR-0029](../../adr/0029-stage3-acl-allow-all-then-tighten.md)）。当日は、ACL を全許可のまま（`rh-` のルールは無効のまま。ルールに一致しない通信は暗黙に許可される）にする。段階 3 のあと数日動かして落ち着いてから、別の日に行う。**段階 3 の完了から 2 週間以内を目安に、優先して行う（決定 2026-11-11）。**
 
@@ -205,6 +207,6 @@ ACL を、[通信ポリシー](../../architecture/hld/05-network.md#通信ポリ
 1. **SG2210P のポートを、段階 2 の設定（VLAN なし）に戻す。** ER605 の VLAN は無効にし、既定の LAN（`192.168.11.0/24`）を有効に戻す。
 2. **Proxmox を、物理コンソールから `192.168.11.10`（退避した `/etc/network/interfaces`）に戻す**（段階 3 では、ホストを動かしていないので、通常は不要）。
 3. **`terraform.tfstate` を戻し、`terraform apply` する**（旧アドレスのコードが入ったブランチで）。
-4. **コントローラーが使えないとき**: ER605 をリセットして、GUI から `192.168.11.1` を設定する。さらに戻す場合は、段階 1・2 の戻し方（Buffalo をルーターモードに戻す。[当日の作業](20-network-cutover-stage-1-2.md#戻し方)）。
+4. **コントローラーが使えないとき**: ER605 をリセットして、GUI から `192.168.11.1` を設定する。さらに戻す場合は、段階 1・2 の戻し方（Buffalo をルーターモードに戻す。[当日の作業](network-cutover-stage-1-2.md#戻し方)）。
 
 戻したあとに、Proxmox、全 VM、インターネット、DNS、Tailscale を確認する。

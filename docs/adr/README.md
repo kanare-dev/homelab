@@ -54,6 +54,7 @@
 | [0046](0046-client-device-names-and-diagram-labels.md) | IoT の端末には役割と番号の名前を付け、構成図の端末のラベルを 4 行の決まりで書く | 採用（名前は適用済み。予約と DNS は段階 4 以降） | 2026-11-29 |
 | [0047](0047-roadmap-split-by-kind.md) | ロードマップは、タスク・提案・構想に分け、タスクは GitHub Issues で管理する | 採用（未分類の受け皿は → 0048） | 2026-11-30 |
 | [0048](0048-triage-issues-and-one-change-per-pr.md) | 思いつきは triage の Issue で受け、1 つの PR には 1 つの変更だけを入れる | 採用 | 2026-11-30 |
+| [0049](0049-split-one-off-changes-from-runbooks.md) | 一度きりの変更作業は Runbook から分け、docs/operations/changes/ に置く | 採用 | 2026-11-30 |
 
 ## 書き方
 

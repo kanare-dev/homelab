@@ -55,20 +55,20 @@
 作業は [#102](https://github.com/kanare-dev/homelab/issues/102) で追う。
 
 - [x] AP の機種を選ぶ。**2026-11-28 に、運用者が EAP653（Wi-Fi 6、AX3000、PoE+ 給電）を購入した**（[EAP653 の資料](../../../architecture/lld/hardware/eap653.md)）。技適の表示は、本体のラベルで確かめる
-- [ ] AP を設置し、SSID と VLAN を対応させる（設置場所は電波の届き方で決める）。手順は[手順書 29](../../runbooks/29-network-stage-4-ap.md)
+- [ ] AP を設置し、SSID と VLAN を対応させる（設置場所は電波の届き方で決める）。手順は[段階 4 の作業](../../changes/network-stage-4-ap.md)
   - SSID は 3 つで始める（検討中）: Trusted（VLAN30）/ IoT（VLAN50、2.4GHz のみ、クライアント間分離）/ Guest（VLAN60、クライアント間分離、LAN 向けは全遮断）
   - SSID は、`Onda`（Trusted。`WPA2-PSK/WPA3-SAE`）、`Onda-IoT`、`Onda-Guest` にする（[ADR-0045](../../../adr/0045-ssid-onda-transition-and-no-iot-isolation.md)、2026-11-28 に決定）。Omada では WPA3 だけのモードを選べないので、`Onda-Forte` はやめた。設定値は [Omada のパラメーターシート](../../../architecture/lld/network/omada/network.md#ssid未適用)に未適用で書いた
   - Lab（VLAN40）の SSID は、無線で繋ぐ検証機が出てから追加する。SSID を増やすとビーコンの電波オーバーヘッドが増えるため、最小構成で始める
   - Management（VLAN10）と Servers（VLAN20）は有線のみ。SSID は出さない
-- [ ] Trusted の常用機（`dock01`、`canales-iphone-14`、`canales-ipad-a16`）に DHCP 予約を付け、A レコードを足す。手順は[手順書 29](../../runbooks/29-network-stage-4-ap.md) の手順 6（[ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)）
+- [ ] Trusted の常用機（`dock01`、`canales-iphone-14`、`canales-ipad-a16`）に DHCP 予約を付け、A レコードを足す。手順は[段階 4 の作業](../../changes/network-stage-4-ap.md) の手順 6（[ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)）
 - [ ] IoT の端末（`tv01`、`hub01`、`speaker01`、`cam01`、`ereader01`）を `Onda-IoT` に移し、`tv01` と `cam01` に DHCP 予約と A レコードを付ける。**手順書は未作成**。移す前に、移す順序、Trusted ↔ IoT の mDNS の中継、テレビの AirPlay・Cast の確認と一緒に書く。Omada の DHCP 予約はネットワークごとに付くので、IoT の IP での予約は、`Onda-IoT` に移したあとに付ける
 - [ ] Buffalo を退役または予備にする
   - **検討中（2026-11-29、運用者が方針に同意）**: 段階 4 で外したあと、homelab から独立した Wi-Fi ルーターとして、**電源を切って保管する**（コールドスタンバイ）。homelab が止まり、建物の Wi-Fi も使えないとき（建物の Wi-Fi が無い家に引っ越したときなど）に、壁のケーブルを ER605 から Buffalo に挿し替え、ルーターモードでインターネットに繋ぐ。今の家では、建物の Wi-Fi が障害時の逃げ道になっている（[ADR-0030](../../../adr/0030-stage3-no-rollback-deadline.md)、[障害対応](../../runbooks/11-troubleshooting.md)）ので、急がない。
   - 常に電源を入れておく形（壁と ER605 の間にハブを入れ、Buffalo の WAN も繋ぐ）は採らない見込み。ハブが壊れると homelab のインターネットも止まり、止まる原因が増える。建物の共用ルーターが、1 つのポートに 2 台目の機器を許すかも分からない（未確認）。
-  - 予備として使うときの SSID は、`Onda` と別の名前にする（同じ名前とパスフレーズだと、端末がどちらに繋がるか定まらない）。名前（`Onda-Backup` など。命名規約の例外になる）と、挿し替えの手順は、引っ越しが見えてきたときに決める。設定は、外したあとに背面のスイッチを ROUTER に戻し、Mac を LAN ポートに直接繋いで（既定の `192.168.11.1`）変えられるので、外す前に変えておく必要は無い。外す前には、設定のバックアップだけを取る（[手順書 29](../../runbooks/29-network-stage-4-ap.md) の手順 0）。
+  - 予備として使うときの SSID は、`Onda` と別の名前にする（同じ名前とパスフレーズだと、端末がどちらに繋がるか定まらない）。名前（`Onda-Backup` など。命名規約の例外になる）と、挿し替えの手順は、引っ越しが見えてきたときに決める。設定は、外したあとに背面のスイッチを ROUTER に戻し、Mac を LAN ポートに直接繋いで（既定の `192.168.11.1`）変えられるので、外す前に変えておく必要は無い。外す前には、設定のバックアップだけを取る（[段階 4 の作業](../../changes/network-stage-4-ap.md) の手順 0）。
   - 2 台目の AP として使い続ける案は、採らない見込み。Buffalo は VLAN に対応しないので Trusted しか出せず、Omada で管理できないので AP 間のローミングの支援も効かない。管理画面が HTTP だけの機器を Trusted に残す、期間を限った構成（[第5章 ネットワーク](../../../architecture/hld/05-network.md#配置の方針)）も続くことになる。EAP653 で電波が届かない場所が見つかったら、2 台目の EAP を検討する。
 
-**準備の状態（2026-11-28）**: 実機の作業は、[手順書 29](../../runbooks/29-network-stage-4-ap.md) でいつでも始められる。設定値はパラメーターシートに未適用で書き、書き出しのスクリプトも SSID と AP に対応させた。所要は 1 時間半〜2 時間（手順 7 の文書の仕上げを除けば 1 時間〜1 時間 15 分。手順 6 の DHCP 予約で、15 分ほど増える見込み）、Wi-Fi が止まるのは 10〜15 分の見込み。当日の前に、運用者が次を済ませておく。
+**準備の状態（2026-11-28）**: 実機の作業は、[段階 4 の作業](../../changes/network-stage-4-ap.md) でいつでも始められる。設定値はパラメーターシートに未適用で書き、書き出しのスクリプトも SSID と AP に対応させた。所要は 1 時間半〜2 時間（手順 7 の文書の仕上げを除けば 1 時間〜1 時間 15 分。手順 6 の DHCP 予約で、15 分ほど増える見込み）、Wi-Fi が止まるのは 10〜15 分の見込み。当日の前に、運用者が次を済ませておく。
 
 - `Onda-IoT` と `Onda-Guest` のパスフレーズを作り、台帳に足す（`Onda` は Buffalo と同じ値）
 - Mac を有線（ディスプレイ経由）で繋げるようにしておく

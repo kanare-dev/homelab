@@ -32,8 +32,8 @@
   | p1（ER605 との接続） | Management（untagged VLAN10。ER605 側も、同じ VLAN10 の untagged） |
   | p3・p4（アクセス） | 変えない（Trusted、VLAN30） |
 
-- **切り替えは、ER605 を先に「削除」（初期化）して、停止している間に、コントローラーの設定を直し、ER605 を再採用する。** ER605 は、導入のときの住所を覚える（ADR-0031 の実績）ので、VLAN10 側だけで導入する。Management を先に消すと、ER605 がコントローラーへの経路を失って、変更を受け取れなくなる、という問題を、この順序で避ける。手順は、[手順書 25](../operations/runbooks/25-merge-default-network-into-vlan10.md)。
-- 先に、Proxmox ホストを `vmbr0.10`（`10.77.10.10`）に移す（[手順書 24](../operations/runbooks/24-pve-move-to-vmbr0-10.md)）。ホストが、p2 のタグなし（VLAN1）に居る間は、native を `Blackhole` にできない。
+- **切り替えは、ER605 を先に「削除」（初期化）して、停止している間に、コントローラーの設定を直し、ER605 を再採用する。** ER605 は、導入のときの住所を覚える（ADR-0031 の実績）ので、VLAN10 側だけで導入する。Management を先に消すと、ER605 がコントローラーへの経路を失って、変更を受け取れなくなる、という問題を、この順序で避ける。手順は、[既定のネットワークの統合の作業](../operations/changes/merge-default-network-into-vlan10.md)。
+- 先に、Proxmox ホストを `vmbr0.10`（`10.77.10.10`）に移す（[Proxmox ホストの移動の作業](../operations/changes/pve-move-to-vmbr0-10.md)）。ホストが、p2 のタグなし（VLAN1）に居る間は、native を `Blackhole` にできない。
 
 ## 理由
 
@@ -66,8 +66,8 @@
 2. Default の VLAN を 10 にすると、p1・p8 の native は VLAN10 になった。ただし p2 は、コントローラーのタグ付きに Management を含めていなかったため、VLAN10 が untagged になった。**p2 のタグ付きに Management を含める**ことで直した。
 3. ER605 は、スタンドアロンで、LAN を `10.77.10.1/24`（VLAN は 1 のまま。スイッチ p1 の PVID が 10）にして、Inform URL `10.77.10.3` で採用できた。
 
-詳細は[手順書 25](../operations/runbooks/25-merge-default-network-into-vlan10.md)。
+詳細は[既定のネットワークの統合の作業](../operations/changes/merge-default-network-into-vlan10.md)。
 
 **呼び名（2026-11-21）**: 「緊急用の入口」（p8）は、以降「**復旧ポート**」と呼ぶ。「緊急用の DHCP プール」は「復旧用プール」。過去の ADR・手順書・ロードマップの本文は、当時の呼び名のまま残す。
 
-詳細: [手順書 25](../operations/runbooks/25-merge-default-network-into-vlan10.md)、[管理系の VLAN10 化の記録](../operations/roadmap/archive/management-vlan10.md#案-b-既定のネットワークを-vlan10-に統合する採用2026-11-19-に調査)、[第5章 ネットワーク](../architecture/hld/05-network.md)
+詳細: [既定のネットワークの統合の作業](../operations/changes/merge-default-network-into-vlan10.md)、[管理系の VLAN10 化の記録](../operations/roadmap/archive/management-vlan10.md#案-b-既定のネットワークを-vlan10-に統合する採用2026-11-19-に調査)、[第5章 ネットワーク](../architecture/hld/05-network.md)

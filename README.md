@@ -101,7 +101,7 @@ VLAN の間の通信は、ゲートウェイの ACL で、次のマトリクス�
 | --- | --- | --- |
 | [docs/architecture/hld/](docs/architecture/hld/README.md) | 基本設計 | [システム構成・環境](docs/architecture/hld/01-system.md)、[信頼性](docs/architecture/hld/02-reliability.md)、[運用・保守](docs/architecture/hld/03-operations.md)、[性能・拡張性](docs/architecture/hld/04-performance.md)、[ネットワーク](docs/architecture/hld/05-network.md)、[セキュリティ](docs/architecture/hld/06-security.md) |
 | [docs/architecture/lld/](docs/architecture/lld/README.md) | 詳細設計 | [IP アドレス一覧](docs/architecture/lld/network/ip-addresses.md)、[DNS](docs/architecture/lld/network/dns.md)、[リバースプロキシと TLS](docs/architecture/lld/network/reverse-proxy-tls.md)、[監視・アラート](docs/architecture/lld/platform/monitoring.md)、[Home Assistant](docs/architecture/lld/apps/home-assistant.md)、[Homepage](docs/architecture/lld/apps/homepage.md)、[n8n](docs/architecture/lld/apps/n8n.md)、[FreshRSS](docs/architecture/lld/apps/freshrss.md)、[CI/CD](docs/architecture/lld/dev/cicd.md) |
-| [docs/operations/](docs/operations/runbooks/README.md) | 運用 | [Runbook](docs/operations/runbooks/README.md)、[バックアップの手順](docs/operations/runbooks/06-backup-restore.md)、[障害記録](docs/operations/incidents/README.md)、[ロードマップ](docs/operations/roadmap/README.md) |
+| [docs/operations/](docs/operations/runbooks/README.md) | 運用 | [Runbook](docs/operations/runbooks/README.md)、[バックアップの手順](docs/operations/runbooks/06-backup-restore.md)、[変更作業](docs/operations/changes/README.md)、[障害記録](docs/operations/incidents/README.md)、[ロードマップ](docs/operations/roadmap/README.md) |
 | [docs/adr/](docs/adr/README.md) | ADR | 設計判断の記録 |
 
 ## Security

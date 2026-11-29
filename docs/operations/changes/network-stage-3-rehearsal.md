@@ -1,9 +1,11 @@
 # 段階 3 のリハーサル（VLAN 化の前に、実機で確かめる）
 
-[段階 3 の当日の作業](21-network-cutover-stage-3.md)の前に、**当日に初めて試すものをなくす**ためのリハーサル。計画の「3-A. 準備」のうち、実機で確かめる項目を、手順にした。**既存のホスト（Proxmox、VM、Wi-Fi の端末）は、動かさない。IP も付け替えない。**
+**状態: 実施済み（段階 3 の前。各手順の日付は、文書の中の記録にある）。**
 
-- 手順の根拠は[移行計画](../roadmap/archive/er605-sg2210p-migration-plan.md)の「3-A. 準備」と「3-B. 設定の対応表」。結果は、計画の「3-A」のチェックボックスと、[段階 3 の Runbook](21-network-cutover-stage-3.md)に反映する。
-- 秘密の値と、機器の MAC アドレスは、この文書に書かない（[シークレット](03-secrets.md)）。
+[段階 3 の当日の作業](network-cutover-stage-3.md)の前に、**当日に初めて試すものをなくす**ためのリハーサル。計画の「3-A. 準備」のうち、実機で確かめる項目を、手順にした。**既存のホスト（Proxmox、VM、Wi-Fi の端末）は、動かさない。IP も付け替えない。**
+
+- 手順の根拠は[移行計画](../roadmap/archive/er605-sg2210p-migration-plan.md)の「3-A. 準備」と「3-B. 設定の対応表」。結果は、計画の「3-A」のチェックボックスと、[段階 3 の Runbook](network-cutover-stage-3.md)に反映する。
+- 秘密の値と、機器の MAC アドレスは、この文書に書かない（[シークレット](../runbooks/03-secrets.md)）。
 - メニューの名前は、Omada のバージョンで変わる。近い名前の項目を探す。
 - 各手順の「結果」には、日付と、実機で確かめた値を書く。
 
@@ -30,7 +32,7 @@ A だけなら、すぐ始めてよい。B と C は、時間に余裕のある�
 
 ## 0. 前提
 
-- [x] 段階 1・2 が済んでいる（ER605 と SG2210P がコントローラーに採用済み。[段階 1・2](20-network-cutover-stage-1-2.md)）
+- [x] 段階 1・2 が済んでいる（ER605 と SG2210P がコントローラーに採用済み。[段階 1・2](network-cutover-stage-1-2.md)）
 - [x] コントローラーのバックアップが、直近にある（iCloud Drive）
 - [x] 有線で繋げる検証用の端末（Mac）がある（USB の有線 LAN アダプターが要るかもしれない。検証中は Wi-Fi を切る）
 
@@ -125,7 +127,7 @@ p6（VLAN50）の Mac で:
 - [x] p5・p6 を、空きポート（p7）と同じ設定に戻す（VLAN30・50 のアクセスポートのままにしない）
 - [x] 作った ACL（7 件）は、検証用なので**無効**にする。削除は、リハーサルの最後（「リハーサルの後」）。ルール 4 の確認で、また有効にするため
 - [x] コントローラーのバックアップを取る
-- VLAN30・50 のネットワークと DHCP は、本番の設定として残す（当日に有効にする。[段階 3](21-network-cutover-stage-3.md)）
+- VLAN30・50 のネットワークと DHCP は、本番の設定として残す（当日に有効にする。[段階 3](network-cutover-stage-3.md)）
 
 結果（2026-11-09）: A の後片づけのとき、p5（VLAN30）と p6（VLAN50）は、アクセスポートのまま残っていた。C-1 のあとで、p5・p6 を p7 と同じ設定（プロファイル「すべて」、Native Default(1)、タグ付き 10/30/50、タグなし Default(1)）に戻した。
 
@@ -273,7 +275,7 @@ B が済んでいること。タイマー（B の 2）を仕掛けてから行�
 
 - 機器は、採用されたときのコントローラーの住所（`192.168.11.12`）を覚えている。
 - コントローラーの「コントローラーホスト名/IP」（設定 > システム設定 > コントローラーへのアクセス。今は手動で `192.168.11.12`）は、パスワードリセット用メールと RADIUS ポータル用で、**機器の接続先ではない**。`vm-omada` の IP を変えるときは、この値も直す。
-- デバイスアカウント（機器の管理者。サイト共通）は、コントローラーの「ネットワーク設定 > サイト設定 > デバイスアカウント」にある。値は Keychain に登録済み（[台帳](03-secrets.md)の方針。値は書かない）。
+- デバイスアカウント（機器の管理者。サイト共通）は、コントローラーの「ネットワーク設定 > サイト設定 > デバイスアカウント」にある。値は Keychain に登録済み（[台帳](../runbooks/03-secrets.md)の方針。値は書かない）。
 - 採用済みの機器の Web UI には入れない。SG2210P（`192.168.11.62`）は、`This switch is being managed by Controller.`（403 Forbidden）。ER605 は未確認。
 - SG2210P は SSH を受け付けない（ポート 22 が `Connection refused`）。
 - Omada Discovery Utility 5.2.4（機器に接続先の Inform URL を設定するツール）は、**Mac（arm64）では動かない**。Java 17（`openjdk@17`）では起動するが、同梱の JavaFX が Windows 用で、画面が出ない（`no suitable pipeline found`）。公式の対象は、Windows と Linux（x86 64-bit、JRE 17）。
@@ -284,7 +286,7 @@ B が済んでいること。タイマー（B の 2）を仕掛けてから行�
 - [ ] 実施する前に、次を決める: 方法（`vm-omada` の IP を一時的に変える、など）、失敗したときの復旧手順（接続先の再設定、リセットと再採用）、戻す時刻
 - [ ] コントローラーのバックアップ、ER605・SG2210P の設定の控えを、取ってある
 - [ ] 実施し、機器が付いてくるか確かめる: ______
-- [ ] 付いてこなかった場合の復旧手順を、実際に試して、[段階 3 の Runbook](21-network-cutover-stage-3.md)の手順 4 に書く
+- [ ] 付いてこなかった場合の復旧手順を、実際に試して、[段階 3 の Runbook](network-cutover-stage-3.md)の手順 4 に書く
 
 **C-2 は、段階 3b の前に、時間に余裕のあるときに行う。**
 
@@ -309,7 +311,7 @@ B が済んでいること。タイマー（B の 2）を仕掛けてから行�
 **分かったこと**
 
 - `vm_state` は、`lifecycle.ignore_changes` にあるので、`apply` は、止まっている VM を起動しない。
-- SSH は、`ssh -i ~/.ssh/id_ed25519_homelab ubuntu@<IP>` で入れる。IP を直接指定して鍵を付けないと、`~/.ssh/config` の `Host *`（`IdentitiesOnly yes`）のため、`Permission denied (publickey)` になる（VM の不具合ではない）。名前で入るには、`~/.ssh/config` の各 `Host` の `HostName` を、新しいアドレスに直す（当日の手順 6 のあと。[段階 3 の Runbook](21-network-cutover-stage-3.md)）。
+- SSH は、`ssh -i ~/.ssh/id_ed25519_homelab ubuntu@<IP>` で入れる。IP を直接指定して鍵を付けないと、`~/.ssh/config` の `Host *`（`IdentitiesOnly yes`）のため、`Permission denied (publickey)` になる（VM の不具合ではない）。名前で入るには、`~/.ssh/config` の各 `Host` の `HostName` を、新しいアドレスに直す（当日の手順 6 のあと。[段階 3 の Runbook](network-cutover-stage-3.md)）。
 - **落とし穴**: `docs/stage3-prep`（今の本線）の Terraform は、`network` を `ignore_changes` にしている。そのため、そこで `vm-dev` の IP を元に戻す `apply` を流しても、**VLAN タグ（40）は戻らない**（`plan` にも出ない）。戻すには、Proxmox の画面で `vm-dev` の VLAN Tag を空にし、`terraform apply -refresh-only` で状態ファイルを実機に合わせる。`stage3/new-addresses` では、`network` を `ignore_changes` から外してあるので、タグの差分も出る。
 
 **元に戻した結果**: IP `192.168.11.21`・ゲートウェイ `192.168.11.1`・タグなし・停止。`docs/stage3-prep` の全体の `plan` は `No changes`。
@@ -317,6 +319,6 @@ B が済んでいること。タイマー（B の 2）を仕掛けてから行�
 ## リハーサルの後
 
 1. 結果を、[移行計画](../roadmap/archive/er605-sg2210p-migration-plan.md)の「3-A」のチェックボックスと、「未確認・要判断の事項」に反映する。
-2. [段階 3 の Runbook](21-network-cutover-stage-3.md)の、「要判断」（DHCP が配る DNS のタイミング）、手順 3（`vmbr0.10`）、手順 4（`vm-omada` の追従）を、結果に合わせて直す（この 2 つは、段階 3b に移した）。
+2. [段階 3 の Runbook](network-cutover-stage-3.md)の、「要判断」（DHCP が配る DNS のタイミング）、手順 3（`vmbr0.10`）、手順 4（`vm-omada` の追従）を、結果に合わせて直す（この 2 つは、段階 3b に移した）。
 3. 終わった作業の、設定の変更を、各機器の設定の文書（`omada-controller.md`、`wsr-1800ax4p.md`、`proxmox-host.md`）の変更履歴に足す。
 4. **検証用の ACL（`rh-` の 7 件）を削除する。** ルール 4 の確認は済んでいる。本番のルールは、[設計書](../../architecture/lld/network/acl.md)の決まり（`1xx`、`9xx`）で、別に作る（`rh-901`、`rh-902` を名前を直して流用せず、作り直す）。

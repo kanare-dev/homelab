@@ -1,6 +1,6 @@
 # 0029. 段階 3 は ACL を全許可のまま切り替え、絞るのは別の日にする
 
-- ステータス: 採用（2026-11-27 に適用。[手順書 27](../operations/runbooks/27-network-acl-tighten.md)）
+- ステータス: 採用（2026-11-27 に適用。[ACL を絞る作業](../operations/changes/network-acl-tighten.md)）
 - 日付: 2026-11-10
 
 ## 背景
@@ -39,4 +39,4 @@ ACL を絞る作業は時間がかかる。絞りすぎると、Caddy 経由の�
 - 全許可の間は、`vm-infra` が止まっても、Trusted の端末から管理系に IP で届く。緊急用の入口は、ACL を絞る日までに決めて、確かめる。
 - ADR-0028 の「段階 3 の前に決めること（未決）」のうち、今の LAN の ACL と緊急用の入口は、ACL を絞る日の前に移る。
 
-詳細: [移行計画](../operations/roadmap/archive/er605-sg2210p-migration-plan.md)の 3-C、[段階 3 の Runbook](../operations/runbooks/21-network-cutover-stage-3.md)の手順 8、[段階 3b の前提と未決事項](../operations/roadmap/archive/management-vlan10.md)
+詳細: [移行計画](../operations/roadmap/archive/er605-sg2210p-migration-plan.md)の 3-C、[段階 3 の作業](../operations/changes/network-cutover-stage-3.md)の手順 8、[段階 3b の前提と未決事項](../operations/roadmap/archive/management-vlan10.md)

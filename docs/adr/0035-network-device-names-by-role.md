@@ -7,7 +7,7 @@
 
 ER605 と SG2210P には、Omada のデバイス名として、型番の小文字（`er605`、`sg2210p`）を付けていた（2026-11-06）。AP を足すときも、同じ付け方で `eap-xxx` などにする予定だった（[Omada コントローラーと管理対象機器](../architecture/lld/network/omada-controller.md)）。
 
-一方、Proxmox ホストは、2026-11-24 に `pve` から `pve01` に変えた。ホストが増えても名前が重ならないように、役割に番号を付けた形である（[手順書 26](../operations/runbooks/26-rename-pve-host-to-pve01.md)）。
+一方、Proxmox ホストは、2026-11-24 に `pve` から `pve01` に変えた。ホストが増えても名前が重ならないように、役割に番号を付けた形である（[ホスト名の変更の作業](../operations/changes/rename-pve-host-to-pve01.md)）。
 
 構成図にネットワーク機器のホスト名を書くことと、固定 IP のホストに DNS のレコードを揃えること（[ホスト名と DNS の検討記録](../operations/roadmap/archive/host-names-and-dns-records.md)。検討中）を考える中で、運用者は、ネットワーク機器の名前の付け方を決めることになった。
 

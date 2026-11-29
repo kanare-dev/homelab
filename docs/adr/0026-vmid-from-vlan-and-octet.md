@@ -44,7 +44,7 @@ VLAN を含めない規則は、VLAN をまたぐと衝突する（`vm-infra` �
 ## 理由
 
 - VMID から VLAN と役割が分かる。`qm start 2010` で `10.77.20.10` が引ける。
-- 段階 3 で VMID も変えないのは、Terraform の見え方が変わるため。段階 3 では、VM の IP と VLAN を、同じ VM のまま変える（[Runbook 21](../operations/runbooks/21-network-cutover-stage-3.md)）。VMID を同時に変えると、Terraform には「VM の作り直し」と見え、一斉切り替えのリスクが増える。
+- 段階 3 で VMID も変えないのは、Terraform の見え方が変わるため。段階 3 では、VM の IP と VLAN を、同じ VM のまま変える（[段階 3 の作業](../operations/changes/network-cutover-stage-3.md)）。VMID を同時に変えると、Terraform には「VM の作り直し」と見え、一斉切り替えのリスクが増える。
 - 作り直しは、`vm-dev` で実績がある（`terraform apply -replace`）。その機会に付け替えるなら、追加の手間が小さい。
 
 ## 代替案

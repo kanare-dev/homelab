@@ -15,7 +15,7 @@
 - [x] 現状（AS-IS）の構成図を作った（[概要](../../../architecture/hld/01-system.md)の ASCII 図と、`docs/diagrams/`）。
 - [x] AdGuard Home の設定（`AdGuardHome.yaml` 全体）を、Ansible のテンプレートにした。管理者のパスワードは SOPS に移し、イメージの版を固定した（2026-11-28。[ADR-0040](../../../adr/0040-config-source-of-truth-by-location.md)）。
 - [x] Tailscale の ACL のポリシーを、リポジトリのファイル（`tailscale/policy.hujson`）にし、公式の `tailscale/gitops-acl-action` で適用するようにした。認証は OIDC で、管理画面での編集は止めた（2026-11-27。[ADR-0040](../../../adr/0040-config-source-of-truth-by-location.md)）。中身は既定のまま（全許可）で、絞り込みは次の作業。
-- [x] ゲートウェイ（ER605）の ACL を、通信ポリシーの許可表のとおりに絞った。Lab・IoT・Guests・DMZ を隔離し、Management には必要な通信だけを通す（2026-11-27。[ADR-0034](../../../adr/0034-acl-for-vlan-boundaries-ufw-for-ports.md)、[手順書 27](../../runbooks/27-network-acl-tighten.md)）。
+- [x] ゲートウェイ（ER605）の ACL を、通信ポリシーの許可表のとおりに絞った。Lab・IoT・Guests・DMZ を隔離し、Management には必要な通信だけを通す（2026-11-27。[ADR-0034](../../../adr/0034-acl-for-vlan-boundaries-ufw-for-ports.md)、[ACL を絞る作業](../../changes/network-acl-tighten.md)）。
 - [x] ネットワーク機器の名前を役割と番号（`rtr01`、`sw01`、`ap01`）にし、固定 IP を持つホストすべてに `<ホスト名>.lab.kanare.dev` の A レコードを付けた（[ADR-0035](../../../adr/0035-network-device-names-by-role.md)、[ADR-0036](../../../adr/0036-a-record-for-every-fixed-ip-host.md)、[ホスト名と DNS の検討記録](host-names-and-dns-records.md)）。
 
 ## サービス

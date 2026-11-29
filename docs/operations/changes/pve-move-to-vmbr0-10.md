@@ -1,6 +1,6 @@
 # Proxmox ホストを VLAN10（`vmbr0.10`、`10.77.10.10`）に移す
 
-**状態: 実施済み（2026-11-19）。** 段階 3b の残り。Proxmox ホスト（`pve`）の IP を、今の LAN の `192.168.11.10`（`vmbr0`、タグなし）から、Management の `10.77.10.10/24`（タグ付きの `vmbr0.10`）に移す。`vm-omada`・SG2210P・ER605 の移行は、[段階 3b の作業](23-network-stage-3b-management-vlan10.md)で済んでいる（2026-11-19）。
+**状態: 実施済み（2026-11-19）。** 段階 3b の残り。Proxmox ホスト（`pve`）の IP を、今の LAN の `192.168.11.10`（`vmbr0`、タグなし）から、Management の `10.77.10.10/24`（タグ付きの `vmbr0.10`）に移す。`vm-omada`・SG2210P・ER605 の移行は、[段階 3b の作業](network-stage-3b-management-vlan10.md)で済んでいる（2026-11-19）。
 
 - ホストの設定を変えるだけで、**VM は動き続ける**（ブリッジ `vmbr0` は変えない）。止まるのは、ホストへの接続（Web UI、SSH、Terraform、Prometheus の `pve` の監視、Homepage の表示）だけで、数分。
 - **物理コンソールと、自動で元に戻るタイマーを使う。** 誤ると、SSH も Web UI も使えなくなる。
@@ -75,7 +75,7 @@ source /etc/network/interfaces.d/*
 `/etc/hosts` の行を、`10.77.10.10 pve.lab.kanare.dev pve` にする。
 
 - `vmbr0` から IP とゲートウェイを外し、`vmbr0.10` に付ける。`vmbr0` は、IP を持たない VLAN-aware のブリッジのまま（`bridge-vids` に 10 が含まれる）。
-- **`ifreload -a -n`（ドライラン）は、VLAN のインターフェースを作る設定では、エラーになる**（ifupdown2 の不具合。[リハーサル C-1](22-network-stage-3-rehearsal.md#c-1-vmbr010-の試験)）。事前の検証には使えない。`ifup vmbr0.10` は、リハーサルで成功している。
+- **`ifreload -a -n`（ドライラン）は、VLAN のインターフェースを作る設定では、エラーになる**（ifupdown2 の不具合。[リハーサル C-1](network-stage-3-rehearsal.md#c-1-vmbr010-の試験)）。事前の検証には使えない。`ifup vmbr0.10` は、リハーサルで成功している。
 
 ## 3. 反映する
 
@@ -122,7 +122,7 @@ systemctl list-timers netrevert.timer   # 何も出ないこと
 
 - [ ] [ThinkCentre の設定](../../architecture/lld/platform/proxmox-host.md)（IP、Web UI の転送先、変更履歴）。
 - [ ] [IP アドレス一覧](../../architecture/lld/network/ip-addresses.md)、[システム構成・環境](../../architecture/hld/01-system.md)、[システム構成・環境](../../architecture/hld/01-system.md)（as-is の図と注釈）、[第5章 ネットワーク](../../architecture/hld/05-network.md)、`README.md`（ホストの IP）。
-- [ ] 手順書: [VM 自動起動・停止](01-vm-startup-shutdown.md)、[トラブルシュート](11-troubleshooting.md)（`ssh root@192.168.11.10` を `10.77.10.10` に）。
+- [ ] 手順書: [VM 自動起動・停止](../runbooks/01-vm-startup-shutdown.md)、[トラブルシュート](../runbooks/11-troubleshooting.md)（`ssh root@192.168.11.10` を `10.77.10.10` に）。
 - [ ] 監視: [監視・アラート](../../architecture/lld/platform/monitoring.md)（`curl` の宛先）、Homepage の文書。
 - [ ] as-is の構成図（`pve` の IP、`vmbr0.10`）。`docs/diagrams/as-is-diagram/make-as-is-diagram.py` を直し、PNG を書き出して確認する。
 - [ ] [管理系の VLAN10 化の記録](../roadmap/archive/management-vlan10.md) に、結果を書く。
