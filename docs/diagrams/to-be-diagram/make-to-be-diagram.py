@@ -385,7 +385,7 @@ def layout():
 
     # 有線: ディスプレイ（DHCP）に、ノート PC をぶら下げる
     # ドックは、挿した PC の通信をまとめて流す（Omada では 1 台のクライアント。ADR-0046）。PC の行には IP の行を書かない
-    device("hardware/clients/display.png", f"<i>dock01</i><br>{ip('DHCP')}<br>Dell U2725QE", tx + 10, ty + 57, 240, size=(54, 36))
+    device("hardware/clients/display.png", f"<i>dock01</i><br>{ip('DHCP reserved')}<br>Dell U2725QE", tx + 10, ty + 57, 240, size=(54, 36))
     edge([(dx, ty + 105), (dx, ty + 245)], width=2)
     for k, label in enumerate(["<i>canales-macbook-pro-m5</i><br>Apple MacBook Pro (M5)", "Work laptop (Windows)<br>Corporate VPN"]):
         cy = ty + 185 + 60 * k
