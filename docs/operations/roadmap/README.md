@@ -25,9 +25,26 @@
 
 検討中の案をここに書き、採用するまで設計書と ADR に書かない、という分け方は変わらない（[文書の運用](../../README.md#文書の運用)）。
 
-### 移行中のもの
+## 進め方
 
-[未着手の項目](01-backlog.md)（`01-backlog.md`）は、旧い置き方の文書である。項目を、タスク（Issue）と提案に分け終えたら、消す。それまでは、新しい項目をここに足さない。
+1 つのテーマは、たいてい次の順に進む。まず、構想に「こうしたい」を書く。進めるうちに、どの方法にするかを決める必要が出てきたら、そのことを提案に分ける。提案を採用したら、決めたことを ADR と設計書に移し、提案のファイルは `archive/` に移す。決めたことを実際に行う作業は、Issue にして、PR の本文に `Closes #N` と書いて閉じる。
+
+どの段階から始めてもよい。やることが最初から決まっていれば、構想や提案を書かずに、いきなり Issue にする。迷ったときは、「この Issue を見て、すぐ作業に入れるか」で決める。入れるなら Issue にし、どの方法にするかを先に考える必要があるなら提案にする。
+
+Issue と文書は、互いにリンクする。Issue の本文には、関係する提案・構想・設計書へのリンクを書く。構想と提案には、関係する Issue の番号（`#N`）を書く。提案を採用して Issue に分けたときは、提案の側に、その Issue の番号を書き足す。
+
+Issue には、領域のラベルを 1 つ以上付ける。
+
+| ラベル | 領域 |
+| --- | --- |
+| `area:network` | ネットワーク（Omada、VLAN、DNS、Wi-Fi） |
+| `area:infra` | Proxmox、VM、Terraform、Ansible、Docker |
+| `area:monitoring` | 監視・アラート |
+| `area:docs` | 設計書・手順書・ロードマップ |
+| `area:home` | ホームオートメーションと家の機器 |
+| `area:hardware` | 機器の購入・設置 |
+
+完了の一覧は作らない。終わった作業は閉じた Issue で、決めたことは ADR で追う。
 
 ## 構想
 
@@ -39,6 +56,8 @@
 | [ネットワーク通信の収集・可視化](vision/network-traffic-analysis.md) | 未着手 | 要件、Wi-Fi 端末の取得位置、Phase 1〜4 |
 | [DMZ と外部公開](vision/dmz.md) | 未着手 | DMZ の VLAN、ハニーポット（Cowrie）、公開用 Web サーバー、外部公開の経路、Phase 1〜5 |
 | [ラックの導入と 3D プリントのマウント](vision/rack.md) | 未着手 | 10 インチラックに M70q・ER605・SG2210P を載せる。マウントの調達、パッチパネル、移設、Phase 1〜5 |
+| [Proxmox のクラスタ化と HA](vision/proxmox-cluster-ha.md) | 未着手 | 3 台のクラスタ、ストレージとバックアップの分離、HA。段階 (1)〜(5) |
+| [ドキュメント体系の整理](vision/docs-reorganization.md) | 一部が進行中 | テンプレート、古い文書の整理、パラメーターシート、運用ルールの一本化 |
 
 ## 提案
 
@@ -47,6 +66,23 @@
 | [構成レビューの改善案](proposals/design-review-ideas.md) | 検討中 | 構成図のレビューから、取り入れられそうな改善案（通信許可マトリクス、管理アクセスの制限など） |
 | [管理系の VLAN10 化（段階 3b）](proposals/management-vlan10.md) | 一部が検討中（段階 3b は実施済み） | 段階 3b の前提と経緯、ACL を絞る日の前に決める未決事項 |
 | [syslog によるネットワーク機器のログ収集](proposals/syslog-collection.md) | 検討中 | ER605・SG2210P などのログを `vm-monitoring` に集める。案 A（rsyslog）、B-1（Alloy + Loki）、B-2（Fluent Bit + Loki） |
+| [Omada Cloud](proposals/omada-cloud.md) | 検討中 | クラウドアクセスを使い続けるか、無効にするか |
+| [Cloudflare Tunnel と Split-Horizon DNS](proposals/cloudflare-tunnel.md) | 見送り | 他の人と共有したいニーズが出るまで着手しない |
+| [vm-infra の役割を分ける](proposals/vm-infra-split.md) | 検討中 | DNS・リバースプロキシを LXC にし、Tailscale を分ける。Tailscale の ACL と exit node |
+| [Omada コントローラーを Proxmox の外に移す](proposals/omada-controller-off-proxmox.md) | 検討中 | 別のハードを買ったときに検討する |
+| [apply のあとに ubuntu がロックされないようにする](proposals/cloud-init-ubuntu-lock.md) | 検討中 | 案 A（cloud-init の設定）、B（`cicustom`）、C（今のまま） |
+| [取り直せないデータを VM の外へバックアップする](proposals/offsite-backup.md) | 検討中 | restic と S3。Omada のバックアップの保存先 |
+| [vm-omada のプロセス別のメモリ](proposals/omada-process-memory.md) | 検討中 | 案 A（cAdvisor）、B（process-exporter）、C（入れない） |
+| [回線の瞬断で UnboundProbeFailing を鳴らさない](proposals/unbound-alert-on-outage.md) | 見送り | 今は変えない。再検討の条件つき |
+| [実機と文書・構成図のずれを見つける](proposals/drift-detection.md) | 検討中 | 設定値と構成図の差分の検査。Omada の設定のコード化 |
+| [構成図のアイコン素材を Git で管理する](proposals/diagram-assets-in-git.md) | 検討中 | HTML から素材を参照し、埋め込みをやめる |
+| [Authentik による SSO](proposals/authentik-sso.md) | 検討中 | ADR-0008（Authelia を見送り）の条件が変わったか、学習として試すか |
+| [k3s のクラスタと GitOps](proposals/k3s-cluster.md) | 検討中 | 学習用クラスタと Argo CD |
+| [非機能要件を定義する](proposals/non-functional-requirements.md) | 検討中 | サービスごとの可用性と RPO、セキュリティ要件 |
+| [復旧の演習](proposals/recovery-drills.md) | 検討中 | リストア試験、再構築の演習、障害注入 |
+| [DNS を冗長化する](proposals/dns-redundancy.md) | 検討中 | 2 台目の AdGuard と、ADR-0024 の見直し |
+| [NAS](proposals/nas.md) | 検討中 | USB SSD の NAS（LXC の Samba）と、将来の TrueNAS 専用機 |
+| [IP カメラと Frigate](proposals/frigate.md) | 検討中 | 録画の方針、置き場所、物体検知、カメラへの通信の許可 |
 | [uptime-kuma](proposals/uptime-kuma.md) | 見送り | 外形監視とステータスページ |
 | [Loki + Grafana Alloy](proposals/loki-alloy.md) | 見送り | 全ホストの journald と Docker のログの収集 |
 | [回線速度の定期測定（Speedtest）](proposals/speedtest.md) | 見送り | 回線の速度の定期測定 |

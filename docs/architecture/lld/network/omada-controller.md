@@ -9,7 +9,7 @@ Omada コントローラー（`vm-omada`）と、それが管理する ER605・S
 
 - コントローラーまたは機器（ER605・SG2210P）の設定を変えたら、**同じ変更で[パラメーターシート](#パラメーターシート)を更新**し、この文書の[変更履歴](#変更履歴)に 1 行足す。手順は [`omada/README.md`](omada/README.md#更新のしかた) にある。
 - 設定を変えたあとは、`make omada-export` で実機の値を取り出し、`git diff` で、変わった値が意図したものだけかを確かめる。書き出した値（`omada/snapshot/`）も、同じ変更でコミットする。
-- 設定を変えたあとは、手動バックアップを取る。画面の Settings > Maintenance の「Backup & Restore」で保存する（メニューの名前は 6.3 で未確認）。保存先は iCloud Drive の `homelab/`（暗号化なし。運用者が受け入れ。[バックログ](../../../operations/roadmap/01-backlog.md)）。ファイル名は `omada-bk-YYYYMMDD.cfg`（案）。直近の 3 世代ほどを残す。
+- 設定を変えたあとは、手動バックアップを取る。画面の Settings > Maintenance の「Backup & Restore」で保存する（メニューの名前は 6.3 で未確認）。保存先は iCloud Drive の `homelab/`（暗号化なし。運用者が受け入れ。[ロードマップの提案](../../../operations/roadmap/proposals/offsite-backup.md)）。ファイル名は `omada-bk-YYYYMMDD.cfg`（案）。直近の 3 世代ほどを残す。
 - 自動バックアップは、毎週日曜 03:00（`vm-omada` の `/opt/omada/data/autobackup`）。VM のディスクの中なので、VM が壊れると一緒に失われる。
 - 画面には、`https://omada.lab.kanare.dev`（Caddy が `10.77.10.3:8043` に転送する）で入る。Caddy が使えないときは、`ssh -L 8043:localhost:8043 vm-omada` のあと `https://localhost:8043` で入る。
 
@@ -79,7 +79,7 @@ TP-Link SG2210P V5.30（`sw01`、`10.77.10.2`）。有線のハブを兼ねる P
 
 ## 見直したい項目・未確認
 
-- 自動バックアップの保存先を、`vm-omada` の外にも広げるか（[バックログ](../../../operations/roadmap/01-backlog.md)）。
+- 自動バックアップの保存先を、`vm-omada` の外にも広げるか（[ロードマップの提案](../../../operations/roadmap/proposals/offsite-backup.md)）。
 - Omada Cloud を使い続けるか。
 - 設定のコード化（Open API、コミュニティ製の Terraform プロバイダー）。
 - 機器のファームウェアの自動更新が、無効になっているかを確認する（有効なら、無効にするか決める）。

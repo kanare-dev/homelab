@@ -47,7 +47,7 @@
 
 - `docs/operations/roadmap/` を、`vision/`、`proposals/`、`archive/` に分け、ファイルを移した。リポジトリの中のリンクも直した。
 - `docs/operations/roadmap/README.md`、`docs/README.md` の「文書の運用」とリポジトリ構成、`CLAUDE.md`、サービスカタログの説明を、新しい置き方に合わせた。
-- `01-backlog.md` は、2 つめの PR で、タスク（Issue）と提案に分けてから消す。それまで、新しい項目を足さない。
+- 2 つめの PR で、`01-backlog.md` の項目を、Issue（#83〜#97）、提案、構想に分け、`01-backlog.md` を消した。完了済みの項目は、記録が ADR・設計書にあるので移さなかった。あわせて、`roadmap/README.md` に「進め方」（流れ、見分け方、リンクの張り方、ラベル）を書き、`CLAUDE.md` にも要約を書いた。
 - `archive/` の文書へのリンクを、ADR や設計書へ付け替える作業が残る。
 
 詳細: [ロードマップ](../operations/roadmap/README.md)、[文書の運用](../README.md#文書の運用)

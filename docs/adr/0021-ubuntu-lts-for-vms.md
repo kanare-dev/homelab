@@ -11,7 +11,7 @@
 
 - VM の OS は Ubuntu Server の LTS とする。今は 24.04 を使い続ける。
 - LTS を入れ替えるときは、`do-release-upgrade` によるその場更新はせず、新しい LTS の cloud image でテンプレートを作り直し、VM を 1 台ずつ作り直す。
-- 26.04 への移行は、`vm-dev` で Ansible の適用を確認してから始める（[ロードマップ](../operations/roadmap/01-backlog.md)）。急がない。
+- 26.04 への移行は、`vm-dev` で Ansible の適用を確認してから始める（[#84](https://github.com/kanare-dev/homelab/issues/84)）。急がない。
 
 ## 理由
 

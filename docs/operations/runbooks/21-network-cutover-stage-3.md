@@ -163,7 +163,7 @@ p2 のスイッチ側の設定は、準備（手順 0）のまま（untagged VLA
 - [ ] テレビ（無線、Trusted）の AirPlay・Cast
 - [x] Healthchecks.io の heartbeat（2026-11-17。運用者の確認で ok）
 - （気づき）AdGuard のキャッシュと、Mac の DNS キャッシュに、旧 IP が残る。`vm-infra` を移したあと、AdGuard の画面で、キャッシュをクリアする（設定 > DNS 設定）。Mac は、Wi-Fi をオフ・オンにする（`sudo` が使えれば、`dscacheutil -flushcache` と `killall -HUP mDNSResponder`）。Chrome は、`chrome://net-internals/#dns` で、ホストのキャッシュをクリアする
-- （気づき）VM のホスト DNS は、ルーター（`10.77.20.1`）なので、VM から内部の名前が引けない。**既定の設計**（[ADR-0007](../../adr/0007-vm-host-dns-is-router.md)）。AdGuard が要るコンテナだけ、`docker-compose.yml` の `dns:` で指定している（[バックログ](../roadmap/01-backlog.md#ネットワークdns)）。
+- （気づき）VM のホスト DNS は、ルーター（`10.77.20.1`）なので、VM から内部の名前が引けない。**既定の設計**（[ADR-0007](../../adr/0007-vm-host-dns-is-router.md)）。AdGuard が要るコンテナだけ、`docker-compose.yml` の `dns:` で指定している（[ADR-0007](../../adr/0007-vm-host-dns-is-router.md)）。
 
 ## 8. ACL を絞る（別の日）
 
