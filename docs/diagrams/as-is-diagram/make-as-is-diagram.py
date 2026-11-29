@@ -349,7 +349,7 @@ def layout():
     # VLAN30 は 1 つの枠。Dell のディスプレイ（有線。ノート PC は USB-C でディスプレイの NIC を使う）と
     # Buffalo（AP）を枠の中に置き、端末はつながっている機器の下にぶら下げる（有線は実線、Wi-Fi は破線）。
     tx, ty = 1120, 640
-    th = 370                                           # Trusted の枠の高さ（TV のラベルが 4 行あるぶん高い）
+    th = 390                                           # Trusted の枠の高さ（SwitchBot と TV のラベルが 4 行あるぶん高い）
     zone(30, tx, ty, 570, th)
     dx, ax = tx + 40, tx + 320                         # ディスプレイと AP のアイコンの中心（x）
     edge([(910, 460), (910, 580), (dx, 580), (dx, ty + 57)], color="var(--l30)")  # p4: access VLAN30（VLAN の色）
@@ -371,11 +371,12 @@ def layout():
     icon("hardware/buffalo-ap.png", ax - 33, ty + 45, 66, 60, max_px=300)
     icon(None, ax + 12, ty + 22, 24, 24, svg=mono_pair(wifi_svg), rotation=45)  # AP が Wi-Fi を出していることを示す
     text(f"<b>Buffalo WSR-1800AX4P</b><br>{name_ip('ap01', '10.77.30.50')}<br>AP mode", ax + 40, ty + 45, 190, 60)
-    gap = 70                                           # 無線の端末の間隔（ラベルが 3〜4 行あるので、60 より広い）
+    gap = 80                                           # 無線の端末の間隔（ラベルが 3〜4 行あるので、60 より広い）
     edge([(ax, ty + 105), (ax, ty + 155 + gap * 2)], width=2, dash=True)
-    clients = [("iphone.png", f"<i>canales-iphone-14</i><br>{ip('DHCP')}<br>iPhone 14", False),
-               ("switchbot-hub-2.png", f"<i>SwitchBot Hub 2</i><br>{ip('DHCP')}<br>To be moved to IoT", False),
-               ("tv.png", f"<i>TV (Wi-Fi)</i><br>{ip('DHCP')}<br>Sony BRAVIA KJ-43X81L<br>To be moved to IoT", False)]
+    # 端末のラベル（ADR-0046）: 1 行目はホスト名（斜体）、2 行目は IP の取り方、3 行目はメーカーと製品名、4 行目は、要るときだけ注記
+    clients = [("iphone.png", f"<i>canales-iphone-14</i><br>{ip('DHCP')}<br>Apple iPhone 14", False),
+               ("switchbot-hub-2.png", f"<i>hub01</i><br>{ip('DHCP')}<br>SwitchBot Hub 2<br>To be moved to IoT", False),
+               ("tv.png", f"<i>tv01</i><br>{ip('DHCP')}<br>Sony BRAVIA KJ-43X81L<br>To be moved to IoT", False)]
     for k, (ic, label, tile) in enumerate(clients):
         cy = ty + 155 + gap * k
         edge([(ax, cy), (ax + 22, cy)], width=2, dash=True)

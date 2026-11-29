@@ -76,7 +76,8 @@
   - **検討中**: AP を外したケーブルに PC を挿すと Management に入れるので、物理的に触られる心配が出たら、ネイティブを `Blackhole` にし、AP の管理 VLAN をタグ付きの 10 にする（2 段階で切り替える。ADR-0043 の代替案）。
 - パラメーターシート（p3、AP、SSID、WLAN）は、画面で項目と選択肢を確かめてから書く（[ADR-0044](../../adr/0044-verify-parameters-on-screen-before-writing.md)）。AP の設定（SSID、管理 VLAN、IP）は、EAP653 をコントローラーに採用するまで画面に出ない項目がある。採用の前に確かめられない項目は、手順書に「未確認」で書き、採用したあとに確かめる
 - 移行の手順。`Onda` を、Buffalo と同じ名前・同じパスフレーズで EAP653 に出せば、`Onda` の端末はつなぎ直さずに移れる。今 `Onda-Forte` に繋いでいる端末は、`Onda` につなぎ直す。p3 で差し替えるので、Buffalo を止めてから EAP653 を出す（並行して動かす時間は作らない）。EAP653 の SSID と VLAN は、コントローラーで先に作っておき、採用した直後に配られるようにする
-- `Onda-IoT` に移す機器（テレビ、SwitchBot Hub 2、Tapo C200）と、移す順序。テレビを移すときに、Trusted ↔ IoT の mDNS の中継を確かめる
+- `Onda-IoT` に移す機器（テレビ、SwitchBot Hub 2、Tapo C200、Echo Dot、Kindle Paperwhite）と、移す順序。テレビを移すときに、Trusted ↔ IoT の mDNS の中継を確かめる
+- **決定済み（2026-11-29、[ADR-0046](../../adr/0046-client-device-names-and-diagram-labels.md)）**: IoT の端末を移したら、Omada のクライアント名を `tv01`、`hub01`、`speaker01`、`cam01`、`ereader01` で登録する。`tv01` と `cam01` は DHCP 予約で IP を固定し、`dns_records` に A レコードを足す（[ADR-0036](../../adr/0036-a-record-for-every-fixed-ip-host.md)）。予約する IP は、段階 4 で IoT の予約の帯（`.50–.99`）から決める
 - Guests の SSID を、段階 4 で同時に出すか、来客の予定ができてから出すか
 - **検討中**: `Onda-Guest` で「ゲストネットワーク」（端末どうしの分離）を有効にするか。画面の説明では、無線の端末どうしの通信を止める。ほかにプライベートアドレスへの通信も止めるか（Guests の端末が `vm-infra` の DNS を引けなくなるか）は、公式の資料で確かめられなかった。段階 4 で、有効にして DNS が引けるかを試してから決める
 - **検討中**: IoT の中の端末どうしの通信を絞るか（[ADR-0045](../../adr/0045-ssid-onda-transition-and-no-iot-isolation.md) で受け入れたリスク）。AP を採用したあとに、(1) `Onda-IoT` でゲストネットワークを有効にして、DNS、Frigate からカメラへの RTSP、AirPlay が動くかを試す、(2) EAP の ACL などで IoT の中の通信を絞れるかを見る

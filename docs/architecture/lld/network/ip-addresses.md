@@ -81,7 +81,8 @@ VM の IP は Terraform（`terraform.tfvars`）で固定する。VMID の規則�
 | `vm-code` | 122 | 2030 | `10.77.20.30` | 20 | |
 | `vm-dev` | 121 | 4010 | `10.77.40.10` | 40 | 手動起動 |
 | Buffalo（`ap01`、AP モード） | — | — | `10.77.30.50` | 30 | Trusted。`.2–.9` は Management だけなので、予約の帯 `.50–.99` を使う。Omada の AP を導入するまでの構成 |
-| テレビ | — | — | `10.77.50.x` | 50 | DHCP 予約（`.50–.99`）で固定。無線 |
+| テレビ（`tv01`、Sony BRAVIA KJ-43X81L） | — | — | `10.77.50.x` | 50 | DHCP 予約（`.50–.99`）で固定。無線。名前は [ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)。予約と A レコードは段階 4 で足す（未適用） |
+| カメラ（`cam01`、TP-Link Tapo C200） | — | — | `10.77.50.x` | 50 | DHCP 予約（`.50–.99`）で固定。無線。Frigate が RTSP で読む。名前は [ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)。予約と A レコードは段階 4 で足す（未適用） |
 | `ubuntu-cloud` | 9000 | 9000 | — | — | VM のテンプレート。IP なし |
 
 Mac、スマホなどの日常端末は、DHCP で受け取る（Trusted。常用機は予約）。
