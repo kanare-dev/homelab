@@ -1,12 +1,13 @@
 # 段階 4: Buffalo を EAP653 に置き換え、SSID ごとに VLAN を出す（2026-11）
 
-[Omada 導入・VLAN 化の段階 4](../roadmap/04-network-omada-vlan.md#段階-4-apeap) の手順書である。SG2210P の p3 に繋いでいる Buffalo（AP モード）を外し、EAP653 を繋いで、Omada コントローラーに採用する。この手順書では、Trusted の `Onda` を EAP653 に移すところまでを行う。IoT への機器の移動（テレビ、SwitchBot Hub 2、Tapo C200）と、mDNS の中継の有効化は、落ち着いてから別の日に行う。
+[Omada 導入・VLAN 化の段階 4](../roadmap/04-network-omada-vlan.md#段階-4-apeap) の手順書である。SG2210P の p3 に繋いでいる Buffalo（AP モード）を外し、EAP653 を繋いで、Omada コントローラーに採用する。この手順書では、Trusted の `Onda` を EAP653 に移し、Trusted の常用機に DHCP 予約を付けるところまでを行う。IoT への機器の移動（テレビ、SwitchBot Hub 2、Echo Dot、Tapo C200、Kindle）と、その DHCP 予約、mDNS の中継の有効化は、落ち着いてから別の日に行う（[ロードマップ 04 の段階 4](../roadmap/04-network-omada-vlan.md#段階-4-apeap)。手順書は、移す前に書く）。
 
 | 変更 | 設定値（パラメーターシート） | 判断 |
 | --- | --- | --- |
 | SSID を 3 つ作る（`Onda`、`Onda-IoT`、`Onda-Guest`） | [ネットワーク > SSID](../../architecture/lld/network/omada/network.md#ssid未適用) | [ADR-0045](../../adr/0045-ssid-onda-transition-and-no-iot-isolation.md) |
 | SG2210P の p3 を trunk にする（ネイティブ Management、タグ 30・50・60） | [SG2210P > ポート](../../architecture/lld/network/omada/device-sw01.md#ポート) | [ADR-0043](../../adr/0043-ap-on-p3-native-management.md) |
 | EAP653 を採用し、`ap01`・`10.77.10.4` にする | 採用したあとに画面で確かめて書く（下の手順 4） | [ADR-0043](../../adr/0043-ap-on-p3-native-management.md) |
+| Trusted の `dock01`、`canales-iphone-14`、`canales-ipad-a16` に DHCP 予約を付け、A レコードを足す | [IP アドレス一覧](../../architecture/lld/network/ip-addresses.md) | [ADR-0046](../../adr/0046-client-device-names-and-diagram-labels.md)、[ADR-0036](../../adr/0036-a-record-for-every-fixed-ip-host.md) |
 
 - **文書が先**の変更である（Omada の GUI と VLAN。[ADR-0033](../../adr/0033-docs-first-by-change-type-and-diagram-order.md)）。この手順書の PR をマージしてから、実機を変える。
 - 手順 2 から手順 3 の途中まで、Wi-Fi が止まる。止まる時間は、AP の採用とプロビジョニングにかかる時間で、数分の見込み（未確認）。
@@ -114,7 +115,24 @@
 - [ ] テレビの AirPlay・Cast が、今までどおり動く（テレビはまだ Trusted にいる）
 - [ ] Prometheus の全ターゲットが `up`、アラートが `Watchdog` だけ
 
-## 6. 書き出しと文書の仕上げ
+## 6. Trusted の DHCP 予約と A レコード
+
+Trusted の常用機 3 台（`dock01`、`canales-iphone-14`、`canales-ipad-a16`）に、DHCP 予約を付ける（[ADR-0046](../../adr/0046-client-device-names-and-diagram-labels.md)）。予約する IP は、[IP アドレス一覧](../../architecture/lld/network/ip-addresses.md)の値を使う。IP は、この手順書の PR で一覧に書いておく（文書が先）。
+
+1. 運用者が、iPhone と iPad で、`Onda` の「プライベート Wi-Fi アドレス」が「固定」になっていることを確かめる（設定 > Wi-Fi > `Onda` の (i)）。予約は MAC アドレスに付くので、「ローテーション」だと効かない。
+2. Claude が、Omada のクライアントの一覧で端末を開き、「クライアントを管理」から、IP を固定する設定を入れる。**画面の項目と選択肢は未確認**である。当日に画面で確かめ、保存の前に、入力した値を運用者に見せる。
+3. 端末に、新しい IP を受け取らせる。
+   - `dock01`: Mac のネットワーク設定で、有線の DHCP リースを更新する（またはケーブルを抜き差しする）。
+   - iPhone と iPad: Wi-Fi を一度切り、入れ直す。
+4. `ansible/inventory/group_vars/infra/vars.yml` の `dns_records` に、3 台の A レコードを足す。`make setup-infra` で `vm-infra` に配り、`dig` で確かめる（コードの変更は、手順 7 の PR に入れる）。
+
+確認:
+
+- [ ] Omada のクライアントの一覧で、3 台が予約した IP になっている
+- [ ] `dig dock01.lab.kanare.dev`、`dig canales-iphone-14.lab.kanare.dev`、`dig canales-ipad-a16.lab.kanare.dev` が、予約した IP を返す
+- [ ] Mac から、有線のまま、インターネットと `*.lab.kanare.dev` のサービスに繋がる
+
+## 7. 書き出しと文書の仕上げ
 
 1. `make omada-export` を流し、`git diff docs/architecture/lld/network/omada/snapshot/` で、次の差分だけが出ることを確かめる。
    - `network.json`: `ssid Onda`、`ssid Onda-IoT`、`ssid Onda-Guest` の 3 つが増える。パスフレーズ（`pskSetting.securityKey`）は書き出されない。
@@ -122,16 +140,18 @@
    - `devices.json`: EAP653（`ap01`、`10.77.10.4`）が増える。
    - `device-ap01.json` が増える（一般設定、IP、VLAN、無線、LLDP など）。スクリプトは 2026-11-28 に AP と SSID に対応させたが、AP が無かったので、AP の窓口はまだ試していない。`_error` が出たら、窓口を直す。
 
+   手順 6 の DHCP 予約が書き出しに出るかは、未確認である。出たら、予約の項目に MAC アドレスが入っていないかを確かめる。
+
    書き出したファイルに、パスフレーズや MAC アドレスが残っていないことを、コミットの前に確かめる（`git diff` で `securityKey` と MAC の形の文字列を探す）。
 
    予想と違う差分が出たら、その値が何かを確かめてから、パラメーターシートに書く。
 2. パラメーターシートの「未適用」を外し、SSID の表に Open API のキーを足す。[変更履歴](../../architecture/lld/network/omada-controller.md#変更履歴)に 1 行足す。
 3. ほかの文書とコードを直す。
-   - [IP アドレス一覧](../../architecture/lld/network/ip-addresses.md): `ap01` を `10.77.10.4`（EAP653）にし、Buffalo の行を外す。
-   - `ansible/inventory/group_vars/infra/vars.yml` の `dns_records`: `ap01` を `10.77.10.4` にする。`make setup-infra` で `vm-infra` に配り、`dig ap01.lab.kanare.dev` で確かめる。
+   - [IP アドレス一覧](../../architecture/lld/network/ip-addresses.md): `ap01` を `10.77.10.4`（EAP653）にし、Buffalo の行を外す。`dock01`、iPhone、iPad の「未適用」を外す。
+   - `ansible/inventory/group_vars/infra/vars.yml` の `dns_records`: `ap01` を `10.77.10.4` にする。手順 6 で足した 3 件も、同じ PR に入れる。`make setup-infra` で `vm-infra` に配り、`dig ap01.lab.kanare.dev` で確かめる。
    - [第5章 ネットワーク](../../architecture/hld/05-network.md#配置の方針)の「Wi-Fi は、Buffalo（AP モード）が出す…」の段落を、EAP653 に書き換える。
    - [WSR-1800AX4P の設定](../../architecture/lld/network/wsr-1800ax4p.md)と[機器の一覧](../../architecture/lld/hardware/README.md): Buffalo を退役（予備）にする。
-   - as-is の構成図と物理構成図: p3 の先を EAP653 にする。
+   - as-is の構成図と物理構成図: p3 の先を EAP653 にする。as-is の構成図の `dock01`、iPhone、iPad を `DHCP reserved` にする。
 4. 書き出し、文書、コード、図を、1 つの PR にまとめる。
 5. Omada のバックアップを取り直し、iCloud Drive に保存する。
 

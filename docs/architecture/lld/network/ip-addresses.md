@@ -84,8 +84,8 @@ VM の IP は Terraform（`terraform.tfvars`）で固定する。VMID の規則�
 | ドック（`dock01`、Dell U2725QE に内蔵） | — | — | `10.77.30.x` | 30 | DHCP 予約（`.50–.99`）で固定（未適用）。有線。挿した PC（MacBook、仕事用の Windows）が、この IP を使う。予約を付けたら A レコードも足す（[ADR-0036](../../../adr/0036-a-record-for-every-fixed-ip-host.md)、[ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)） |
 | iPhone（`canales-iphone-14`） | — | — | `10.77.30.x` | 30 | DHCP 予約（`.50–.99`）で固定（未適用）。無線。Wi-Fi のプライベートアドレスを「固定」にしているので、予約が MAC アドレスに合い続ける（ネットワークを削除すると変わる）。予約を付けたら A レコードも足す（[ADR-0036](../../../adr/0036-a-record-for-every-fixed-ip-host.md)） |
 | iPad（`canales-ipad-a16`） | — | — | `10.77.30.x` | 30 | DHCP 予約（`.50–.99`）で固定（未適用）。iPhone と同じ |
-| テレビ（`tv01`、Sony BRAVIA KJ-43X81L） | — | — | `10.77.50.x` | 50 | DHCP 予約（`.50–.99`）で固定。無線。名前は [ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)。予約と A レコードは段階 4 で足す（未適用） |
-| カメラ（`cam01`、TP-Link Tapo C200） | — | — | `10.77.50.x` | 50 | DHCP 予約（`.50–.99`）で固定。無線。Frigate が RTSP で読む。名前は [ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)。予約と A レコードは段階 4 で足す（未適用） |
+| テレビ（`tv01`、Sony BRAVIA KJ-43X81L） | — | — | `10.77.50.x` | 50 | DHCP 予約（`.50–.99`）で固定。無線。名前は [ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)。予約と A レコードは、IoT に移したあとに足す（未適用） |
+| カメラ（`cam01`、TP-Link Tapo C200） | — | — | `10.77.50.x` | 50 | DHCP 予約（`.50–.99`）で固定。無線。Frigate が RTSP で読む。名前は [ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)。予約と A レコードは、IoT に移したあとに足す（未適用） |
 | `ubuntu-cloud` | 9000 | 9000 | — | — | VM のテンプレート。IP なし |
 
 スマホなどの日常端末は、DHCP で受け取る（Trusted。常用機は予約）。有線の PC は、ドック（`dock01`）の IP を使う。Mac（`canales-macbook-pro-m5`）と仕事用の PC（`worklaptop01`）は、Wi-Fi で繋いだときは別のクライアントになり、DHCP で受け取る（予約しない。[ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)）。
