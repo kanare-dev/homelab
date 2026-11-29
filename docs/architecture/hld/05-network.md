@@ -82,7 +82,7 @@ Trusted は、WPA2 と WPA3 を兼ねる `Onda` の 1 つだけにする。Omada
 
 ## 配置の方針
 
-- **Proxmox ホストは Management に置く。** 管理面（`:8006`）が VM と同じネットワークに載らない。ホストの IP は、タグ付きの `vmbr0.10`（`10.77.10.10/24`）に付ける。`vmbr0` は VLAN-aware で、IP を持たない。手順は[手順書 24](../../operations/runbooks/24-pve-move-to-vmbr0-10.md)にある。
+- **Proxmox ホストは Management に置く。** 管理面（`:8006`）が VM と同じネットワークに載らない。ホストの IP は、タグ付きの `vmbr0.10`（`10.77.10.10/24`）に付ける。`vmbr0` は VLAN-aware で、IP を持たない。手順は[Proxmox ホストの移動の作業](../../operations/changes/pve-move-to-vmbr0-10.md)にある。
 - **VM は VLAN タグ付きで割り当てる。** Proxmox のブリッジ（`vmbr0`）を VLAN-aware にし、VM ごとに VLAN ID を指定する。Terraform の VM モジュールに `vlan_id` を持たせる。
 - **スイッチの Proxmox 向けポートは trunk で、全 VLAN をタグ付きにする**（判断の記録: [ADR-0023](../../adr/0023-proxmox-trunk-all-tagged.md)）。Management・Servers・Trusted・Lab・IoT・Guests・DMZ を tagged で通し、native（untagged）は、どこにも繋がない `Blackhole`（VLAN 999）にする（2026-11-20 から。それまでは未使用の VLAN1）。**タグ付きに Management を必ず含める**（含めないと、VLAN10 が untagged になり、Proxmox・`vm-omada` に届かない）。全 VM は VLAN ID を必ず指定する（Management の `vm-omada` も `tag=10`）。タグなしの通信は、どこの VLAN にも入らない。native を `Blackhole` にした判断は [ADR-0032](../../adr/0032-merge-default-network-into-management-vlan10.md) に記録している。
 - **Omada コントローラーは Management の VM に置く。** 管理機器と同じ面に置き、Trusted・Servers・Lab から直接触れないようにする。現在は `10.77.10.3`（VLAN10）に置いている（[ADR-0031](../../adr/0031-stage3b-devices-before-controller.md)）。
@@ -107,7 +107,7 @@ AirPlay も Google Cast も、機器の発見に mDNS を使う。mDNS の呼び
 
 ## 通信ポリシー
 
-ファイアウォールの許可表を示す。**2026-11-27 に、ゲートウェイの ACL を、この表の内容に絞った**（[手順書 27](../../operations/runbooks/27-network-acl-tighten.md#実施の記録)。それまでは、[ADR-0029](../../adr/0029-stage3-acl-allow-all-then-tighten.md) のとおり全許可だった）。DMZ への通信（Management・Servers・Trusted → DMZ）は、DMZ に何も置いていないので、ルールをまだ作っておらず、今は拒否になる。2026-11-26 に、段階 3b の完了後の構成（管理系は Management）と、実機の通信（各ホストの UFW、Caddy と Prometheus の転送先、Management のホストの DNS・NTP）に合わせて、表を見直した。ルールの名前と説明の付け方は、[ACL の名前と説明の付け方](../lld/network/acl.md)に書いている。
+ファイアウォールの許可表を示す。**2026-11-27 に、ゲートウェイの ACL を、この表の内容に絞った**（[ACL を絞る作業](../../operations/changes/network-acl-tighten.md#実施の記録)。それまでは、[ADR-0029](../../adr/0029-stage3-acl-allow-all-then-tighten.md) のとおり全許可だった）。DMZ への通信（Management・Servers・Trusted → DMZ）は、DMZ に何も置いていないので、ルールをまだ作っておらず、今は拒否になる。2026-11-26 に、段階 3b の完了後の構成（管理系は Management）と、実機の通信（各ホストの UFW、Caddy と Prometheus の転送先、Management のホストの DNS・NTP）に合わせて、表を見直した。ルールの名前と説明の付け方は、[ACL の名前と説明の付け方](../lld/network/acl.md)に書いている。
 
 表は、送信元から宛先への新規接続の可否を示す。戻りの通信（確立済み）は常に許可する。**表にない組み合わせは拒否**（デフォルト拒否）。ICMP（ping）も同じ扱いで、許可するのは Trusted からだけである。
 

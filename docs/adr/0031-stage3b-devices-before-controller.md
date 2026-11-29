@@ -22,7 +22,7 @@
   3. ER605 が付いてくるか確かめる。
   4. 付いてきたら、`vm-omada` を VLAN10 の 1 枚の NIC にする。
 - **各手順に確認と止める条件を置く。** 手順 2 で付いてこなければ、そこで止める（機器のリセットと再採用に進む）。ER605 だけ付いてこなければ、ER605 だけ再採用する。
-- 手順は、[段階 3b の作業](../operations/runbooks/23-network-stage-3b-management-vlan10.md)に書く。Proxmox ホストの移動（`vmbr0.10`）は、別の作業とする。
+- 手順は、[段階 3b の作業](../operations/changes/network-stage-3b-management-vlan10.md)に書く。Proxmox ホストの移動（`vmbr0.10`）は、別の作業とする。
 
 ## 理由
 
@@ -43,7 +43,7 @@
 
 - 未確認のことが残る: SG2210P の管理 VLAN を変える画面の場所と、そのときに切れないか。ER605 が、旧 LAN の自分の住所を送信元にする影響。「デバイス管理アクセス」が効くか。結果は、手順書と管理系の VLAN10 化の記録に記録する。
 - 手順 2 で SG2210P が付いてこなければ、「デバイス管理アクセス」は効かないと確定する。再採用を前提にした新しい ADR で、この判断を置き換える。
-- **実施の結果（2026-11-19）**: 手順 1・2 は成功した（SG2210P は `10.77.10.3` に付いてきた）。手順 3 の ER605 は、旧 LAN で導入されたまま、付いてこなかった（1 回目の再採用で、旧 LAN で発見・導入させても、同じだった）。**ER605 を初期化して、VLAN10 側だけで再採用する（2 回目）と、ER605 が `10.77.10.3` を覚え、手順 4（`vm-omada` を NIC 1 枚にする）まで完了した。** 決定の方向（機器を先に動かす）は正しかった。ER605 は、導入のときの住所を覚える、という知見は、[手順書 23](../operations/runbooks/23-network-stage-3b-management-vlan10.md) の補正に書いた。残りは、Proxmox ホストの移動と、既定の LAN の付け替え。
+- **実施の結果（2026-11-19）**: 手順 1・2 は成功した（SG2210P は `10.77.10.3` に付いてきた）。手順 3 の ER605 は、旧 LAN で導入されたまま、付いてこなかった（1 回目の再採用で、旧 LAN で発見・導入させても、同じだった）。**ER605 を初期化して、VLAN10 側だけで再採用する（2 回目）と、ER605 が `10.77.10.3` を覚え、手順 4（`vm-omada` を NIC 1 枚にする）まで完了した。** 決定の方向（機器を先に動かす）は正しかった。ER605 は、導入のときの住所を覚える、という知見は、[段階 3b の作業](../operations/changes/network-stage-3b-management-vlan10.md) の補正に書いた。残りは、Proxmox ホストの移動と、既定の LAN の付け替え。
 - ADR-0028 は置き換えない。段階 3 の範囲の決定は、そのまま有効。
 
-詳細: [段階 3b の作業](../operations/runbooks/23-network-stage-3b-management-vlan10.md)、[段階 3b の前提と未決事項](../operations/roadmap/archive/management-vlan10.md)、[第5章 ネットワーク](../architecture/hld/05-network.md)
+詳細: [段階 3b の作業](../operations/changes/network-stage-3b-management-vlan10.md)、[段階 3b の前提と未決事項](../operations/roadmap/archive/management-vlan10.md)、[第5章 ネットワーク](../architecture/hld/05-network.md)

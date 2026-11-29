@@ -168,7 +168,7 @@ ER605 と SG2210P は同時に購入済みで、すでに繋いである（ER605
 
 ## 段階 1・2: ER605 に交換、Buffalo は AP、SG2210P を追加
 
-アドレスは変えない。VLAN は使わない。**当日の手順（チェックリスト）は、[Runbook](../../runbooks/20-network-cutover-stage-1-2.md)にある。**
+アドレスは変えない。VLAN は使わない。**当日の手順（チェックリスト）は、[変更作業の手順](../../changes/network-cutover-stage-1-2.md)にある。**
 
 ### 事前準備（ネットワークを止めない。当日の前に済ませる）
 
@@ -242,21 +242,21 @@ ER605 と SG2210P は同時に購入済みで、すでに繋いである（ER605
 
 ## 段階 3: VLAN と `10.77.x.x` への一斉切り替え
 
-切り替え方式は [ADR-0004](../../../adr/0004-vlan-cutover-all-at-once.md)（全ホストを一斉に）のまま。**ホストのアドレス付け替えは 1 回だけ。** その前に、アドレスを変えない準備とリハーサルを済ませて、当日の作業を減らす。**当日の手順（チェックリスト）は、[Runbook](../../runbooks/21-network-cutover-stage-3.md)にある。**
+切り替え方式は [ADR-0004](../../../adr/0004-vlan-cutover-all-at-once.md)（全ホストを一斉に）のまま。**ホストのアドレス付け替えは 1 回だけ。** その前に、アドレスを変えない準備とリハーサルを済ませて、当日の作業を減らす。**当日の手順（チェックリスト）は、[変更作業の手順](../../changes/network-cutover-stage-3.md)にある。**
 
 **管理系は、段階 3 では動かさない**（[ADR-0028](../../../adr/0028-defer-management-vlan10.md)）。3-A の C-2、`vmbr0.10`、3-B の VLAN10 の行、3-C の 3・4 は、段階 3b に移した。
 
 ### 3-A. 準備（アドレスを変えない）
 
-実機で確かめる項目（リハーサル）の手順は、[Runbook](../../runbooks/22-network-stage-3-rehearsal.md)にある。
+実機で確かめる項目（リハーサル）の手順は、[変更作業の手順](../../changes/network-stage-3-rehearsal.md)にある。
 
-- [x] **リハーサル**: 検証端末を SG2210P の p5（VLAN30 の access）と p6（VLAN50 の access）に繋ぎ、本番の VLAN と同じ設定で次を確かめる。ホストは動かさない。（2026-11-06: ACL の評価は上から順、戻りの通信は通る、`!ネットワーク` でインターネット宛は拒否されない、を確認した。DHCP が VLAN ごとに配ることも確認した。2026-11-09: IoT → Trusted の拒否を、タグ付きの `vm-dev` で確認した。手順は [Runbook](../../runbooks/22-network-stage-3-rehearsal.md)。）
+- [x] **リハーサル**: 検証端末を SG2210P の p5（VLAN30 の access）と p6（VLAN50 の access）に繋ぎ、本番の VLAN と同じ設定で次を確かめる。ホストは動かさない。（2026-11-06: ACL の評価は上から順、戻りの通信は通る、`!ネットワーク` でインターネット宛は拒否されない、を確認した。DHCP が VLAN ごとに配ることも確認した。2026-11-09: IoT → Trusted の拒否を、タグ付きの `vm-dev` で確認した。手順は [変更作業の手順](../../changes/network-stage-3-rehearsal.md)。）
   - Gateway ACL（LAN → LAN）で、Trusted → IoT は通り、IoT → Trusted は拒否される。ルールの評価が上から順で、戻りの通信が通る。
   - 末尾の全拒否が効く。
   - DHCP が VLAN ごとに配る（DNS は `10.77.20.10`。Management の緊急用プールだけ `10.77.10.1`）。
   - Management の緊急用プールで受けた端末が、ER605 の DNS プロキシで外部の名前を引ける（[ADR-0027](../../../adr/0027-servers-octet-bands-and-emergency-dns.md)。DNS プロキシが Management で有効かを確かめる）。
 - **コントローラーの IP 変更への追従（段階 3b の前提に移した。段階 3 では行わない）**: `vm-omada` が `192.168.11.12` から `10.77.10.3` に変わったとき、ER605 と SG2210P が付いてくるか。付いてこない場合の手順（コントローラーの接続先の再設定、または機器のリセットと再採用）を、リハーサルで確かめて書く。
-  - **確認できたこと（2026-11-09）**: 機器は採用時の住所を覚えている。機器の Web UI は、採用済みの間は入れず、SG2210P は SSH も閉じている。Discovery Utility は Mac で動かない。詳細は[リハーサルの C-2](../../runbooks/22-network-stage-3-rehearsal.md)。
+  - **確認できたこと（2026-11-09）**: 機器は採用時の住所を覚えている。機器の Web UI は、採用済みの間は入れず、SG2210P は SSH も閉じている。Discovery Utility は Mac で動かない。詳細は[リハーサルの C-2](../../changes/network-stage-3-rehearsal.md)。
   - **採用（2026-11-09）: C-2 を避けるため、管理系を今の LAN に残し、VLAN10 化を段階 3b に分ける**（[ADR-0028](../../../adr/0028-defer-management-vlan10.md)）。段階 3b の前提と未決事項は[管理系の VLAN10 化の記録](../archive/management-vlan10.md)。
   - **検討中（段階 3b の前提）: 機器の接続先を直す手段。** (A) Linux の VM（`vm-dev`）で Discovery Utility を動かす（Mac に XQuartz が要る）。(B) Windows の PC で動かす（**仕事用 PC は使えない（運用者）**。ほかに Windows の PC が無ければ、この案は成り立たない）。(C) コントローラーで機器の SSH を有効にし、CLI で直す（CLI の対応は未確認）。(D) ER605 の静的ルートで、旧アドレス `192.168.11.12` を `vm-omada` に中継する（旧 LAN を消すときに、結局、機器の接続先を直す必要がある）。(E) C-2 を省き、付いてこなければ再採用する前提で時間を組む（ER605 のリセットで、インターネットが止まる）。
 - [x] **Proxmox の準備**（[ADR-0023](../../../adr/0023-proxmox-trunk-all-tagged.md): 全 VLAN をタグ付き）: `vmbr0` を VLAN-aware にする（`bridge-vlan-aware yes`）。IP は `192.168.11.10`（タグなし）のまま。SG2210P p2 に、tagged 10/20/40/50/70 を足す（untagged VLAN1 はそのまま。今の通信に影響しない）。1 つの検証用 VM をタグ付きで繋ぎ、動作を確かめる。（2026-11-17 までに確認した）
@@ -312,7 +312,7 @@ ER605 と SG2210P は同時に購入済みで、すでに繋いである（ER605
 
 - [x] Omada のバックアップを取り直す（`omada_backup_...` と `sitebackup_...`。iCloud Drive。2026-11-11 21:48）。
 - [x] 設定書を、同じ変更で更新する: `docs/architecture/lld/network/omada-controller.md`（ER605・SG2210P を含む。変更履歴に 1 行）。
-- [x] 手順書の前提「Omada に本番の設定を作ってある」に印を付ける（[当日の手順書](../../runbooks/21-network-cutover-stage-3.md)）。
+- [x] 手順書の前提「Omada に本番の設定を作ってある」に印を付ける（[当日の手順書](../../changes/network-cutover-stage-3.md)）。
 
 **決定（2026-11-11）**: Trusted のリースは 48 時間（今の ER605 と同じ。日常端末は入れ替わりが少ない）。DHCP 予約（`.50–.99`）は、段階 3 では作らない（Mac などは、プールのアドレスで困らない）。固定が要るテレビ・ESP32 は、段階 4 で IoT に移すときに予約する（MAC は台帳に書く）。
 
@@ -363,13 +363,13 @@ ER605 と SG2210P は同時に購入済みで、すでに繋いである（ER605
 5. `terraform apply` で VM の IP と VLAN を変える（`vm-omada` は変えない）。**`vm-infra` を最初にする**（DNS を先に戻す）。今の LAN の DHCP が配る DNS は、ルーター（`192.168.11.1`）にする（決定。[ADR-0028](../../../adr/0028-defer-management-vlan10.md)。Wi-Fi の端末が Trusted に移ったあとに変える。今は、Wi-Fi の端末が AdGuard を外れるので、変えない）。
 6. `ansible-playbook` で DNS レコード、UFW、Tailscale の経路、Caddy、Prometheus を反映する。Tailscale の新しい経路は Admin Console で承認する（旧経路 `192.168.11.0/24` は、管理系が残るので、段階 3b まで外さない）。
 7. 疎通を確認する（次の一覧）。
-8. **ACL は、当日は絞らない**（[ADR-0029](../../../adr/0029-stage3-acl-allow-all-then-tighten.md)）。段階 3 のあと数日動かして落ち着いてから、別の日に、許可表の内容に、ログを見ながら 1 つずつ絞る。段階 3 の完了から 2 週間以内を目安に、優先して行う（決定 2026-11-11）。今の LAN の ACL と緊急用の入口は、その日の前提にする（[Runbook](../../runbooks/21-network-cutover-stage-3.md)の手順 8）。
+8. **ACL は、当日は絞らない**（[ADR-0029](../../../adr/0029-stage3-acl-allow-all-then-tighten.md)）。段階 3 のあと数日動かして落ち着いてから、別の日に、許可表の内容に、ログを見ながら 1 つずつ絞る。段階 3 の完了から 2 週間以内を目安に、優先して行う（決定 2026-11-11）。今の LAN の ACL と緊急用の入口は、その日の前提にする（[変更作業の手順](../../changes/network-cutover-stage-3.md)の手順 8）。
 9. 旧ネットワーク（VLAN1）は、止めない（管理系が使う。[ADR-0028](../../../adr/0028-defer-management-vlan10.md)）。リハーサル用のポートは、未使用に戻してある（2026-11-09）。
 
 ### 3-D. 確認
 
 - [ ] 各 VLAN の DHCP と名前解決（`*.lab.kanare.dev`）（Trusted と Lab は確認した。2026-11-17。IoT・Guests は端末なし）
-- [x] 各 VLAN から Servers への接続（許可表のとおり）と、拒否すべき通信が拒否されること（Trusted と Lab → Servers は 2026-11-17 に確認した。拒否は、ACL を絞った 2026-11-27 に確認した。[手順書 27](../../runbooks/27-network-acl-tighten.md#実施の記録)）
+- [x] 各 VLAN から Servers への接続（許可表のとおり）と、拒否すべき通信が拒否されること（Trusted と Lab → Servers は 2026-11-17 に確認した。拒否は、ACL を絞った 2026-11-27 に確認した。[ACL を絞る作業](../../changes/network-acl-tighten.md#実施の記録)）
 - [x] Caddy 経由の各サービス、Omada・Proxmox の管理画面（2026-11-17）
 - [x] Prometheus の全ターゲット、アラート（`GatewayUnreachable` は新しい IP に直す）（2026-11-17。`vm-dev` は起動したとき `up` を確認）
 - [ ] 外出先から Tailscale 経由で `vm-code`・`vm-dev` に入れる

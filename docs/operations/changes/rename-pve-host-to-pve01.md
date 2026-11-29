@@ -87,7 +87,7 @@ cat /etc/hostname /etc/hosts
 reboot
 ```
 
-再起動の途中で、Proxmox は VM を、`startup` の順序（[VM の自動起動・停止](01-vm-startup-shutdown.md)）で、安全に停止する。起動したあと、ホストは `pve01` として立ち上がるが、`onboot` の VM は、**まだ起動しない**（設定が、旧ノード名の下にあるため）。
+再起動の途中で、Proxmox は VM を、`startup` の順序（[VM の自動起動・停止](../runbooks/01-vm-startup-shutdown.md)）で、安全に停止する。起動したあと、ホストは `pve01` として立ち上がるが、`onboot` の VM は、**まだ起動しない**（設定が、旧ノード名の下にあるため）。
 
 2〜3 分待って、`ssh root@10.77.10.10`。Mac の `~/.ssh/config` は、まだ `Host pve` のまま。IP で入る。
 
@@ -121,7 +121,7 @@ VM を起動する。`onboot` の VM を、`startup` の順序で起動するに
 pvesh create /nodes/pve01/startall --force 0
 ```
 
-手動起動の VM（`vm-dev`）は、`startall` の対象外なので、作業前に動いていたら、`qm start 121` で起こす。起動しない VM があれば、[VM の自動起動・停止](01-vm-startup-shutdown.md)の順序で、`qm start <vmid>` する。
+手動起動の VM（`vm-dev`）は、`startall` の対象外なので、作業前に動いていたら、`qm start 121` で起こす。起動しない VM があれば、[VM の自動起動・停止](../runbooks/01-vm-startup-shutdown.md)の順序で、`qm start <vmid>` する。
 
 ## 5. 参照先を付け替える
 
@@ -142,7 +142,7 @@ pvesh create /nodes/pve01/startall --force 0
 
 - [ ] [ThinkCentre の設定](../../architecture/lld/platform/proxmox-host.md)（「予定」を「確認済み」にして、予測が外れた点を書き、変更履歴に 1 行足す）。
 - [ ] [IP アドレス一覧](../../architecture/lld/network/ip-addresses.md)、[DNS 構成](../../architecture/lld/network/dns.md)（`pve01` のレコード）、`README.md`（構成の表）。
-- [ ] `ssh pve` と書いてある文書: [監視・アラート](../../architecture/lld/platform/monitoring.md)、[障害時の切り分け](11-troubleshooting.md)、[Homepage](../../architecture/lld/apps/homepage.md)、[システム構成・環境](../../architecture/hld/03-operations.md)（ノード名）。
+- [ ] `ssh pve` と書いてある文書: [監視・アラート](../../architecture/lld/platform/monitoring.md)、[障害時の切り分け](../runbooks/11-troubleshooting.md)、[Homepage](../../architecture/lld/apps/homepage.md)、[システム構成・環境](../../architecture/hld/03-operations.md)（ノード名）。
 - [ ] as-is の構成図（ホスト名）。`docs/diagrams/as-is-diagram/make-as-is-diagram.py` を直し、`python3 docs/diagrams/as-is-diagram/make-as-is-diagram.py --png` で書き出して、ライトとダークの PNG で崩れていないかを見る。物理構成図の `Proxmox（pve）` も直す。
 - [ ] この文書の「実績」を書く。
 

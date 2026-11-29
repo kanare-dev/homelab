@@ -14,7 +14,7 @@ ACL を通らない）。~/.ssh/config に pve01、vm-infra、vm-monitoring、vm
 vm-dev（任意起動）が動いている。
 
 ルールの正は docs/architecture/lld/network/omada-controller.md、手順は
-docs/operations/runbooks/27-network-acl-tighten.md。ルールを変えたら、ここのケースも直す。
+docs/operations/changes/network-acl-tighten.md。ルールを変えたら、ここのケースも直す。
 """
 import argparse
 import re

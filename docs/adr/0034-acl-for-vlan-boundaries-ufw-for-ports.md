@@ -1,6 +1,6 @@
 # 0034. ゲートウェイの ACL は VLAN の境界と UFW の無い宛先を守り、ポートの絞り込みは UFW を正とする
 
-- ステータス: 採用（2026-11-27 に適用。[手順書 27](../operations/runbooks/27-network-acl-tighten.md)）
+- ステータス: 採用（2026-11-27 に適用。[ACL を絞る作業](../operations/changes/network-acl-tighten.md)）
 - 日付: 2026-11-26
 
 ## 背景

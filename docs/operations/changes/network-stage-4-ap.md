@@ -1,5 +1,7 @@
 # 段階 4: Buffalo を EAP653 に置き換え、SSID ごとに VLAN を出す（2026-11）
 
+**状態: 計画中（未実施）。** Issue: [#102](https://github.com/kanare-dev/homelab/issues/102)
+
 [Omada 導入・VLAN 化の段階 4](../roadmap/vision/omada-vlan.md#段階-4-apeap) の手順書である。SG2210P の p3 に繋いでいる Buffalo（AP モード）を外し、EAP653 を繋いで、Omada コントローラーに採用する。この手順書では、Trusted の `Onda` を EAP653 に移し、Trusted の常用機に DHCP 予約を付けるところまでを行う。IoT への機器の移動（テレビ、SwitchBot Hub 2、Echo Dot、Tapo C200、Kindle）と、その DHCP 予約、mDNS の中継の有効化は、落ち着いてから別の日に行う（[Omada・VLAN 化の段階 4](../roadmap/vision/omada-vlan.md#段階-4-apeap)。手順書は、移す前に書く）。
 
 | 変更 | 設定値（パラメーターシート） | 判断 |

@@ -4,7 +4,7 @@
 | --- | --- |
 | [architecture/hld/](architecture/hld/README.md) | 基本設計（HLD）。第1章 システム構成・環境、第2章 信頼性、第3章 運用・保守、第4章 性能・拡張性、第5章 ネットワーク、第6章 セキュリティ |
 | [architecture/lld/](architecture/lld/README.md) | 詳細設計（LLD）。サービスごとの詳細と IP アドレス一覧。役割ごとのフォルダ（`network/`: DNS・リバースプロキシと TLS・Omada コントローラー（設定値のパラメーターシートは `network/omada/`）・IP アドレス一覧、`platform/`: 監視・アラート・MOTD、`apps/`: Homepage・Home Assistant・n8n・FreshRSS、`dev/`: CI/CD・vm-code、`hardware/`: 機器の仕様・公式資料（ER605、SG2210P、Buffalo、EAP653、Tapo C200 など）と、導入前の機器・用品（[future/rack-10inch/](architecture/lld/hardware/future/rack-10inch/README.md)）） |
-| [operations/](operations/runbooks/README.md) | 運用。[Runbook](operations/runbooks/README.md)、[バックアップの手順](operations/runbooks/06-backup-restore.md)、[障害記録](operations/incidents/README.md)、[ロードマップ](operations/roadmap/README.md)（構想は `vision/`、提案は `proposals/`、過去の記録は `archive/`。タスクは GitHub Issues） |
+| [operations/](operations/runbooks/README.md) | 運用。[Runbook](operations/runbooks/README.md)、[バックアップの手順](operations/runbooks/06-backup-restore.md)、[変更作業](operations/changes/README.md)、[障害記録](operations/incidents/README.md)、[ロードマップ](operations/roadmap/README.md)（構想は `vision/`、提案は `proposals/`、過去の記録は `archive/`。タスクは GitHub Issues） |
 | [diagrams/](diagrams/README.md) | 構成図（現行は draw.io の SVG、VLAN 化のあとと物理構成図、VLAN 間の通信マトリクスは HTML と PNG）と、生成・整形スクリプト、更新の手順 |
 | [adr/](adr/README.md) | 設計判断の記録（ADR） |
 | [homelab-service-catalog.md](homelab-service-catalog.md) | ホームラボで使えるツールのカタログ（候補集。導入済み・計画中・見送りなどの状況つき。このリポジトリの構成ではない） |
@@ -42,7 +42,9 @@ homelab/
     │   └── lld/            # 詳細設計（役割ごとのフォルダ: network/、platform/、apps/、dev/、hardware/）
     │       └── hardware/   # 機器ごとの仕様・資料（置き方の決まりは README）と、導入前の機器・用品（future/rack-10inch/。他の作者のモデルのデータは、Git 管理しない）
     ├── diagrams/           # 構成図（現行は draw.io の SVG、VLAN 化後と物理構成図、通信マトリクスは HTML と PNG）と生成・整形スクリプト、README（更新の手順）。assets/ はアイコン素材（Git 管理外）
-    ├── operations/         # Runbook、バックアップ、障害記録、ロードマップ
+    ├── operations/         # Runbook、変更作業、バックアップ、障害記録、ロードマップ
+    │   ├── runbooks/       # 何度も使う手順（日常の運用 01〜09、障害対応 11〜19）
+    │   ├── changes/        # 一度きりの変更作業の手順書と実施の記録（ADR-0049）
     │   └── roadmap/        # これからのこと。vision/（構想）、proposals/（提案）、archive/（過去の記録）。タスクは GitHub Issues（ADR-0047）
     └── adr/                # 設計判断の記録
 ```
