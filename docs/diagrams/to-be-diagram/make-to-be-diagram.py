@@ -35,7 +35,7 @@ ICONS = HERE.parent / "assets/icons"
 LOGO = HERE.parents[2] / "assets/logo"  # リポジトリのロゴ（Git 管理）
 FONTS = HERE.parent / "fonts"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-W, H = 1720, 1790
+W, H = 1720, 1820
 
 # VLAN ごとの色（塗り, 線）。信頼度の高い VLAN10 から低い VLAN70 へ、色相環を紫→赤と一方向にたどる
 # （寒色は信頼できる側、暖色は信頼できない側）。明るさと彩度はそろえる。
@@ -272,7 +272,7 @@ def layout():
     text("WAN (DHCP)", 750, 128, 120, 24, align="right", cls="el")
 
     # LAN 全体の枠 ---------------------------------------------------------------------
-    frame(20, 170, 1680, 1500, "lan", to=back)  # vm-monitoring が伸びたら、ここと H とロゴの y を伸ばす
+    frame(20, 170, 1680, 1530, "lan", to=back)  # vm-monitoring が伸びたら、ここと H とロゴの y を伸ばす
     frame(40, 180, 200, 40, "lanlabel", to=back)
     text("<b>LAN<br>10.77.0.0/16</b>", 40, 180, 200, 40, align="center")
 
@@ -418,7 +418,7 @@ def layout():
     text("No access to the LAN (ACL)", tx + 305, iy + 365, 255, 30)
 
     # 右下: homelab の横長のロゴ（LAN の枠の中の空き。421 × 124）
-    icon((str(LOGO / "logo-stack-light.svg"), str(LOGO / "logo-stack-dark.svg")), 1380, 1562, 300, 88)
+    icon((str(LOGO / "logo-stack-light.svg"), str(LOGO / "logo-stack-dark.svg")), 1380, 1592, 300, 88)
 
 
 mono_pair_dark = dark_pair
