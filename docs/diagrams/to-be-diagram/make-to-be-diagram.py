@@ -141,13 +141,6 @@ def phone_svg(color):
             '<path d="M12 18h.01"/></svg>')
 
 
-def ereader_svg(color):
-    """電子書籍リーダー（Lucide の tablet に、本文の行を足した線画）。"""
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="' + color + '" stroke-width="1.6" '
-            'stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/>'
-            '<path d="M8 7h8M8 11h8M8 15h5"/></svg>')
-
-
 def mono_pair(make):
     """ライト（墨色）とダーク（明るい灰）の両方を作る。"""
     return (make("#2b3140"), make("#e4e7ee"))
@@ -424,7 +417,7 @@ def layout():
         ("switchbot-hub-2.png", f"<i>hub01</i><br>{ip('DHCP')}<br>SwitchBot Hub 2", False, None),
         ("echo-dot.png", f"<i>speaker01</i><br>{ip('DHCP')}<br>Amazon Echo Dot (5th gen)", False, None),
         ("tapo-c200.png", f"<i>cam01</i><br>{ip('DHCP reserved')}<br>TP-Link Tapo C200<br>RTSP {ip(':554')}", False, None),
-        (None, f"<i>ereader01</i><br>{ip('DHCP')}<br>Amazon Kindle Paperwhite SE (12th gen)", False, mono_pair(ereader_svg)),
+        ("kindle.png", f"<i>ereader01</i><br>{ip('DHCP')}<br>Amazon Kindle Paperwhite SE (12th gen)", False, None),
     ], ZW - 30, gap=72)
     gx2 = tx + ZW + 20                                  # Guests の枠の左端
     zone(60, gx2, iy, ZW, 500)
