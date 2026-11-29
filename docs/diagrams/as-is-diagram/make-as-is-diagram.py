@@ -349,9 +349,9 @@ def layout():
     # VLAN30 は 1 つの枠。Dell のディスプレイ（有線。ノート PC は USB-C でディスプレイの NIC を使う）と
     # Buffalo（AP）を枠の中に置き、端末はつながっている機器の下にぶら下げる（有線は実線、Wi-Fi は破線）。
     tx, ty = 1120, 640
-    th = 390                                           # Trusted の枠の高さ（SwitchBot と TV のラベルが 4 行あるぶん高い）
+    th = 530                                           # Trusted の枠の高さ（Buffalo の下に 5 台。4 行のラベルがある）
     zone(30, tx, ty, 570, th)
-    dx, ax = tx + 40, tx + 320                         # ディスプレイと AP のアイコンの中心（x）
+    dx, ax = tx + 40, tx + 305                         # ディスプレイと AP のアイコンの中心（x）
     edge([(910, 460), (910, 580), (dx, 580), (dx, ty + 57)], color="var(--l30)")  # p4: access VLAN30（VLAN の色）
     text("p4: access (untagged: VLAN30)", 920, 550, 260, 24, cls="el")
     edge([(960, 460), (960, 500), (ax, 500), (ax, ty + 45)], color="var(--l30)")  # p3: access VLAN30（VLAN の色）
@@ -362,7 +362,7 @@ def layout():
     # ドックは、挿した PC の通信をまとめて流す（Omada では 1 台のクライアント。ADR-0046）。PC の行には IP の行を書かない
     device("hardware/clients/display.png", f"<i>dock01</i><br>{ip('DHCP')}<br>Dell U2725QE", tx + 10, ty + 57, 240, size=(54, 36))
     edge([(dx, ty + 105), (dx, ty + 245)], width=2)
-    for k, label in enumerate(["<i>canales-macbook-pro-m5</i><br>Apple MacBook Pro (M5)", "Work laptop (Windows)<br>Corporate VPN"]):
+    for k, label in enumerate(["<i>canales-macbook-pro-m5</i><br>Apple MacBook Pro (M5)", "<i>worklaptop01</i><br>Windows laptop<br>Corporate VPN"]):
         cy = ty + 185 + 60 * k
         edge([(dx, cy), (dx + 16, cy)], width=2)
         device(f"hardware/clients/{'macbook' if k == 0 else 'windows-laptop'}.png", label, dx + 12, cy - 30, 268, size=(52, 52))
@@ -373,11 +373,14 @@ def layout():
     icon(None, ax + 12, ty + 22, 24, 24, svg=mono_pair(wifi_svg), rotation=45)  # AP が Wi-Fi を出していることを示す
     text(f"<b>Buffalo WSR-1800AX4P</b><br>{name_ip('ap01', '10.77.30.50')}<br>AP mode", ax + 40, ty + 45, 190, 60)
     gap = 80                                           # 無線の端末の間隔（ラベルが 3〜4 行あるので、60 より広い）
-    edge([(ax, ty + 105), (ax, ty + 155 + gap * 2)], width=2, dash=True)
     # 端末のラベル（ADR-0046）: 1 行目はホスト名（斜体）、2 行目は IP の取り方、3 行目はメーカーと製品名、4 行目は、要るときだけ注記
     clients = [("iphone.png", f"<i>canales-iphone-14</i><br>{ip('DHCP')}<br>Apple iPhone 14", False),
+               # Mac と仕事用の PC は、ドックの有線とは別に、Wi-Fi でも繋ぐ（Omada では別のクライアント。ADR-0046）
+               ("macbook.png", f"<i>canales-macbook-pro-m5</i><br>{ip('DHCP')}<br>Apple MacBook Pro (M5)", False),
+               ("windows-laptop.png", f"<i>worklaptop01</i><br>{ip('DHCP')}<br>Windows laptop<br>Corporate VPN", False),
                ("switchbot-hub-2.png", f"<i>hub01</i><br>{ip('DHCP')}<br>SwitchBot Hub 2<br>To be moved to IoT", False),
                ("tv.png", f"<i>tv01</i><br>{ip('DHCP')}<br>Sony BRAVIA KJ-43X81L<br>To be moved to IoT", False)]
+    edge([(ax, ty + 105), (ax, ty + 155 + gap * (len(clients) - 1))], width=2, dash=True)
     for k, (ic, label, tile) in enumerate(clients):
         cy = ty + 155 + gap * k
         edge([(ax, cy), (ax + 22, cy)], width=2, dash=True)

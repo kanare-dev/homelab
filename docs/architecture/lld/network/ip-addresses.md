@@ -88,7 +88,7 @@ VM の IP は Terraform（`terraform.tfvars`）で固定する。VMID の規則�
 | カメラ（`cam01`、TP-Link Tapo C200） | — | — | `10.77.50.x` | 50 | DHCP 予約（`.50–.99`）で固定。無線。Frigate が RTSP で読む。名前は [ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)。予約と A レコードは段階 4 で足す（未適用） |
 | `ubuntu-cloud` | 9000 | 9000 | — | — | VM のテンプレート。IP なし |
 
-スマホなどの日常端末は、DHCP で受け取る（Trusted。常用機は予約）。有線の PC は、ドック（`dock01`）の IP を使う。
+スマホなどの日常端末は、DHCP で受け取る（Trusted。常用機は予約）。有線の PC は、ドック（`dock01`）の IP を使う。Mac（`canales-macbook-pro-m5`）と仕事用の PC（`worklaptop01`）は、Wi-Fi で繋いだときは別のクライアントになり、DHCP で受け取る（予約しない。[ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)）。
 
 ## FQDN の宛先
 

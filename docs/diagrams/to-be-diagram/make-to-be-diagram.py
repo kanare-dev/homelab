@@ -377,7 +377,8 @@ def layout():
     text(f"<b>TP-Link Omada EAP653</b><br>{name_ip('ap01', '10.77.10.4')} (VLAN10)<br>"
          "SSIDs: Onda (VLAN30), Onda-IoT (VLAN50)<br>Onda-Guest (VLAN60)", ax + 45, ay - 2, 330, 90)
 
-    zone(30, tx, ty, 2 * ZW + 20, 320)
+    TH = 410                                            # Trusted の枠の高さ（Onda の下に 4 台）
+    zone(30, tx, ty, 2 * ZW + 20, TH)
     dx, wx = tx + 40, tx + ZW + 50                         # ディスプレイと Wi-Fi（SSID）のアイコンの中心（x）
     edge([(910, 460), (910, 580), (dx, 580), (dx, ty + 57)], color="var(--l30)")  # p4: access VLAN30（VLAN の色）
     text("p4: access (untagged: VLAN30)", 920, 550, 260, 24, cls="el")
@@ -387,7 +388,7 @@ def layout():
     # ドックは、挿した PC の通信をまとめて流す（Omada では 1 台のクライアント。ADR-0046）。PC の行には IP の行を書かない
     device("hardware/clients/display.png", f"<i>dock01</i><br>{ip('DHCP reserved')}<br>Dell U2725QE", tx + 10, ty + 57, 240, size=(54, 36))
     edge([(dx, ty + 105), (dx, ty + 245)], width=2)
-    for k, label in enumerate(["<i>canales-macbook-pro-m5</i><br>Apple MacBook Pro (M5)", "Work laptop (Windows)<br>Corporate VPN"]):
+    for k, label in enumerate(["<i>canales-macbook-pro-m5</i><br>Apple MacBook Pro (M5)", "<i>worklaptop01</i><br>Windows laptop<br>Corporate VPN"]):
         cy = ty + 185 + 60 * k
         edge([(dx, cy), (dx + 16, cy)], width=2)
         device(f"hardware/clients/{'macbook' if k == 0 else 'windows-laptop'}.png", label, dx + 12, cy - 30, 268, size=(52, 52))
@@ -410,9 +411,12 @@ def layout():
     ssid(wx, ty + 57, "Onda", ["WPA2/WPA3, 2.4/5 GHz"], [
         ("iphone.png", f"<i>canales-iphone-14</i><br>{ip('DHCP reserved')}<br>Apple iPhone 14", False, None),
         ("ipad.png", f"<i>canales-ipad-a16</i><br>{ip('DHCP reserved')}<br>Apple iPad (A16)", False, None),
-    ], ZW - 40)
+        # Mac と仕事用の PC は、ドックの有線とは別に、Wi-Fi でも繋ぐ（Omada では別のクライアント。ADR-0046）
+        ("macbook.png", f"<i>canales-macbook-pro-m5</i><br>{ip('DHCP')}<br>Apple MacBook Pro (M5)", False, None),
+        ("windows-laptop.png", f"<i>worklaptop01</i><br>{ip('DHCP')}<br>Windows laptop<br>Corporate VPN", False, None),
+    ], ZW - 40, gap=70)
 
-    iy = ty + 320 + 20
+    iy = ty + TH + 20
     zone(50, tx, iy, ZW, 500)
     text("<b>VLAN50 IoT</b>", tx + 10, iy + 5, 240, 30)
     ssid(tx + 30, iy + 45, "Onda-IoT", ["WPA2, 2.4 GHz only", "No client isolation"], [
