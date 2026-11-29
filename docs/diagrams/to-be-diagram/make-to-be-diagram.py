@@ -406,7 +406,7 @@ def layout():
     zone(50, tx, iy, 275, 470)
     text("<b>VLAN50 IoT</b>", tx + 10, iy + 5, 240, 30)
     ssid(tx + 30, iy + 45, "Onda-IoT", ["WPA2, 2.4 GHz only", "No client isolation"], [
-        ("tv.png", f"<i>TV (Wi-Fi)</i><br>{ip('DHCP reserved')}", False, None),
+        ("tv.png", f"<i>TV (Wi-Fi)</i><br>{ip('DHCP reserved')}<br>Sony BRAVIA KJ-43X81L", False, None),
         ("switchbot.png", f"<i>SwitchBot Hub 2</i><br>{ip('DHCP')}", True, None),
         ("echo-dot.png", f"<i>Echo Dot (5th gen)</i><br>{ip('DHCP')}<br>Smart speaker (Alexa)", False, None),
         ("tapo-c200.png", f"<i>Tapo C200</i><br>{ip('DHCP reserved')}<br>Camera (RTSP {ip(':554')})", False, None),
