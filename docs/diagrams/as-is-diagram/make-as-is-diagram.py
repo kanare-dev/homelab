@@ -270,7 +270,7 @@ def layout():
     text("ER605 p2 ⇔ SG2210P p1: trunk (untagged: VLAN10 / tagged: VLAN20,30,40,50,60,70)", 890, 320, 700, 40, cls="el")
 
     icon("hardware/tplink-sg2210p.png", 760, 380, 240, 80, max_px=700)
-    text(f"<b>TP-Link SG2210P</b><br>{name_ip('sw01', '10.77.10.2')} (VLAN10)<br>p1: rtr01 / p2: pve01 / p3: ap01 / p4: Dell U2725QE<br>p5–p7: unused (native Blackhole) / p8: recovery port (native VLAN10)", 1010, 380, 690, 80)
+    text(f"<b>TP-Link SG2210P</b><br>{name_ip('sw01', '10.77.10.2')} (VLAN10)<br>p1: rtr01 / p2: pve01 / p3: ap01 / p4: dock01<br>p5–p7: unused (native Blackhole) / p8: recovery port (native VLAN10)", 1010, 380, 690, 80)
 
     # Proxmox ---------------------------------------------------------------------------
     gx, gy = 40, 640
@@ -359,9 +359,10 @@ def layout():
     text("<b>VLAN30 Trusted</b>", dx + 16, ty + 5, 200, 30)  # 見出しは p4 の線の右
 
     # 有線: ディスプレイ（DHCP）に、ノート PC をぶら下げる
-    device("hardware/clients/display.png", f"<b>Dell U2725QE</b><br>{ip('DHCP')}<br>Display with USB-C dock", tx + 10, ty + 57, 240, size=(54, 36))
+    # ドックは、挿した PC の通信をまとめて流す（Omada では 1 台のクライアント。ADR-0046）。PC の行には IP の行を書かない
+    device("hardware/clients/display.png", f"<i>dock01</i><br>{ip('DHCP')}<br>Dell U2725QE", tx + 10, ty + 57, 240, size=(54, 36))
     edge([(dx, ty + 105), (dx, ty + 245)], width=2)
-    for k, label in enumerate(["<i>canales-macbook-pro-m5</i><br>MacBook Pro M5", "<i>Work Windows Laptop</i><br>Corporate VPN"]):
+    for k, label in enumerate(["<i>canales-macbook-pro-m5</i><br>Apple MacBook Pro (M5)", "Work laptop (Windows)<br>Corporate VPN"]):
         cy = ty + 185 + 60 * k
         edge([(dx, cy), (dx + 16, cy)], width=2)
         device(f"hardware/clients/{'macbook' if k == 0 else 'windows-laptop'}.png", label, dx + 12, cy - 30, 268, size=(52, 52))
