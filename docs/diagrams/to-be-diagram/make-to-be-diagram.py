@@ -403,19 +403,20 @@ def layout():
     ], 230)
 
     iy = ty + 320 + 20
-    zone(50, tx, iy, 275, 400)
+    zone(50, tx, iy, 275, 470)
     text("<b>VLAN50 IoT</b>", tx + 10, iy + 5, 240, 30)
     ssid(tx + 30, iy + 45, "Onda-IoT", ["WPA2, 2.4 GHz only", "No client isolation"], [
         ("tv.png", f"<i>TV (Wi-Fi)</i><br>{ip('DHCP reserved')}", False, None),
         ("switchbot.png", f"<i>SwitchBot Hub 2</i><br>{ip('DHCP')}", True, None),
+        ("echo-dot.png", f"<i>Echo Dot (5th gen)</i><br>{ip('DHCP')}<br>Smart speaker (Alexa)", False, None),
         ("tapo-c200.png", f"<i>Tapo C200</i><br>{ip('DHCP reserved')}<br>Camera (RTSP {ip(':554')})", False, None),
         (None, f"<i>Kindle Paperwhite SE</i><br>{ip('DHCP')}<br>E-reader (12th gen)", False, mono_pair(ereader_svg)),
     ], 245, gap=68)
-    zone(60, tx + 295, iy, 275, 400)
+    zone(60, tx + 295, iy, 275, 470)
     text("<b>VLAN60 Guests</b>", tx + 305, iy + 5, 240, 30)
     ssid(tx + 325, iy + 45, "Onda-Guest", ["WPA2, 2.4/5 GHz", "Client isolation: to be tested"],
          [(None, f"Guest devices<br>{ip('DHCP')}", False, mono_pair(phone_svg))], 245)
-    text("No access to the LAN (ACL)", tx + 305, iy + 365, 255, 30)
+    text("No access to the LAN (ACL)", tx + 305, iy + 435, 255, 30)
 
     # 右下: homelab の横長のロゴ（LAN の枠の中の空き。421 × 124）
     icon((str(LOGO / "logo-stack-light.svg"), str(LOGO / "logo-stack-dark.svg")), 1380, 1582, 300, 88)
