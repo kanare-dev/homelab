@@ -148,6 +148,13 @@ def phone_svg(color):
             '<path d="M12 18h.01"/></svg>')
 
 
+def ereader_svg(color):
+    """電子書籍リーダー（Lucide の tablet に、本文の行を足した線画）。"""
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="' + color + '" stroke-width="1.6" '
+            'stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/>'
+            '<path d="M8 7h8M8 11h8M8 15h5"/></svg>')
+
+
 def mono_pair(make):
     """ライト（墨色）とダーク（明るい灰）の両方を作る。"""
     return (make("#2b3140"), make("#e4e7ee"))
@@ -386,32 +393,36 @@ def layout():
         device(f"hardware/clients/{'macbook' if k == 0 else 'windows-laptop'}.png", label, dx + 12, cy - 30, 268, size=(52, 52))
     text("USB-C", dx + 6, ty + 118, 60, 20, cls="el")
 
-    def ssid(x, y, name, clients, w):
-        """SSID（Wi-Fi のアイコン）に、無線の端末をぶら下げる。x は Wi-Fi のアイコンの中心。"""
+    def ssid(x, y, name, clients, w, gap=60):
+        """SSID（Wi-Fi のアイコン）に、無線の端末をぶら下げる。x は Wi-Fi のアイコンの中心。gap は端末の間隔。"""
         icon(None, x - 14, y, 28, 28, svg=mono_pair(wifi_svg))
         text(f"SSID: <b>{name}</b>", x + 22, y, w - 40, 28)
-        edge([(x, y + 32), (x, y + 32 + 60 * len(clients) - 30)], width=2, dash=True)
+        edge([(x, y + 32), (x, y + 32 + gap * len(clients) - gap // 2)], width=2, dash=True)
         for k, (ic, label, tile, svg) in enumerate(clients):
-            cy = y + 62 + 60 * k
+            cy = y + 62 + gap * k
             edge([(x, cy), (x + 22, cy)], width=2, dash=True)
             device(ic and f"hardware/clients/{ic}", label, x + 20, cy - 30, w - 20, size=(44, 44), tile=tile, svg=svg)
 
     edge([(ax, ay + 60), (ax, ty + 40), (wx, ty + 40), (wx, ty + 55)], width=2, dash=True)  # AP から Trusted の SSID へ
-    ssid(wx, ty + 57, "Onda", [("iphone.png", f"<i>canales-iphone-14</i><br>{ip('DHCP')}<br>iPhone 14", False, None)], 230)
+    ssid(wx, ty + 57, "Onda", [
+        ("iphone.png", f"<i>canales-iphone-14</i><br>{ip('DHCP')}<br>iPhone 14", False, None),
+        ("ipad.png", f"<i>canales-ipad-a16</i><br>{ip('DHCP')}<br>iPad (A16)", False, None),
+    ], 230)
 
     iy = ty + 320 + 20
-    zone(50, tx, iy, 275, 300)
+    zone(50, tx, iy, 275, 380)
     text("<b>VLAN50 IoT</b>", tx + 10, iy + 5, 240, 30)
     ssid(tx + 30, iy + 45, "Onda-IoT", [
         ("tv.png", f"<i>TV (Wi-Fi)</i><br>{ip('DHCP reserved')}", False, None),
         ("switchbot.png", f"<i>SwitchBot Hub 2</i><br>{ip('DHCP')}", True, None),
         (None, f"<i>Tapo C200</i><br>{ip('DHCP reserved')}<br>Camera (RTSP {ip(':554')})", False, mono_pair(camera_svg)),
-    ], 245)
-    text("2.4 GHz only, no client isolation", tx + 10, iy + 255, 255, 30)
-    zone(60, tx + 295, iy, 275, 300)
+        (None, f"<i>Kindle Paperwhite SE</i><br>{ip('DHCP')}<br>E-reader (12th gen)", False, mono_pair(ereader_svg)),
+    ], 245, gap=68)
+    text("2.4 GHz only, no client isolation", tx + 10, iy + 340, 255, 30)
+    zone(60, tx + 295, iy, 275, 380)
     text("<b>VLAN60 Guests</b>", tx + 305, iy + 5, 240, 30)
     ssid(tx + 325, iy + 45, "Onda-Guest", [(None, f"Guest devices<br>{ip('DHCP')}", False, mono_pair(phone_svg))], 245)
-    text("Client isolation: to be tested<br>No access to the LAN (ACL)", tx + 305, iy + 245, 255, 44)
+    text("Client isolation: to be tested<br>No access to the LAN (ACL)", tx + 305, iy + 325, 255, 44)
 
     # 右下: homelab の横長のロゴ（LAN の枠の中の空き。421 × 124）
     icon((str(LOGO / "logo-stack-light.svg"), str(LOGO / "logo-stack-dark.svg")), 1380, 1562, 300, 88)
