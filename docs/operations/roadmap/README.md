@@ -105,6 +105,10 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [Home Assistant の機器の検出と VLAN](proposals/home-assistant-discovery.md) | 検討中 | 案 A（mDNS の中継）、B（Home Assistant を IoT か Trusted に置く） |
 | [UPS と自動シャットダウン](proposals/ups.md) | 検討中 | 機種、予算、繋ぐ機器、シャットダウンの仕組み（NUT など） |
 | [CO2 濃度の監視](proposals/co2-monitoring.md) | 検討中 | センサーの機種としきい値 |
+| [加湿器を遠隔・自動で動かす](proposals/remote-humidifier.md) | 検討中 | 案 A（スマートプラグ）、B（SwitchBot の赤外線）、C（Wi-Fi 対応の機種）。Home Assistant の自動化と湿度のアラート |
+| [ケーブルタグの規約](proposals/cable-tags.md) | 検討中 | タグに書く内容と書式、タグの種類、パッチパネルとの関係 |
+| [ケーブルの色の規約](proposals/cable-colors.md) | 検討中 | 案 A（今の色に役割を割り当てる）、B（色付きのブーツ・タグ）、C（買い替えのときにそろえる） |
+| [Cisco の IP 電話と自宅の内線](proposals/ip-phone.md) | 検討中 | MPP（3PCC）版の機種、Asterisk・FreePBX、Voice VLAN、PoE の予算 |
 | [メディアサーバー](proposals/media-server.md) | 検討中 | Jellyfin、Plex、Emby のどれにするか。置き場所とメディアの置き場所 |
 | [テレビを統合する](proposals/tv-integration.md) | 検討中 | やりたいことが、まだ決まっていない |
 | [uptime-kuma](proposals/uptime-kuma.md) | 見送り | 外形監視とステータスページ |
