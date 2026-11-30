@@ -21,6 +21,7 @@ homelab/
 ├── .markdownlint-cli2.yaml # Markdown lint のルール
 ├── .github/workflows/      # CI（lint）
 ├── .githooks/              # pre-push フック（make hooks で有効化）
+├── .claude/                # Claude Code のプロジェクト設定（settings.json）と skill（skills/。roadmap-add はロードマップへの追加）
 ├── terraform/
 │   └── proxmox/            # VM のプロビジョニング
 ├── ansible/
