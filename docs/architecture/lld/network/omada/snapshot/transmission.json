@@ -4,7 +4,83 @@
     "thresholdControlEnable": false,
     "thresholdValue": 80
   },
-  "dhcp-reservations": [],
+  "dhcp-reservations": [
+    {
+      "abnormal": 0,
+      "clientName": "dock01",
+      "existOptions": [],
+      "exportToIpMacBinding": true,
+      "featureDescription": [
+        {
+          "changeable": true,
+          "feature": "dhcpReservation_options",
+          "featureState": 2
+        }
+      ],
+      "id": "6b0d7ef6bf14f25faf05fd82",
+      "ip": "10.77.30.51",
+      "mac": "<mac>",
+      "name": "dock01",
+      "netId": "6aedd12454553e13832c9822 (Trusted)",
+      "netName": "Trusted",
+      "options": [],
+      "serverMac": "rtr01",
+      "serverName": "rtr01",
+      "serverType": "gateway",
+      "showingType": "Display Screen",
+      "type": 1
+    },
+    {
+      "abnormal": 0,
+      "clientName": "canales-iphone-14",
+      "existOptions": [],
+      "exportToIpMacBinding": true,
+      "featureDescription": [
+        {
+          "changeable": true,
+          "feature": "dhcpReservation_options",
+          "featureState": 2
+        }
+      ],
+      "id": "6b0d7f3dbf14f25faf05fd8a",
+      "ip": "10.77.30.52",
+      "mac": "<mac>",
+      "name": "canales-iphone-14",
+      "netId": "6aedd12454553e13832c9822 (Trusted)",
+      "netName": "Trusted",
+      "options": [],
+      "serverMac": "rtr01",
+      "serverName": "rtr01",
+      "serverType": "gateway",
+      "showingType": "Mobile",
+      "type": 1
+    },
+    {
+      "abnormal": 0,
+      "clientName": "canales-ipad-a16",
+      "existOptions": [],
+      "exportToIpMacBinding": true,
+      "featureDescription": [
+        {
+          "changeable": true,
+          "feature": "dhcpReservation_options",
+          "featureState": 2
+        }
+      ],
+      "id": "6b0d7f65bf14f25faf05fd9b",
+      "ip": "10.77.30.53",
+      "mac": "<mac>",
+      "name": "canales-ipad-a16",
+      "netId": "6aedd12454553e13832c9822 (Trusted)",
+      "netName": "Trusted",
+      "options": [],
+      "serverMac": "rtr01",
+      "serverName": "rtr01",
+      "serverType": "gateway",
+      "showingType": "Tablet",
+      "type": 1
+    }
+  ],
   "gateway-qos-class-rules": [],
   "nat-alg": {
     "existFtpAlgConfig": false,

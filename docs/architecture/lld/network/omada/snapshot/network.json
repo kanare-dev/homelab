@@ -442,6 +442,261 @@
       "vlanType": 0
     }
   ],
+  "ssid Onda": {
+    "apGroupIds": [
+      "6ae995d254553e13832c7397"
+    ],
+    "autoWanAccess": false,
+    "band": 3,
+    "bandSteer": {
+      "mode": 3
+    },
+    "broadcast": true,
+    "chooseDevices": 0,
+    "clientRateLimit": {
+      "customSetting": {
+        "downLimitEnable": false,
+        "upLimitEnable": false
+      },
+      "profileId": "6aff1166e7ed9d29bb7af7c6"
+    },
+    "deviceType": 3,
+    "dhcpOption82": {
+      "dhcpEnable": false
+    },
+    "enable11r": false,
+    "enhancedIotConnectivity": false,
+    "guestNetEnable": false,
+    "id": "6b0d7343bf14f25faf05f900",
+    "loadBalance": {
+      "enable": false
+    },
+    "macFilter": {
+      "macFilterEnable": false
+    },
+    "mloEnable": false,
+    "multiCast": {
+      "arpCastEnable": true,
+      "channelUtil": 100,
+      "filterEnable": false,
+      "ipv6CastEnable": true,
+      "multiCastEnable": true
+    },
+    "name": "Onda",
+    "pmfMode": 2,
+    "prohibitWifiShare": false,
+    "pskSetting": {
+      "encryptionPsk": 3,
+      "gikRekeyPskEnable": false,
+      "versionPsk": 4
+    },
+    "rateControl": {
+      "manageRateControl2gEnable": false,
+      "manageRateControl5gEnable": false,
+      "rate2gCtrlEnable": false,
+      "rate5gCtrlEnable": false,
+      "rate6gCtrlEnable": false
+    },
+    "security": 3,
+    "ssidEnable": true,
+    "ssidId": "6b0d7343bf14f25faf05f900",
+    "ssidRateLimit": {
+      "customSetting": {
+        "downLimitEnable": false,
+        "upLimitEnable": false
+      },
+      "profileId": "6aff1166e7ed9d29bb7af7c6"
+    },
+    "vlanEnable": true,
+    "vlanId": 30,
+    "vlanSetting": {
+      "customConfig": {
+        "bridgeVlan": 30,
+        "customMode": 0,
+        "lanNetworkId": "6aedd12454553e13832c9822 (Trusted)",
+        "lanNetworkVlanIds": {
+          "6aedd12454553e13832c9822": [
+            30
+          ]
+        }
+      },
+      "mode": 1
+    },
+    "wifiCallingEnable": false,
+    "wlanSchedule": {
+      "wlanScheduleEnable": false
+    }
+  },
+  "ssid Onda-Guest": {
+    "apGroupIds": [
+      "6ae995d254553e13832c7397"
+    ],
+    "autoWanAccess": false,
+    "band": 3,
+    "bandSteer": {
+      "mode": 3
+    },
+    "broadcast": true,
+    "chooseDevices": 0,
+    "clientRateLimit": {
+      "customSetting": {
+        "downLimitEnable": false,
+        "upLimitEnable": false
+      },
+      "profileId": "6aff1166e7ed9d29bb7af7c6"
+    },
+    "deviceType": 3,
+    "dhcpOption82": {
+      "dhcpEnable": false
+    },
+    "enable11r": false,
+    "enhancedIotConnectivity": false,
+    "guestNetEnable": false,
+    "id": "6b0d73ebbf14f25faf05f93b",
+    "loadBalance": {
+      "enable": false
+    },
+    "macFilter": {
+      "macFilterEnable": false
+    },
+    "mloEnable": false,
+    "multiCast": {
+      "arpCastEnable": true,
+      "channelUtil": 100,
+      "filterEnable": false,
+      "ipv6CastEnable": true,
+      "multiCastEnable": true
+    },
+    "name": "Onda-Guest",
+    "pmfMode": 3,
+    "prohibitWifiShare": false,
+    "pskSetting": {
+      "encryptionPsk": 3,
+      "gikRekeyPskEnable": false,
+      "versionPsk": 2
+    },
+    "rateControl": {
+      "manageRateControl2gEnable": false,
+      "manageRateControl5gEnable": false,
+      "rate2gCtrlEnable": false,
+      "rate5gCtrlEnable": false,
+      "rate6gCtrlEnable": false
+    },
+    "security": 3,
+    "ssidEnable": true,
+    "ssidId": "6b0d73ebbf14f25faf05f93b",
+    "ssidRateLimit": {
+      "customSetting": {
+        "downLimitEnable": false,
+        "upLimitEnable": false
+      },
+      "profileId": "6aff1166e7ed9d29bb7af7c6"
+    },
+    "vlanEnable": true,
+    "vlanId": 60,
+    "vlanSetting": {
+      "customConfig": {
+        "bridgeVlan": 60,
+        "customMode": 0,
+        "lanNetworkId": "6af45f5a0d0a372bedf53d14 (Guests)",
+        "lanNetworkVlanIds": {
+          "6af45f5a0d0a372bedf53d14": [
+            60
+          ]
+        }
+      },
+      "mode": 1
+    },
+    "wifiCallingEnable": false,
+    "wlanSchedule": {
+      "wlanScheduleEnable": false
+    }
+  },
+  "ssid Onda-IoT": {
+    "apGroupIds": [
+      "6ae995d254553e13832c7397"
+    ],
+    "autoWanAccess": false,
+    "band": 1,
+    "bandSteer": {
+      "mode": 3
+    },
+    "broadcast": true,
+    "chooseDevices": 0,
+    "clientRateLimit": {
+      "customSetting": {
+        "downLimitEnable": false,
+        "upLimitEnable": false
+      },
+      "profileId": "6aff1166e7ed9d29bb7af7c6"
+    },
+    "deviceType": 3,
+    "dhcpOption82": {
+      "dhcpEnable": false
+    },
+    "enable11r": false,
+    "enhancedIotConnectivity": false,
+    "guestNetEnable": false,
+    "id": "6b0d73b9bf14f25faf05f908",
+    "loadBalance": {
+      "enable": false
+    },
+    "macFilter": {
+      "macFilterEnable": false
+    },
+    "mloEnable": false,
+    "multiCast": {
+      "arpCastEnable": true,
+      "channelUtil": 100,
+      "filterEnable": false,
+      "ipv6CastEnable": true,
+      "multiCastEnable": true
+    },
+    "name": "Onda-IoT",
+    "pmfMode": 3,
+    "prohibitWifiShare": false,
+    "pskSetting": {
+      "encryptionPsk": 3,
+      "gikRekeyPskEnable": false,
+      "versionPsk": 2
+    },
+    "rateControl": {
+      "manageRateControl2gEnable": false,
+      "manageRateControl5gEnable": false,
+      "rate2gCtrlEnable": false,
+      "rate5gCtrlEnable": false,
+      "rate6gCtrlEnable": false
+    },
+    "security": 3,
+    "ssidEnable": true,
+    "ssidId": "6b0d73b9bf14f25faf05f908",
+    "ssidRateLimit": {
+      "customSetting": {
+        "downLimitEnable": false,
+        "upLimitEnable": false
+      },
+      "profileId": "6aff1166e7ed9d29bb7af7c6"
+    },
+    "vlanEnable": true,
+    "vlanId": 50,
+    "vlanSetting": {
+      "customConfig": {
+        "bridgeVlan": 50,
+        "customMode": 0,
+        "lanNetworkId": "6aedd17b54553e13832c984b (IoT)",
+        "lanNetworkVlanIds": {
+          "6aedd17b54553e13832c984b": [
+            50
+          ]
+        }
+      },
+      "mode": 1
+    },
+    "wifiCallingEnable": false,
+    "wlanSchedule": {
+      "wlanScheduleEnable": false
+    }
+  },
   "upnp": {
     "enable": false,
     "supportByDsLiteAndMapE": false

@@ -96,6 +96,7 @@ TP-Link SG2210P V5.30（`sw01`、`10.77.10.2`）。有線のハブを兼ねる P
 
 | 日付 | 内容 |
 | --- | --- |
+| 2026-11-30 | [コントローラー・EAP653] 段階 4（[段階 4 の作業](../../../operations/changes/network-stage-4-ap.md)、#102）。SSID `Onda`・`Onda-IoT`・`Onda-Guest` を作った。Buffalo を外し、`sw01` の p3 を `trunk-ap` にし、EAP653 を採用して `ap01`・`10.77.10.4`（静的）にした。mDNS の中継 `mdns-trusted-iot` を有効にし、Google Cast を足した。Trusted の 3 台に DHCP 予約を付け、Mac の Wi-Fi 側を `canales-macbook-pro-m5` と名付けた。IoT の機器は、運用者が同じ日に `Onda-IoT` に移した（テレビは、ミラーリングのため仮に `Onda`） |
 | 2026-11-30 | [SG2210P] ポートを、役割ごとのポートプロファイルに移した（[ADR-0050](../../../adr/0050-switch-ports-by-role-profiles.md)、[ポートプロファイルへの移行](../../../operations/changes/switch-port-profiles.md)、#119）。プロファイルを 5 つ作り、p1・p2・p5〜p10 を「プロファイルに従う」にした。p8 は、タグ付きをすべてブロックにした。ほかのポートの `vlan-membership` は変わらず、`make acl-check` は 35 件すべて PASS、機器の再起動は無し |
 | 2026-11-30 | [コントローラー] パラメーターシートのあるべき姿にそろえた（[あるべき姿にそろえる作業](../../../operations/changes/omada-align-to-target.md)、#109）。IGMP プロキシを無効にした。`sw01` の p9・p10（SFP）を、ネイティブ `Blackhole`・タグをすべてブロックにした。LAN の `Blackhole` を、ゲートウェイを持たない VLAN にした（`rtr01` のポートは自動で残る）。前後で `make acl-check` は 35 件すべて PASS、機器の再起動は無し |
 | 2026-11-28 | [文書] 設定値を、画面の区分ごとのパラメーターシート（`omada/`）に移した。値は Open API の書き出しで確かめた。`omada-export.py` に、スイッチのポート、ポートプロファイル、VLAN ごとのポートを足した。**ずれを 2 つ見つけた**（LAN の Blackhole が ER605 のポートに割り当たっている、ポートプロファイル `Default` が `Management` になっている） |

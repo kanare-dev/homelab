@@ -55,14 +55,14 @@
 作業は [#102](https://github.com/kanare-dev/homelab/issues/102) で追う。段階 4 の前に、`sw01` のポートを役割ごとのポートプロファイルに移す（[ADR-0050](../../../adr/0050-switch-ports-by-role-profiles.md)、[ポートプロファイルへの移行](../../changes/switch-port-profiles.md)）。段階 4 では、p3 のプロファイルを `trunk-ap` に替える。
 
 - [x] AP の機種を選ぶ。**2026-11-28 に、運用者が EAP653（Wi-Fi 6、AX3000、PoE+ 給電）を購入した**（[EAP653 の資料](../../../architecture/lld/hardware/eap653.md)）。技適の表示は、本体のラベルで確かめる
-- [ ] AP を設置し、SSID と VLAN を対応させる（設置場所は電波の届き方で決める）。手順は[段階 4 の作業](../../changes/network-stage-4-ap.md)
+- [x] AP を設置し、SSID と VLAN を対応させる（**2026-11-30 に実施**。置き場所は、まず Buffalo のあった位置にした。天井や壁への取り付けは、電波を見てから決める）。手順は[段階 4 の作業](../../changes/network-stage-4-ap.md)
   - SSID は 3 つで始める（検討中）: Trusted（VLAN30）/ IoT（VLAN50、2.4GHz のみ、クライアント間分離）/ Guest（VLAN60、クライアント間分離、LAN 向けは全遮断）
-  - SSID は、`Onda`（Trusted。`WPA2-PSK/WPA3-SAE`）、`Onda-IoT`、`Onda-Guest` にする（[ADR-0045](../../../adr/0045-ssid-onda-transition-and-no-iot-isolation.md)、2026-11-28 に決定）。Omada では WPA3 だけのモードを選べないので、`Onda-Forte` はやめた。設定値は [Omada のパラメーターシート](../../../architecture/lld/network/omada/network.md#ssid未適用)に未適用で書いた
+  - SSID は、`Onda`（Trusted。`WPA2-PSK/WPA3-SAE`）、`Onda-IoT`、`Onda-Guest` にする（[ADR-0045](../../../adr/0045-ssid-onda-transition-and-no-iot-isolation.md)、2026-11-28 に決定）。Omada では WPA3 だけのモードを選べないので、`Onda-Forte` はやめた。設定値は [Omada のパラメーターシート](../../../architecture/lld/network/omada/network.md#ssid)にある（2026-11-30 に適用）
   - Lab（VLAN40）の SSID は、無線で繋ぐ検証機が出てから追加する。SSID を増やすとビーコンの電波オーバーヘッドが増えるため、最小構成で始める
   - Management（VLAN10）と Servers（VLAN20）は有線のみ。SSID は出さない
-- [ ] Trusted の常用機（`dock01`、`canales-iphone-14`、`canales-ipad-a16`）に DHCP 予約を付け、A レコードを足す。手順は[段階 4 の作業](../../changes/network-stage-4-ap.md) の手順 6（[ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)）
-- [ ] IoT の端末（`tv01`、`hub01`、`speaker01`、`cam01`、`ereader01`）を `Onda-IoT` に移し、`tv01` と `cam01` に DHCP 予約と A レコードを付ける。**手順書は未作成**。移す前に、移す順序、Trusted ↔ IoT の mDNS の中継、テレビの AirPlay・Cast の確認と一緒に書く。Omada の DHCP 予約はネットワークごとに付くので、IoT の IP での予約は、`Onda-IoT` に移したあとに付ける
-- [ ] Buffalo を退役または予備にする
+- [x] Trusted の常用機（`dock01`、`canales-iphone-14`、`canales-ipad-a16`）に DHCP 予約を付け、A レコードを足す（**2026-11-30 に実施**）。手順は[段階 4 の作業](../../changes/network-stage-4-ap.md) の手順 6（[ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)）
+- [ ] IoT の端末（`tv01`、`hub01`、`speaker01`、`cam01`、`ereader01`）を `Onda-IoT` に移し、`tv01` と `cam01` に DHCP 予約と A レコードを付ける。**2026-11-30 に、運用者が `hub01`、`speaker01`、`cam01`、`ereader01` を `Onda-IoT` に移した**（段階 4 の当日。予定より早い）。mDNS の中継も同じ日に有効にした。テレビは、IoT では画面のミラーリングが映らないので、仮に `Onda` に戻した（[#121](https://github.com/kanare-dev/homelab/issues/121)）。残りは、`cam01` の DHCP 予約と A レコード、テレビの置き場所の決定である。以下は、もとの計画の記述である。移す前に、移す順序、Trusted ↔ IoT の mDNS の中継、テレビの AirPlay・Cast の確認と一緒に書く。Omada の DHCP 予約はネットワークごとに付くので、IoT の IP での予約は、`Onda-IoT` に移したあとに付ける
+- [x] Buffalo を退役または予備にする（**2026-11-30**。外して電源を切り、予備として保管する。戻し方は[段階 4 の作業](../../changes/network-stage-4-ap.md#戻し方)）
   - **検討中（2026-11-29、運用者が方針に同意）**: 段階 4 で外したあと、homelab から独立した Wi-Fi ルーターとして、**電源を切って保管する**（コールドスタンバイ）。homelab が止まり、建物の Wi-Fi も使えないとき（建物の Wi-Fi が無い家に引っ越したときなど）に、壁のケーブルを ER605 から Buffalo に挿し替え、ルーターモードでインターネットに繋ぐ。今の家では、建物の Wi-Fi が障害時の逃げ道になっている（[ADR-0030](../../../adr/0030-stage3-no-rollback-deadline.md)、[障害対応](../../runbooks/11-troubleshooting.md)）ので、急がない。
   - 常に電源を入れておく形（壁と ER605 の間にハブを入れ、Buffalo の WAN も繋ぐ）は採らない見込み。ハブが壊れると homelab のインターネットも止まり、止まる原因が増える。建物の共用ルーターが、1 つのポートに 2 台目の機器を許すかも分からない（未確認）。
   - 予備として使うときの SSID は、`Onda` と別の名前にする（同じ名前とパスフレーズだと、端末がどちらに繋がるか定まらない）。名前（`Onda-Backup` など。命名規約の例外になる）と、挿し替えの手順は、引っ越しが見えてきたときに決める。設定は、外したあとに背面のスイッチを ROUTER に戻し、Mac を LAN ポートに直接繋いで（既定の `192.168.11.1`）変えられるので、外す前に変えておく必要は無い。外す前には、設定のバックアップだけを取る（[段階 4 の作業](../../changes/network-stage-4-ap.md) の手順 0）。

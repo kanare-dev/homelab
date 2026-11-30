@@ -28,8 +28,12 @@ dns_records:
   - { name: "rtr01",       ip: "10.77.10.1" }    # ER605（ルーター）
   - { name: "sw01",        ip: "10.77.10.2" }    # SG2210P（スイッチ）
   - { name: "vm-omada",    ip: "10.77.10.3" }    # Omada コントローラーの VM
-  - { name: "ap01",        ip: "10.77.30.50" }   # Buffalo WSR-1800AX4P（AP モード）
+  - { name: "ap01",        ip: "10.77.10.4" }    # EAP653（AP。段階 4 で Buffalo から引き継いだ。ADR-0043）
   - { name: "vm-dev",      ip: "10.77.40.10" }   # 手動起動。止まっている間は、引けても繋がらない
+  # Trusted の常用機（DHCP 予約。ADR-0046）
+  - { name: "dock01",            ip: "10.77.30.51" }   # ディスプレイ内蔵のドック（有線の PC が使う）
+  - { name: "canales-iphone-14", ip: "10.77.30.52" }
+  - { name: "canales-ipad-a16",  ip: "10.77.30.53" }
 
 # UFW
 ufw_allowed_ports:

@@ -90,7 +90,7 @@ def layout():
     text("ER605 p2 から", 562, 310, 120, 16, cls="sub")
     sg = (
         (530, "p2", "trunk", "Proxmox<br>trunk"),
-        (610, "p3", "v30", "Buffalo<br>access"),
+        (610, "p3", "trunk", "EAP653<br>trunk・PoE+"),
         (690, "p4", "v30", "Dell<br>access"),
         (770, "p5", "free", "予備"),
         (850, "p6", "free", "予備"),
@@ -115,12 +115,12 @@ def layout():
     cable([(530, 493), (530, 560), (260, 560), (260, 627)], "trunk")
     text("<b>短い 0.5〜1 m</b>（新規）<br>trunk（tagged: VLAN10/20/40/50/70）", 70, 508, 440, 40, align="right", cls="el")
 
-    # Buffalo
+    # AP（EAP653。2026-11-30 に Buffalo と差し替えた。段階 4）
     box(470, 640, 280, 130)
-    text(f"<b>Buffalo WSR-1800AX4P</b><br>AP モード　{ip('10.77.30.50')}<br>Wi-Fi の入口だけ（段階 4 まで）", 486, 664, 250, 90)
-    port(610, 640, "INTERNET※", "v30", w=104)
-    cable([(610, 493), (610, 627)], "v30")
-    text("<b>ケーブル B</b>　長尺<br>access（untagged: VLAN30）", 624, 566, 230, 40, cls="el")
+    text(f"<b>TP-Link Omada EAP653</b><br>ap01 {ip('10.77.10.4')}（VLAN10）<br>PoE+ で給電（電源アダプターなし）", 486, 664, 250, 90)
+    port(610, 640, "LAN（PoE）", "trunk", w=104)
+    cable([(610, 493), (610, 627)], "trunk")
+    text("<b>ケーブル B</b>　長尺<br>trunk（native: VLAN10 / tagged: VLAN30/50/60）", 624, 566, 330, 40, cls="el")
 
     # Dell U2725QE
     box(840, 640, 320, 100)
@@ -136,7 +136,7 @@ def layout():
     text("ディスプレイ経由<br>（有線 LAN）", 1014, 756, 140, 40, cls="el")
 
     box(470, 810, 280, 80, "dev ghost")
-    text("<b>Wi-Fi 端末</b><br>スマホ・テレビ・SwitchBot ほか", 486, 826, 250, 50)
+    text("<b>Wi-Fi 端末</b><br>SSID: Onda・Onda-IoT・Onda-Guest", 486, 826, 250, 50)
     cable([(610, 770), (610, 810)], "air")
     text("Wi-Fi（無線）", 624, 780, 140, 20, cls="el")
 
@@ -148,12 +148,12 @@ def layout():
         cable([(980, y), (1030, y)], kind)
         text(label, 1042, y - 12, 230, 24)
     text("A・B・C は今ある長いケーブル（使い回す）。「新規」は買い足す短いケーブル。", 976, 176, 290, 40, cls="sub")
-    for k, (kind, label, n) in enumerate((("wan", "WAN", "p1"), ("trunk", "trunk", "p2"), ("v30", "access", "p3"), ("free", "未使用", "p5"))):
+    for k, (kind, label, n) in enumerate((("wan", "WAN", "p1"), ("trunk", "trunk", "p2"), ("v30", "access", "p4"), ("free", "未使用", "p5"))):
         x = 1000 + 72 * k
         port(x, 246, n, kind)
         text(label, x - 34, 262, 68, 22, align="center", cls="sub")
 
-    text("※ 取扱説明書にポートの指定はなく、公式 FAQ では AP モードで INTERNET も LAN として動く。",
+    text("AP は 2026-11-30 に Buffalo WSR-1800AX4P（AP モード、VLAN30 の access）から EAP653 に替えた（段階 4）。Buffalo は予備として保管している。",
          40, 900, 1240, 24, cls="note")
 
 

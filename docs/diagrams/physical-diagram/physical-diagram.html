@@ -86,8 +86,8 @@ b{font-weight:600}
 <div class="t sub" style="left:562px;top:310px;width:120px;height:16px;text-align:left"><div>ER605 p2 から</div></div>
 <div class="p trunk" style="left:506px;top:467px;width:48px">p2</div>
 <div class="t sub" style="left:492px;top:434px;width:76px;height:30px;text-align:center"><div>Proxmox<br>trunk</div></div>
-<div class="p v30" style="left:586px;top:467px;width:48px">p3</div>
-<div class="t sub" style="left:572px;top:434px;width:76px;height:30px;text-align:center"><div>Buffalo<br>access</div></div>
+<div class="p trunk" style="left:586px;top:467px;width:48px">p3</div>
+<div class="t sub" style="left:572px;top:434px;width:76px;height:30px;text-align:center"><div>EAP653<br>trunk・PoE+</div></div>
 <div class="p v30" style="left:666px;top:467px;width:48px">p4</div>
 <div class="t sub" style="left:652px;top:434px;width:76px;height:30px;text-align:center"><div>Dell<br>access</div></div>
 <div class="p free" style="left:746px;top:467px;width:48px">p5</div>
@@ -110,10 +110,10 @@ b{font-weight:600}
 <svg class="e" width="1320" height="940" viewBox="0 0 1320 940" aria-hidden="true"><path class="c trunk" d="M530 493 L530 560 L260 560 L260 627" fill="none"/></svg>
 <div class="t el" style="left:70px;top:508px;width:440px;height:40px;text-align:right"><div><b>短い 0.5〜1 m</b>（新規）<br>trunk（tagged: VLAN10/20/40/50/70）</div></div>
 <div class="dev" style="left:470px;top:640px;width:280px;height:130px"></div>
-<div class="t " style="left:486px;top:664px;width:250px;height:90px;text-align:left"><div><b>Buffalo WSR-1800AX4P</b><br>AP モード　<span class="ip">10.77.30.50</span><br>Wi-Fi の入口だけ（段階 4 まで）</div></div>
-<div class="p v30" style="left:558px;top:627px;width:104px">INTERNET※</div>
-<svg class="e" width="1320" height="940" viewBox="0 0 1320 940" aria-hidden="true"><path class="c v30" d="M610 493 L610 627" fill="none"/></svg>
-<div class="t el" style="left:624px;top:566px;width:230px;height:40px;text-align:left"><div><b>ケーブル B</b>　長尺<br>access（untagged: VLAN30）</div></div>
+<div class="t " style="left:486px;top:664px;width:250px;height:90px;text-align:left"><div><b>TP-Link Omada EAP653</b><br>ap01 <span class="ip">10.77.10.4</span>（VLAN10）<br>PoE+ で給電（電源アダプターなし）</div></div>
+<div class="p trunk" style="left:558px;top:627px;width:104px">LAN（PoE）</div>
+<svg class="e" width="1320" height="940" viewBox="0 0 1320 940" aria-hidden="true"><path class="c trunk" d="M610 493 L610 627" fill="none"/></svg>
+<div class="t el" style="left:624px;top:566px;width:330px;height:40px;text-align:left"><div><b>ケーブル B</b>　長尺<br>trunk（native: VLAN10 / tagged: VLAN30/50/60）</div></div>
 <div class="dev" style="left:840px;top:640px;width:320px;height:100px"></div>
 <div class="t " style="left:856px;top:664px;width:290px;height:56px;text-align:left"><div><b>Dell U2725QE</b><br>メインディスプレイ</div></div>
 <div class="p v30" style="left:976px;top:627px;width:48px">LAN</div>
@@ -124,7 +124,7 @@ b{font-weight:600}
 <svg class="e" width="1320" height="940" viewBox="0 0 1320 940" aria-hidden="true"><path class="c air" d="M1000 740 L1000 810" fill="none"/></svg>
 <div class="t el" style="left:1014px;top:756px;width:140px;height:40px;text-align:left"><div>ディスプレイ経由<br>（有線 LAN）</div></div>
 <div class="dev ghost" style="left:470px;top:810px;width:280px;height:80px"></div>
-<div class="t " style="left:486px;top:826px;width:250px;height:50px;text-align:left"><div><b>Wi-Fi 端末</b><br>スマホ・テレビ・SwitchBot ほか</div></div>
+<div class="t " style="left:486px;top:826px;width:250px;height:50px;text-align:left"><div><b>Wi-Fi 端末</b><br>SSID: Onda・Onda-IoT・Onda-Guest</div></div>
 <svg class="e" width="1320" height="940" viewBox="0 0 1320 940" aria-hidden="true"><path class="c air" d="M610 770 L610 810" fill="none"/></svg>
 <div class="t el" style="left:624px;top:780px;width:140px;height:20px;text-align:left"><div>Wi-Fi（無線）</div></div>
 <div class="legend" style="left:960px;top:30px;width:320px;height:262px"></div>
@@ -142,11 +142,11 @@ b{font-weight:600}
 <div class="t sub" style="left:966px;top:262px;width:68px;height:22px;text-align:center"><div>WAN</div></div>
 <div class="p trunk" style="left:1048px;top:233px;width:48px">p2</div>
 <div class="t sub" style="left:1038px;top:262px;width:68px;height:22px;text-align:center"><div>trunk</div></div>
-<div class="p v30" style="left:1120px;top:233px;width:48px">p3</div>
+<div class="p v30" style="left:1120px;top:233px;width:48px">p4</div>
 <div class="t sub" style="left:1110px;top:262px;width:68px;height:22px;text-align:center"><div>access</div></div>
 <div class="p free" style="left:1192px;top:233px;width:48px">p5</div>
 <div class="t sub" style="left:1182px;top:262px;width:68px;height:22px;text-align:center"><div>未使用</div></div>
-<div class="t note" style="left:40px;top:900px;width:1240px;height:24px;text-align:left"><div>※ 取扱説明書にポートの指定はなく、公式 FAQ では AP モードで INTERNET も LAN として動く。</div></div>
+<div class="t note" style="left:40px;top:900px;width:1240px;height:24px;text-align:left"><div>AP は 2026-11-30 に Buffalo WSR-1800AX4P（AP モード、VLAN30 の access）から EAP653 に替えた（段階 4）。Buffalo は予備として保管している。</div></div>
 </div>
 </body>
 </html>

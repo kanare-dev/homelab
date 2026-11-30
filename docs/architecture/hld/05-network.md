@@ -42,7 +42,7 @@ VLAN の ID は、信頼度の高い順（内側から外側）に振り、外�
 | --- | --- | --- |
 | 10 | Management | ルーター、Managed Switch、AP、Omada コントローラー、Proxmox ホスト |
 | 20 | Servers | 常時稼働のサーバー（`vm-infra`、`vm-monitoring`、`vm-apps`、`vm-code`） |
-| 30 | Trusted | 母艦 PC、スマホ、タブレットなどの日常端末。Buffalo（AP） |
+| 30 | Trusted | 母艦 PC、スマホ、タブレットなどの日常端末 |
 | 40 | Lab | 一時的な検証用 VM、開発環境（`vm-dev`） |
 | 50 | IoT | テレビ（AirPlay / Google TV）などのデバイス |
 | 60 | Guests | 来客の端末 |
@@ -73,7 +73,7 @@ Trusted は、WPA2 と WPA3 を兼ねる `Onda` の 1 つだけにする。Omada
 
 | SSID | VLAN | WPA モード | 状態 |
 | --- | --- | --- | --- |
-| `Onda` | 30 Trusted | `WPA2-PSK/WPA3-SAE`（PMF は対応） | Buffalo では WPA2 で使用中。AP（EAP653）の導入時に移す |
+| `Onda` | 30 Trusted | `WPA2-PSK/WPA3-SAE`（PMF は対応） | 2026-11-30 に EAP653 へ移した |
 | `Onda-IoT` | 50 IoT | `WPA2-PSK`（2.4GHz のみ。端末どうしは分離しない） | AP（EAP653）の導入時に作る |
 | `Onda-Guest` | 60 Guests | `WPA2-PSK` | AP（EAP653）の導入時に作る。端末どうしの分離（ゲストネットワーク）は、実機で試してから決める |
 | `Onda-Lab` | 40 Lab | 未定 | 無線で繋ぐ検証機が出たときに作る |
@@ -89,13 +89,13 @@ Trusted は、WPA2 と WPA3 を兼ねる `Onda` の 1 つだけにする。Omada
 - **DMZ の VM は、Proxmox の同じブリッジに載せる場合、ホスト侵害のリスクが VLAN 分離だけでは消えない。** Proxmox の管理面を DMZ に出さず、仮想 NIC とブリッジの設定を確認する。DMZ の置き場所は、まず同じホストで検証し、将来は別の機器（小型 PC やラズパイなど）にする（検討中。[Omada・VLAN 化の構想](../../operations/roadmap/vision/omada-vlan.md)）。
 - **`vm-dev` は Lab、`vm-code` と `vm-apps` は Servers に置く。** 開発環境と一時的な検証用 VM は、常時稼働のサーバーと分け、Lab から他の VLAN へは入れないようにする。`vm-code` は常時稼働にしたいので Servers に置く。他の VM とは性質が違うので、`.30–.39` の「開発・作業用」の帯に置く（番号の整理のためで、隔離ではない。[ADR-0027](../../adr/0027-servers-octet-bands-and-emergency-dns.md)）。
 - **テレビは IoT に置く。** ベンダーのクラウドに繋がる機器であり、他の VLAN から隔離したい。ただし AirPlay・Cast の発見のために mDNS の中継が必要（次節）。
-- **Wi-Fi は、Buffalo（AP モード）が出す 1 つの SSID だけで、Trusted に入る。** Buffalo は VLAN に対応していないので、IoT と Guests の Wi-Fi は、Omada の AP を導入するまで作れない。AP モードの Buffalo の管理画面は Trusted にあり、実装が簡素な管理画面を Trusted から届く場所に置くことになる。AP を導入するまでの、期間を限った構成として受け入れている（[Omada・VLAN 化の構想](../../operations/roadmap/vision/omada-vlan.md)）。
+- **Wi-Fi は、Omada の AP（EAP653、`ap01`）が、SSID ごとに VLAN を分けて出す**（2026-11-30〜。[ADR-0043](../../adr/0043-ap-on-p3-native-management.md)、[ADR-0045](../../adr/0045-ssid-onda-transition-and-no-iot-isolation.md)）。`Onda` は Trusted、`Onda-IoT` は IoT、`Onda-Guest` は Guests に入る。AP は SG2210P の p3（プロファイル `trunk-ap`）に繋ぎ、管理は Management（`10.77.10.4`）で行う。それまでの Buffalo（AP モード）は、VLAN に対応せず、1 つの SSID で Trusted に入るだけだったので、退役させて予備にした。
 
 ## mDNS（AirPlay / Google Cast）
 
 AirPlay も Google Cast も、機器の発見に mDNS を使う。mDNS の呼びかけは同じ VLAN の中にしか届かないため、Trusted のスマホ・Mac から IoT のテレビが見えなくなる。
 
-**対処**: ルーターまたは AP で mDNS の中継（リフレクター）を有効にし、Trusted と IoT の間でだけ中継する。Omada に該当機能がある（機種とコントローラーのバージョンによる）。実機で動くことは、まだ確かめていない（[Omada・VLAN 化の構想](../../operations/roadmap/vision/omada-vlan.md)）。
+**対処**: ルーターまたは AP で mDNS の中継（リフレクター）を有効にし、Trusted と IoT の間でだけ中継する。Omada に該当機能がある。2026-11-30 に、ゲートウェイの mDNS の中継（AirPlay と Google Cast）を有効にし、Trusted の端末から IoT のテレビが見えることを確かめた（[mDNS の中継](../lld/network/omada/general.md#mdns-の中継)）。ただし、画面のミラーリングは、下の「テレビ → Trusted」の通信が要り、IoT からは映らなかった。テレビの置き場所は [#121](https://github.com/kanare-dev/homelab/issues/121) で決める（それまでは仮に Trusted に置く）。
 
 **関連する通信**:
 
