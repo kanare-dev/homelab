@@ -106,6 +106,7 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [Home Assistant の機器の検出と VLAN](proposals/home-assistant-discovery.md) | 検討中 | 案 A（mDNS の中継）、B（Home Assistant を IoT か Trusted に置く） |
 | [UPS と自動シャットダウン](proposals/ups.md) | 検討中 | 機種、予算、繋ぐ機器、シャットダウンの仕組み（NUT など） |
 | [CO2 濃度の監視](proposals/co2-monitoring.md) | 検討中 | センサーの機種としきい値 |
+| [ネットワーク対応の三色灯でアラートを知らせる](proposals/signal-tower.md) | 検討中 | 案 A（警子ちゃん）、B（PATLITE の LAN 対応品）、C（USB 接続）、D（ESP32 で自作）。Alertmanager との連携、点灯のルール、置く VLAN |
 | [加湿器を遠隔・自動で動かす](proposals/remote-humidifier.md) | 検討中 | 案 A（スマートプラグ）、B（SwitchBot の赤外線）、C（Wi-Fi 対応の機種）。Home Assistant の自動化と湿度のアラート |
 | [ケーブルタグの規約](proposals/cable-tags.md) | 検討中 | タグに書く内容と書式、タグの種類、パッチパネルとの関係 |
 | [ケーブルの色の規約](proposals/cable-colors.md) | 検討中 | 案 A（今の色に役割を割り当てる）、B（色付きのブーツ・タグ）、C（買い替えのときにそろえる） |
