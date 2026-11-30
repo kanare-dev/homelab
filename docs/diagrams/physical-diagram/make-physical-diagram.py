@@ -113,7 +113,7 @@ def layout():
     text(f"<b>Lenovo ThinkCentre M70q Tiny Gen1</b><br>Proxmox（pve01）{ip('10.77.10.10')}<br>NIC は 1 つ（1000BASE-T）", 116, 664, 290, 90)
     port(260, 640, "nic0", "trunk")
     cable([(530, 493), (530, 560), (260, 560), (260, 627)], "trunk")
-    text("<b>短い 0.5〜1 m</b>（新規）<br>trunk（tagged: VLAN10/20/40/50/70）", 70, 508, 440, 40, align="right", cls="el")
+    text("<b>短い 0.5〜1 m</b>（新規）<br>trunk（native: Blackhole / tagged: VLAN10/20/30/40/50/60/70）", 70, 508, 440, 40, align="right", cls="el")
 
     # AP（EAP653。2026-11-30 に Buffalo と差し替えた。段階 4）
     box(470, 640, 280, 130)
