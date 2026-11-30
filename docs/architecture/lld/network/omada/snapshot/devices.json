@@ -28,6 +28,21 @@
       "subtype": "smart",
       "switchConsistent": true,
       "type": "switch"
+    },
+    {
+      "compatible": 0,
+      "deviceSeriesType": 0,
+      "firmwareVersion": "1.4.7 Build 20260522 Rel. 4516",
+      "ip": "10.77.10.4",
+      "mac": "ap01",
+      "model": "EAP653(EU) v3.0",
+      "modelName": "EAP653",
+      "modelVersion": "3.0",
+      "name": "ap01",
+      "publicIp": "10.77.10.4",
+      "supportAfc": false,
+      "switchConsistent": true,
+      "type": "ap"
     }
   ]
 }

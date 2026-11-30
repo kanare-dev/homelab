@@ -474,9 +474,9 @@
       "configMlagPeerLink": false,
       "configStack": false,
       "disable": false,
-      "nativeNetworkId": "6aedd12454553e13832c9822 (Trusted)",
-      "networkMode": 0,
-      "networkTagsSetting": 1,
+      "nativeNetworkId": "6ae995d254553e13832c7388 (Management(Default))",
+      "networkMode": 1,
+      "networkTagsSetting": 2,
       "operation": "switching",
       "oswStandPort": {
         "port": 3,
@@ -487,8 +487,8 @@
       "poeDisplayType": 4,
       "port": 3,
       "portName": "Port3",
-      "profileId": "6af4630e0d0a372bedf53d62 (access-trusted)",
-      "profileName": "access-trusted",
+      "profileId": "6b0d6f4dbf14f25faf05f79b (trunk-ap)",
+      "profileName": "trunk-ap",
       "profileOverrideEnable": false,
       "profileType": 2,
       "site": "6ae995d254553e13832c737d",
@@ -717,6 +717,7 @@
       "nativeLags": [],
       "nativePorts": [
         1,
+        3,
         8
       ],
       "tagLags": [],
@@ -727,6 +728,8 @@
       "untagPorts": [
         1,
         1,
+        3,
+        3,
         8
       ],
       "vlan": 10
@@ -746,17 +749,16 @@
     "30 Trusted": {
       "nativeLags": [],
       "nativePorts": [
-        3,
         4
       ],
       "tagLags": [],
       "tagPorts": [
         1,
-        2
+        2,
+        3
       ],
       "untagLags": [],
       "untagPorts": [
-        3,
         4
       ],
       "vlan": 30
@@ -779,7 +781,8 @@
       "tagLags": [],
       "tagPorts": [
         1,
-        2
+        2,
+        3
       ],
       "untagLags": [],
       "untagPorts": [],
@@ -791,7 +794,8 @@
       "tagLags": [],
       "tagPorts": [
         1,
-        2
+        2,
+        3
       ],
       "untagLags": [],
       "untagPorts": [],

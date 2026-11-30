@@ -9,9 +9,9 @@
 | Lenovo ThinkCentre M70q Tiny | Proxmox ホスト（`pve`）。全 VM が載る | [thinkcentre-m70q-tiny](thinkcentre-m70q-tiny.md) | [Proxmox ホスト](../platform/proxmox-host.md) |
 | TP-Link ER605 V2 | ルーター。VLAN ごとのゲートウェイ・DHCP・ACL | [er605](er605.md) | [Omada コントローラーと管理対象機器](../network/omada-controller.md#er605ルーター) |
 | TP-Link SG2210P | PoE+ スイッチ。trunk・access のポート | [sg2210p](sg2210p.md) | [Omada コントローラーと管理対象機器](../network/omada-controller.md#sg2210pスイッチ) |
-| Buffalo WSR-1800AX4P | Wi-Fi ルーター。今は AP モード | [wsr-1800ax4p](wsr-1800ax4p.md) | [Buffalo の設定](../network/wsr-1800ax4p.md) |
-| TP-Link Omada EAP653 | Wi-Fi 6 の AP。購入済みで、未設置（段階 4 で Buffalo と置き換える） | [eap653](eap653.md) | 設置したら、Omada のパラメーターシートに書く |
-| TP-Link Tapo C200 | Wi-Fi のカメラ（`cam01`）。デスクの上に仮に置き、Buffalo の Wi-Fi（Trusted）に繋いでいる。置き場所は決めていない。段階 4 で IoT に移し、Frigate で使う | [tapo-c200](tapo-c200.md) | 置き場所を決めたら書く |
+| Buffalo WSR-1800AX4P | Wi-Fi ルーター。2026-11-30 に退役し、予備として保管している（それまでは AP モード） | [wsr-1800ax4p](wsr-1800ax4p.md) | [Buffalo の設定](../network/wsr-1800ax4p.md) |
+| TP-Link Omada EAP653 | Wi-Fi 6 の AP（`ap01`）。2026-11-30 に設置し、Buffalo と置き換えた | [eap653](eap653.md) | [Omada のパラメーターシート](../network/omada/device-ap01.md) |
+| TP-Link Tapo C200 | Wi-Fi のカメラ（`cam01`）。デスクの上に仮に置いている。2026-11-30 に `Onda-IoT`（IoT）に移した。置き場所は決めていない。Frigate で使う | [tapo-c200](tapo-c200.md) | 置き場所を決めたら書く |
 
 機器ではないものは、次に置く。
 

@@ -26,7 +26,7 @@
 
 `node_exporter` は全 VM（`vm-infra` / `vm-monitoring` / `vm-apps` / `vm-dev` / `vm-code` / `vm-omada`）と Proxmox ホストに常駐し、`vm-monitoring` の Prometheus がまとめてスクレイプする。
 
-`vm-omada` の Omada コントローラーは、ER605・SG2210P を管理する（2026-11-03 に稼働。2026-11-06 に、ER605・SG2210P を採用した）。Buffalo は AP モードで動かしており、コントローラーの管理対象に入れていない。コントローラーが止まっても、機器は設定を保持したまま動き続ける。
+`vm-omada` の Omada コントローラーは、ER605・SG2210P を管理する（2026-11-03 に稼働。2026-11-06 に、ER605・SG2210P を採用した）。AP（EAP653、`ap01`）も、2026-11-30 からコントローラーが管理する。コントローラーが止まっても、機器は設定を保持したまま動き続ける。
 
 ## 目的と位置づけ
 
@@ -62,8 +62,8 @@
 | --- | --- | --- | --- | --- |
 | サーバー | Lenovo ThinkCentre M70q Tiny | i5-10400T / 24GB RAM / 256GB NVMe | `10.77.10.10`（VLAN10） | Proxmox VE ホスト。物理 NIC は 1 つ |
 | ルーター | TP-Link ER605 V2 | — | `10.77.10.1`（既定のネットワーク。Management、VLAN10） | 集合住宅の共用ルーターの下に置く（二重 NAT）。Omada コントローラー（`vm-omada`）が管理する |
-| スイッチ | TP-Link SG2210P | — | `10.77.10.2`（固定。Management、VLAN10） | PoE+ スイッチ。ER605 の p2 に繋ぎ、Proxmox・Buffalo・ディスプレイを収める。Omada コントローラーが管理する |
-| AP | Buffalo WSR-1800AX4P | — | `10.77.30.50`（固定。Trusted） | AP（ブリッジ）モード。Wi-Fi の入口だけを担う（Omada の AP を導入したら退役する予定） |
+| スイッチ | TP-Link SG2210P | — | `10.77.10.2`（固定。Management、VLAN10） | PoE+ スイッチ。ER605 の p2 に繋ぎ、Proxmox・AP・ディスプレイを収める。Omada コントローラーが管理する |
+| AP | TP-Link EAP653 | — | `10.77.10.4`（固定。Management、VLAN10） | Wi-Fi 6 の AP。SSID ごとに Trusted・IoT・Guests の VLAN を出す。SG2210P の p3 から PoE+ で給電する。Omada コントローラーが管理する（2026-11-30〜。それまでの Buffalo WSR-1800AX4P は退役して予備にした） |
 
 - 電源に UPS はない。ホスト 1 台にすべての VM が載っているので、ここが単一障害点になる（[可用性](02-reliability.md)）。
 - ネットワークの分割（VLAN）は、[第5章 ネットワーク](05-network.md)で説明している。

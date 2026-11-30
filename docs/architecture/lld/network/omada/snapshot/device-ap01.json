@@ -1,0 +1,78 @@
+{
+  "general-config": {
+    "ledSetting": 2,
+    "location": {},
+    "name": "ap01",
+    "rememberDevice": 2,
+    "rssiLedSettings": [],
+    "tagIds": []
+  },
+  "ip-setting": {
+    "dhcpIpSetting": {
+      "fallback": true,
+      "fallbackGate": "",
+      "fallbackIp": "192.168.0.254",
+      "fallbackMask": "255.255.255.0",
+      "useFixedAddr": false
+    },
+    "mode": "static",
+    "staticIpSetting": {
+      "configGate": "10.77.10.1",
+      "configIp": "10.77.10.4",
+      "configMask": "255.255.255.0",
+      "preferredDNS": "10.77.10.1"
+    }
+  },
+  "lldp": {
+    "lldpEnable": 2,
+    "supportLldp": true
+  },
+  "load-balance": {
+    "maxClients2g": 1,
+    "maxClients5g": 1,
+    "maxClientsEnable2g": false,
+    "maxClientsEnable5g": false,
+    "maxClientsEnable5g2": false,
+    "maxClientsEnable6g": false,
+    "rssiEnable2g": false,
+    "rssiEnable5g": false,
+    "threshold2g": -95,
+    "threshold5g": -95
+  },
+  "management-wlan": {
+    "broadcast": true,
+    "name": "Omada_2.4GHz_Default",
+    "security": 0,
+    "vlanSetting": {
+      "mode": 0
+    }
+  },
+  "radio-config": {
+    "radioSetting2g": {
+      "channel": "0",
+      "channelRange": [],
+      "channelWidth": "4",
+      "freq": 0,
+      "radioEnable": true,
+      "txPower": 22,
+      "txPowerLevel": 4,
+      "wirelessMode": -2
+    },
+    "radioSetting5g": {
+      "channel": "0",
+      "channelRange": [],
+      "channelWidth": "6",
+      "freq": 0,
+      "radioEnable": true,
+      "txPower": 22,
+      "txPowerLevel": 4,
+      "wirelessMode": -2
+    }
+  },
+  "trunk-setting": {
+    "supportTrunkSetting": false
+  },
+  "vlan": {
+    "mode": 0
+  }
+}

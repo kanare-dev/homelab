@@ -73,18 +73,17 @@ VM の IP は Terraform（`terraform.tfvars`）で固定する。VMID の規則�
 | ルーター（`rtr01`） | — | — | `10.77.10.1`（ER605） | 10 | VLAN10 のゲートウェイ。既定のネットワークと同じ（[ADR-0032](../../../adr/0032-merge-default-network-into-management-vlan10.md)） |
 | Managed Switch（`sw01`、SG2210P） | — | — | `10.77.10.2` | 10 | 静的 |
 | Omada コントローラー（`vm-omada`） | 112 | 1003 | `10.77.10.3` | 10 | NIC 1 枚（VLAN10） |
-| AP（`ap01`、EAP653） | — | — | `10.77.10.4`（未適用） | 10 | 2026-11-28 に決定（[ADR-0043](../../../adr/0043-ap-on-p3-native-management.md)）。段階 4 で Buffalo と差し替え、`ap01` の名前を引き継ぐ（[ADR-0035](../../../adr/0035-network-device-names-by-role.md)）。採用のときは緊急用プールから IP を受け取り、採用したあとに固定にする |
+| AP（`ap01`、EAP653） | — | — | `10.77.10.4` | 10 | 2026-11-28 に決定し、2026-11-30 に適用（[ADR-0043](../../../adr/0043-ap-on-p3-native-management.md)）。段階 4 で Buffalo と差し替え、`ap01` の名前を引き継ぐ（[ADR-0035](../../../adr/0035-network-device-names-by-role.md)）。採用のときは緊急用プールから IP を受け取り、採用したあとに固定にする |
 | Proxmox（`pve01`） | — | — | `10.77.10.10` | 10 | タグ付きの `vmbr0.10`。ホスト名は `pve01`（2026-11-24 に `pve` から変更。[ホスト名の変更の作業](../../../operations/changes/rename-pve-host-to-pve01.md)）。FQDN `pve01.lab.kanare.dev` も `10.77.10.10` |
 | `vm-infra` | 111 | 2010 | `10.77.20.10` | 20 | DNS、Caddy、Tailscale |
 | `vm-monitoring` | 113 | 2011 | `10.77.20.11` | 20 | |
 | `vm-apps` | 120 | 2020 | `10.77.20.20` | 20 | |
 | `vm-code` | 122 | 2030 | `10.77.20.30` | 20 | |
 | `vm-dev` | 121 | 4010 | `10.77.40.10` | 40 | 手動起動 |
-| Buffalo（`ap01`、AP モード） | — | — | `10.77.30.50` | 30 | Trusted。`.2–.9` は Management だけなので、予約の帯 `.50–.99` を使う。Omada の AP を導入するまでの構成。段階 4 で外したあとも、`.50` はほかの端末に割り当てない。Buffalo の管理 IP は本体に固定してあり、戻すとき（[段階 4 の作業](../../../operations/changes/network-stage-4-ap.md#戻し方)）に `.50` に戻ってくるため |
-| ドック（`dock01`、Dell U2725QE に内蔵） | — | — | `10.77.30.51` | 30 | DHCP 予約（`.50–.99`）で固定（未適用）。有線。挿した PC（MacBook、仕事用の Windows）が、この IP を使う。予約を付けたら A レコードも足す（[ADR-0036](../../../adr/0036-a-record-for-every-fixed-ip-host.md)、[ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)） |
-| iPhone（`canales-iphone-14`） | — | — | `10.77.30.52` | 30 | DHCP 予約（`.50–.99`）で固定（未適用）。無線。Wi-Fi のプライベートアドレスを「固定」にしているので、予約が MAC アドレスに合い続ける（ネットワークを削除すると変わる）。予約を付けたら A レコードも足す（[ADR-0036](../../../adr/0036-a-record-for-every-fixed-ip-host.md)） |
-| iPad（`canales-ipad-a16`） | — | — | `10.77.30.53` | 30 | DHCP 予約（`.50–.99`）で固定（未適用）。iPhone と同じ |
-| テレビ（`tv01`、Sony BRAVIA KJ-43X81L） | — | — | `10.77.50.x` | 50 | DHCP 予約（`.50–.99`）で固定。無線。名前は [ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)。予約と A レコードは、IoT に移したあとに足す（未適用） |
+| ドック（`dock01`、Dell U2725QE に内蔵） | — | — | `10.77.30.51` | 30 | DHCP 予約（`.50–.99`）で固定（2026-11-30〜）。有線。挿した PC（MacBook、仕事用の Windows）が、この IP を使う。予約を付けたら A レコードも足す（[ADR-0036](../../../adr/0036-a-record-for-every-fixed-ip-host.md)、[ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)） |
+| iPhone（`canales-iphone-14`） | — | — | `10.77.30.52` | 30 | DHCP 予約（`.50–.99`）で固定（2026-11-30〜）。無線。Wi-Fi のプライベートアドレスを「固定」にしているので、予約が MAC アドレスに合い続ける（ネットワークを削除すると変わる）。予約を付けたら A レコードも足す（[ADR-0036](../../../adr/0036-a-record-for-every-fixed-ip-host.md)） |
+| iPad（`canales-ipad-a16`） | — | — | `10.77.30.53` | 30 | DHCP 予約（`.50–.99`）で固定（2026-11-30〜）。iPhone と同じ |
+| テレビ（`tv01`、Sony BRAVIA KJ-43X81L） | — | — | `10.77.50.x` | 50 | DHCP 予約（`.50–.99`）で固定。無線。名前は [ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)。予約と A レコードは、IoT に移したあとに足す（未適用）。**2026-11-30 から、仮に `Onda`（Trusted）に繋いでいる**（IoT では画面のミラーリングが映らないため。置き場所は [#121](https://github.com/kanare-dev/homelab/issues/121) で決める） |
 | カメラ（`cam01`、TP-Link Tapo C200） | — | — | `10.77.50.x` | 50 | DHCP 予約（`.50–.99`）で固定。無線。Frigate が RTSP で読む。名前は [ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)。予約と A レコードは、IoT に移したあとに足す（未適用） |
 | `ubuntu-cloud` | 9000 | 9000 | — | — | VM のテンプレート。IP なし |
 
@@ -116,8 +115,9 @@ VM の IP は Terraform（`terraform.tfvars`）で固定する。VMID の規則�
 | `rtr01.lab.kanare.dev` | ER605 への直接アクセス | `10.77.10.1` |
 | `sw01.lab.kanare.dev` | SG2210P への直接アクセス | `10.77.10.2` |
 | `vm-omada.lab.kanare.dev` | `vm-omada` への直接アクセス | `10.77.10.3` |
-| `ap01.lab.kanare.dev` | Buffalo（AP モード）への直接アクセス | `10.77.30.50` |
+| `ap01.lab.kanare.dev` | EAP653 への直接アクセス | `10.77.10.4` |
 | `vm-dev.lab.kanare.dev` | `vm-dev` への直接アクセス | `10.77.40.10`（手動起動。止まっている間は繋がらない） |
+| `dock01.lab.kanare.dev`、`canales-iphone-14.lab.kanare.dev`、`canales-ipad-a16.lab.kanare.dev` | Trusted の常用機（DHCP 予約） | `10.77.30.51`〜`.53` |
 
 固定 IP を持つホストには、すべてホスト名の A レコードを付ける（[ADR-0036](../../../adr/0036-a-record-for-every-fixed-ip-host.md)）。監視と緊急時の手順は、DNS が止まっても使えるように、IP で書く。
 

@@ -1,12 +1,12 @@
 # 段階 4: Buffalo を EAP653 に置き換え、SSID ごとに VLAN を出す（2026-11）
 
-**状態: 計画中（未実施）。** Issue: [#102](https://github.com/kanare-dev/homelab/issues/102)
+**状態: 実施済み（2026-11-30）。** 予測が外れた点は、末尾の「実施の記録」にある。Issue: [#102](https://github.com/kanare-dev/homelab/issues/102)
 
 [Omada 導入・VLAN 化の段階 4](../roadmap/vision/omada-vlan.md#段階-4-apeap) の手順書である。SG2210P の p3 に繋いでいる Buffalo（AP モード）を外し、EAP653 を繋いで、Omada コントローラーに採用する。この手順書では、Trusted の `Onda` を EAP653 に移し、Trusted の常用機に DHCP 予約を付けるところまでを行う。IoT への機器の移動（テレビ、SwitchBot Hub 2、Echo Dot、Tapo C200、Kindle）と、その DHCP 予約、mDNS の中継の有効化は、落ち着いてから別の日に行う（[Omada・VLAN 化の段階 4](../roadmap/vision/omada-vlan.md#段階-4-apeap)。手順書は、移す前に書く）。
 
 | 変更 | 設定値（パラメーターシート） | 判断 |
 | --- | --- | --- |
-| SSID を 3 つ作る（`Onda`、`Onda-IoT`、`Onda-Guest`） | [ネットワーク > SSID](../../architecture/lld/network/omada/network.md#ssid未適用) | [ADR-0045](../../adr/0045-ssid-onda-transition-and-no-iot-isolation.md) |
+| SSID を 3 つ作る（`Onda`、`Onda-IoT`、`Onda-Guest`） | [ネットワーク > SSID](../../architecture/lld/network/omada/network.md#ssid) | [ADR-0045](../../adr/0045-ssid-onda-transition-and-no-iot-isolation.md) |
 | SG2210P の p3 を trunk にする（ネイティブ Management、タグ 30・50・60） | [SG2210P > ポート](../../architecture/lld/network/omada/device-sw01.md#ポート) | [ADR-0043](../../adr/0043-ap-on-p3-native-management.md) |
 | EAP653 を採用し、`ap01`・`10.77.10.4` にする | 採用したあとに画面で確かめて書く（下の手順 4） | [ADR-0043](../../adr/0043-ap-on-p3-native-management.md) |
 | Trusted の `dock01`、`canales-iphone-14`、`canales-ipad-a16` に DHCP 予約を付け、A レコードを足す | [IP アドレス一覧](../../architecture/lld/network/ip-addresses.md) | [ADR-0046](../../adr/0046-client-device-names-and-diagram-labels.md)、[ADR-0036](../../adr/0036-a-record-for-every-fixed-ip-host.md) |
@@ -38,7 +38,7 @@
 
 ## 1. SSID を 3 つ作る（Wi-Fi は止まらない）
 
-ネットワーク設定 > WLAN > SSID > 「SSID を追加」で、[パラメーターシート](../../architecture/lld/network/omada/network.md#ssid未適用)の表のとおりに、`Onda`、`Onda-IoT`、`Onda-Guest` を作る。AP がまだ無いので、作っても電波は出ない。
+ネットワーク設定 > WLAN > SSID > 「SSID を追加」で、[パラメーターシート](../../architecture/lld/network/omada/network.md#ssid)の表のとおりに、`Onda`、`Onda-IoT`、`Onda-Guest` を作る。AP がまだ無いので、作っても電波は出ない。
 
 1. Claude が、セキュリティキー以外の項目を入力する。
 2. 運用者が、セキュリティキーを貼る。
@@ -167,4 +167,29 @@ Trusted の常用機 3 台（`dock01`、`canales-iphone-14`、`canales-ipad-a16`
 
 ## 実施の記録
 
-（未実施）
+2026-11-30 に実施した。画面の操作は Claude がブラウザで行い、セキュリティキーの入力、ケーブルの抜き差し、端末の繋ぎ直しは運用者が行った。p3 の変更と AP の IP の保存は、適用の前に、画面の値を運用者に見せてから行った。
+
+- 手順 0: Mac を有線（`dock01`）で繋ぎ、Omada と Buffalo のバックアップを取った。書き出しの差分は無く、Prometheus は 30 ターゲットすべて `up` だった。
+- 手順 1: SSID を 3 つ作った。セキュリティキーは運用者が貼った（ブラウザ操作の道具は、SSID 名の欄の値も伏せて表示したので、名前は運用者が画面で確かめた）。
+- 手順 2: 運用者が Buffalo を外し、Claude が p3 のプロファイルを `trunk-ap` にした。Mac（有線）はインターネットに出られたまま、`sw01` も繋がったままだった。
+- 手順 3: EAP653 を繋ぐと、約 1 分半で、緊急用プールの `10.77.10.241` で「保留中」に出た（その間、p3 は 1000Mbps でリンクし、PoE は 1.3W だった）。採用から約 1 分で「接続しました」になった。運用者の iPhone は、パスフレーズを入れ直さずに `Onda` に繋がり、`10.77.30.109` を受け取った。
+- 手順 4: 名前を `ap01`、IP を `10.77.10.4`（静的）にした。保存の前に、画面で項目と選択肢を確かめ、[パラメーターシート](../../architecture/lld/network/omada/device-ap01.md)に書いた。保存のあと、約 1 分で `10.77.10.4` で戻り、Mac から `ping` が通った。
+- 手順 5: 運用者が端末を `Onda` に繋ぎ直した。運用者は、同じ日に IoT の機器（`hub01`、`speaker01`、`ereader01`、`cam01`、`tv01`）も `Onda-IoT` に移した（下の「予測が外れた点」）。Prometheus は 30 ターゲットすべて `up`、アラートは `Watchdog` だけだった。
+- 手順 6: `dock01`（`.51`）、`canales-iphone-14`（`.52`）、`canales-ipad-a16`（`.53`）に DHCP 予約を付け、名前を付けた。iPhone と iPad の「プライベート Wi-Fi アドレス」は「固定」だった。端末が新しい IP を受け取ったことを、Omada の一覧で確かめた。A レコードを 3 件足し、`ap01` を `10.77.10.4` に付け替え、`dig` で確かめた。
+- 手順 7: 書き出しの差分は、予想どおり `network.json`（SSID 3 つ）、`device-sw01.json`（p3）、`devices.json`（`ap01`）、`device-ap01.json`（新しい窓口。`_error` は無かった）、`transmission.json`（DHCP 予約 3 件）だった。パスフレーズは書き出されず、DHCP 予約の MAC アドレスは書き出しのスクリプトが伏せていた。
+
+### 予測が外れた点
+
+- **IoT の機器も、同じ日に移った**: 手順書では、IoT への移動を別の日にする予定だった。運用者が当日に移したので、予定していた mDNS の中継（`mdns-trusted-iot`）も、この日に有効にした。Bonjour サービスに Google Cast を足した（運用者が決めた）。
+- **テレビの AirPlay は、テレビの設定を入れ直すまで見えなかった**: 中継を有効にすると、Google Cast はすぐに Trusted から見えたが、AirPlay（`_airplay._tcp`）は見えなかった。テレビの AirPlay の設定を一度オフにしてオンにすると見えた。テレビが、IoT に移ったあとに AirPlay の案内を出し直していなかった。
+- **IoT からは、画面のミラーリングが映らない**: AirPlay で YouTube は映るが、画面のミラーリングは「接続済み」と出て映らない。テレビを `Onda` に繋ぐと映った。ミラーリングには IoT → Trusted の通信が要り、ACL が拒否している。テレビは、置き場所を決めるまで仮に `Onda` に置く（[#121](https://github.com/kanare-dev/homelab/issues/121)）。
+- **テレビは 5GHz に対応している見込み**: Claude は当日、「テレビは有線なので `Onda-IoT` が 2.4GHz だけでも影響しない」と説明したが、誤りだった。テレビは無線で、仕様では 5GHz に対応する（[#121](https://github.com/kanare-dev/homelab/issues/121)）。
+- **Apple の端末の名前が変わった**: iPhone・iPad・Mac の Wi-Fi 側が、一覧で「iPhone」「iPad」「Mac」と表示された。手順 6 で Omada のクライアント名を付けて直した。
+- **DHCP 予約の画面の場所**: 手順書では「クライアントを管理」から入れる見込みだった。実際は、クライアントの詳細の「設定」タブにある「固定IPアドレスを使用」で付ける。ネットワークを選ぶと、サーバーデバイスに `rtr01` が自動で入る。画面に「DHCPプール範囲: 10.77.30.1 - 10.77.30.254」と出るが、実際のプールは `.100`〜`.199`（書き出しの `ipaddrStart`／`ipaddrEnd`）のままだった。
+- **AP の IP を保存すると、確認のダイアログが出た**: 「設定が正しいか確認してください。誤りがあると、デバイスはコントローラーに接続できず、工場出荷時の設定へのリセットが必要となる場合があります」。「了解」にチェックを入れて確定した。
+- **ブラウザの応答が一度止まった**: Buffalo を抜いた直後、ブラウザ操作の道具が一度応答しなかった。Mac は有線のままで、次の操作では戻った。
+
+### 次に同じ作業をするときの補正
+
+- IoT の機器を移すときは、mDNS の中継を先に有効にし、テレビの AirPlay の設定を入れ直す。
+- AirPlay の画面のミラーリングを使う機器は、IoT に置くと ACL の許可が要る。置き場所を決めてから移す。

@@ -16,6 +16,7 @@ Omada コントローラーと、それが管理する ER605（`rtr01`）・SG22
 | [コントローラー](controller.md) | コントローラー全体の設定（グローバル） | [`snapshot/controller.json`](snapshot/controller.json) |
 | [ER605（rtr01）](device-rtr01.md) | デバイス > `rtr01` | [`snapshot/device-rtr01.json`](snapshot/device-rtr01.json) |
 | [SG2210P（sw01）](device-sw01.md) | デバイス > `sw01` | [`snapshot/device-sw01.json`](snapshot/device-sw01.json) |
+| [EAP653（ap01）](device-ap01.md) | デバイス > EAP653 > デバイスの管理 > 設定 | `snapshot/device-ap01.json`（段階 4 の仕上げで足す） |
 
 機器の一覧（型番、ファームウェア、IP）は [`snapshot/devices.json`](snapshot/devices.json) にある。
 
