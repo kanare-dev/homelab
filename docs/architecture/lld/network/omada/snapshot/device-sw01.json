@@ -427,10 +427,10 @@
       "poeDisplayType": 4,
       "port": 1,
       "portName": "Port1",
-      "profileId": "6ae995d254553e13832c7389 (All)",
-      "profileName": "All",
+      "profileId": "6b0d6f01bf14f25faf05f766 (trunk-gateway)",
+      "profileName": "trunk-gateway",
       "profileOverrideEnable": false,
-      "profileType": 0,
+      "profileType": 2,
       "site": "6ae995d254553e13832c737d",
       "supportPoe": true,
       "switchMac": "sw01",
@@ -457,10 +457,10 @@
       "poeDisplayType": 4,
       "port": 2,
       "portName": "Port2",
-      "profileId": "6ae995d254553e13832c7389 (All)",
-      "profileName": "All",
+      "profileId": "6b0d6f2bbf14f25faf05f771 (trunk-proxmox)",
+      "profileName": "trunk-proxmox",
       "profileOverrideEnable": false,
-      "profileType": 0,
+      "profileType": 2,
       "site": "6ae995d254553e13832c737d",
       "supportPoe": true,
       "switchMac": "sw01",
@@ -547,10 +547,10 @@
       "poeDisplayType": 4,
       "port": 5,
       "portName": "Port5",
-      "profileId": "6ae995d254553e13832c7389 (All)",
-      "profileName": "All",
+      "profileId": "6b0d6f82bf14f25faf05f7a1 (unused)",
+      "profileName": "unused",
       "profileOverrideEnable": false,
-      "profileType": 0,
+      "profileType": 2,
       "site": "6ae995d254553e13832c737d",
       "supportPoe": true,
       "switchMac": "sw01",
@@ -577,10 +577,10 @@
       "poeDisplayType": 4,
       "port": 6,
       "portName": "Port6",
-      "profileId": "6ae995d254553e13832c7389 (All)",
-      "profileName": "All",
+      "profileId": "6b0d6f82bf14f25faf05f7a1 (unused)",
+      "profileName": "unused",
       "profileOverrideEnable": false,
-      "profileType": 0,
+      "profileType": 2,
       "site": "6ae995d254553e13832c737d",
       "supportPoe": true,
       "switchMac": "sw01",
@@ -607,10 +607,10 @@
       "poeDisplayType": 4,
       "port": 7,
       "portName": "Port7",
-      "profileId": "6ae995d254553e13832c7389 (All)",
-      "profileName": "All",
+      "profileId": "6b0d6f82bf14f25faf05f7a1 (unused)",
+      "profileName": "unused",
       "profileOverrideEnable": false,
-      "profileType": 0,
+      "profileType": 2,
       "site": "6ae995d254553e13832c737d",
       "supportPoe": true,
       "switchMac": "sw01",
@@ -625,8 +625,8 @@
       "configStack": false,
       "disable": false,
       "nativeNetworkId": "6ae995d254553e13832c7388 (Management(Default))",
-      "networkMode": 1,
-      "networkTagsSetting": 0,
+      "networkMode": 0,
+      "networkTagsSetting": 1,
       "operation": "switching",
       "oswStandPort": {
         "port": 8,
@@ -637,10 +637,10 @@
       "poeDisplayType": 4,
       "port": 8,
       "portName": "Port8",
-      "profileId": "6ae995d254553e13832c7389 (All)",
-      "profileName": "All",
+      "profileId": "6b0d6f66bf14f25faf05f79f (access-recovery)",
+      "profileName": "access-recovery",
       "profileOverrideEnable": false,
-      "profileType": 0,
+      "profileType": 2,
       "site": "6ae995d254553e13832c737d",
       "supportPoe": true,
       "switchMac": "sw01",
@@ -667,10 +667,10 @@
       "poeDisplayType": -1,
       "port": 9,
       "portName": "Port9",
-      "profileId": "6ae995d254553e13832c7389 (All)",
-      "profileName": "All",
+      "profileId": "6b0d6f82bf14f25faf05f7a1 (unused)",
+      "profileName": "unused",
       "profileOverrideEnable": false,
-      "profileType": 0,
+      "profileType": 2,
       "site": "6ae995d254553e13832c737d",
       "supportPoe": false,
       "switchMac": "sw01",
@@ -697,10 +697,10 @@
       "poeDisplayType": -1,
       "port": 10,
       "portName": "Port10",
-      "profileId": "6ae995d254553e13832c7389 (All)",
-      "profileName": "All",
+      "profileId": "6b0d6f82bf14f25faf05f7a1 (unused)",
+      "profileName": "unused",
       "profileOverrideEnable": false,
-      "profileType": 0,
+      "profileType": 2,
       "site": "6ae995d254553e13832c737d",
       "supportPoe": false,
       "switchMac": "sw01",
@@ -737,8 +737,7 @@
       "tagLags": [],
       "tagPorts": [
         1,
-        2,
-        8
+        2
       ],
       "untagLags": [],
       "untagPorts": [],
@@ -753,8 +752,7 @@
       "tagLags": [],
       "tagPorts": [
         1,
-        2,
-        8
+        2
       ],
       "untagLags": [],
       "untagPorts": [
@@ -769,8 +767,7 @@
       "tagLags": [],
       "tagPorts": [
         1,
-        2,
-        8
+        2
       ],
       "untagLags": [],
       "untagPorts": [],
@@ -782,8 +779,7 @@
       "tagLags": [],
       "tagPorts": [
         1,
-        2,
-        8
+        2
       ],
       "untagLags": [],
       "untagPorts": [],
@@ -795,8 +791,7 @@
       "tagLags": [],
       "tagPorts": [
         1,
-        2,
-        8
+        2
       ],
       "untagLags": [],
       "untagPorts": [],
@@ -808,8 +803,7 @@
       "tagLags": [],
       "tagPorts": [
         1,
-        2,
-        8
+        2
       ],
       "untagLags": [],
       "untagPorts": [],
@@ -826,9 +820,7 @@
         10
       ],
       "tagLags": [],
-      "tagPorts": [
-        8
-      ],
+      "tagPorts": [],
       "untagLags": [],
       "untagPorts": [
         2,

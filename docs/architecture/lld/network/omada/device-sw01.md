@@ -6,17 +6,17 @@
 
 ## ポート
 
-ポートの VLAN は、ポートの「VLAN設定」で決めている。p3・p4 だけ、ポートプロファイル `access-trusted` に従う（[プロファイル](profiles.md#ポートプロファイル)）。**全ポートを、役割ごとのプロファイルに従う形にする（未適用。2026-11-30 に決定。[ADR-0050](../../../../adr/0050-switch-ports-by-role-profiles.md)）**。値は p8 を除いて変わらない。
+ポートの VLAN は、役割ごとのポートプロファイルで決める。どのポートも、「VLAN設定」を「プロファイルに従う」にしている（2026-11-30〜。[ADR-0050](../../../../adr/0050-switch-ports-by-role-profiles.md)、[プロファイル](profiles.md#ポートプロファイル)）。下の表の「ネイティブ」と「タグ」は、プロファイルの値がポートに表れたものである。
 
 | ポート | 接続先 | ネイティブ（`nativeNetworkId`） | タグ（`networkTagsSetting`） | タグ付きのネットワーク | プロファイル |
 | --- | --- | --- | --- | --- | --- |
-| p1 | ER605 の p2（アップリンク） | Management(10) | カスタム（2） | 20、30、40、50、60、70 | `All` → **`trunk-gateway`（未適用）** |
-| p2 | Proxmox（trunk） | Blackhole(999) | カスタム（2） | 10、20、30、40、50、60、70 | `All` → **`trunk-proxmox`（未適用）** |
+| p1 | ER605 の p2（アップリンク） | Management(10) | カスタム（2） | 20、30、40、50、60、70 | `trunk-gateway` |
+| p2 | Proxmox（trunk） | Blackhole(999) | カスタム（2） | 10、20、30、40、50、60、70 | `trunk-proxmox` |
 | p3 | Buffalo（AP）→ **EAP653（`ap01`）（未適用）** | Trusted(30) → **Management(10)（未適用）** | すべてブロック（1）→ **カスタム（2）（未適用）** | なし → **30、50、60（未適用）** | `access-trusted`（VLAN 設定は「プロファイルに従う」）→ **段階 4 で `trunk-ap`（未適用）** |
 | p4 | メインディスプレイ（Dell U2725QE） | Trusted(30) | すべてブロック（1） | なし | `access-trusted` |
-| p5〜p7 | 空き | Blackhole(999) | すべてブロック（1） | なし | `All` → **`unused`（未適用）** |
-| p8 | 復旧ポート | Management(10) | すべて許可（0）→ **すべてブロック（1）（未適用）** | 20〜70、999 → **なし（未適用）** | `All` → **`access-recovery`（未適用）** |
-| p9〜p10 | SFP（使わない） | Blackhole(999) | すべてブロック（1） | なし | `All` → **`unused`（未適用）** |
+| p5〜p7 | 空き | Blackhole(999) | すべてブロック（1） | なし | `unused` |
+| p8 | 復旧ポート | Management(10) | すべてブロック（1） | なし | `access-recovery` |
+| p9〜p10 | SFP（使わない） | Blackhole(999) | すべてブロック（1） | なし | `unused` |
 
 - タグ付きのネットワークは、ネットワークごとに、どのポートを通るか（`vlan-membership`）を読んで組み立てた。ポートの一覧（`ports`）には、タグ付きのネットワークの中身が無い。
 - **p1**: タグ付きから `Blackhole`（999）を除いている。VLAN 999 を ER605 に流さないためである（2026-11-20〜）。

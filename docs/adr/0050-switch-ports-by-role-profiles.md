@@ -1,6 +1,6 @@
 # 0050. スイッチのポートの VLAN は、役割ごとのポートプロファイルで決める
 
-- ステータス: 採用（未適用）
+- ステータス: 採用
 - 日付: 2026-11-30
 
 ## 背景
@@ -47,7 +47,7 @@ SG2210P（`sw01`）のポートの VLAN は、2 つのやり方が混ざって�
 
 ## 結果
 
-- [プロファイル](../architecture/lld/network/omada/profiles.md#ポートプロファイル)と [SG2210P](../architecture/lld/network/omada/device-sw01.md#ポート)のパラメーターシートに、「未適用」で書いた。
+- 2026-11-30 に適用した。[プロファイル](../architecture/lld/network/omada/profiles.md#ポートプロファイル)と [SG2210P](../architecture/lld/network/omada/device-sw01.md#ポート)のパラメーターシートを、確認済みにした。p1 では、Omada が「アップリンクポートは既定の設定を維持することを推奨」と警告したが、値が同じなので、運用者の判断で移した。繋がりは保たれた。
 - 段階 4 の手順書（[段階 4 の作業](../operations/changes/network-stage-4-ap.md)）の p3 の手順を、`trunk-ap` を選ぶ形に直した。
 - 移行のあとは、ポートの VLAN を変えるとき、ポートではなくプロファイルを変える。同じプロファイルのポートが、まとめて変わることに注意する。
 
