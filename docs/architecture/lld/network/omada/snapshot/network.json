@@ -6,7 +6,7 @@
     "supportDnsOverride": true
   },
   "igmp": {
-    "enable": true,
+    "enable": false,
     "featureDescription": [
       {
         "changeable": true,
@@ -420,18 +420,9 @@
         "enable": false
       },
       "dhcpL2RelayEnable": false,
-      "dhcpSettingsVO": {
-        "dhcpns": "auto",
-        "enable": false,
-        "ipRangeEnd": 172844031,
-        "ipRangeStart": 172843776,
-        "leasetime": 120,
-        "options": []
-      },
       "dhcpv6Guard": {
         "enable": false
       },
-      "gatewaySubnet": "10.77.99.1/24",
       "id": "6b00468be7ed9d29bb7b1fa5",
       "igmpSnoopEnable": false,
       "interfaceIds": [
@@ -440,15 +431,11 @@
         "4_773a41d3d3c04ee9b80864abc728ac47",
         "5_39aaa9f9de78406cbb447451f6ae4067"
       ],
-      "lanNetworkIpv6Config": {
-        "enable": 0,
-        "proto": 0
-      },
       "mldSnoopEnable": false,
       "name": "Blackhole",
       "portal": false,
       "primary": false,
-      "purpose": 1,
+      "purpose": 0,
       "qosQueueEnable": false,
       "rateLimit": false,
       "vlan": 999,

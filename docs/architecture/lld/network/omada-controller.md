@@ -96,6 +96,7 @@ TP-Link SG2210P V5.30（`sw01`、`10.77.10.2`）。有線のハブを兼ねる P
 
 | 日付 | 内容 |
 | --- | --- |
+| 2026-11-30 | [コントローラー] パラメーターシートのあるべき姿にそろえた（[あるべき姿にそろえる作業](../../../operations/changes/omada-align-to-target.md)、#109）。IGMP プロキシを無効にした。`sw01` の p9・p10（SFP）を、ネイティブ `Blackhole`・タグをすべてブロックにした。LAN の `Blackhole` を、ゲートウェイを持たない VLAN にした（`rtr01` のポートは自動で残る）。前後で `make acl-check` は 35 件すべて PASS、機器の再起動は無し |
 | 2026-11-28 | [文書] 設定値を、画面の区分ごとのパラメーターシート（`omada/`）に移した。値は Open API の書き出しで確かめた。`omada-export.py` に、スイッチのポート、ポートプロファイル、VLAN ごとのポートを足した。**ずれを 2 つ見つけた**（LAN の Blackhole が ER605 のポートに割り当たっている、ポートプロファイル `Default` が `Management` になっている） |
 | 2026-11-28 | [文書] Open API で設定値を取り出す `tools/omada-export.py` を作り、`omada/snapshot/` に書き出した（[ADR-0041](../../../adr/0041-omada-settings-exported-by-open-api.md)）。Viewer の権限でデバイスアカウントのパスワードが平文で読めることを、危険として記録した |
 | 2026-11-27 | [ER605] **ゲートウェイ ACL を絞った**（[ACL を絞る作業](../../../operations/changes/network-acl-tighten.md)）。グループ 12 件と許可のルール 14 件を作り、末尾の拒否 7 件を DMZ・Guests・IoT、Lab、Servers、Trusted、Management の順に 1 件ずつ足した。リハーサルの `rh-` の 7 件は削除した。**予測が外れた点:** IP-Port グループはポートを全サブネットにかけ、範囲も書けないので、`grp-mgmt-caddy` と `grp-mgmt-admin` を 2 つずつに分けた（10 件 → 12 件。許可の範囲は同じ）。`!ネットワーク` は、WAN 側の `172.22.0.1` 宛を止めなかった |
