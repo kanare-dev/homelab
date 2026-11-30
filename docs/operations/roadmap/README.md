@@ -112,6 +112,7 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [ケーブルの色の規約](proposals/cable-colors.md) | 検討中 | 案 A（今の色に役割を割り当てる）、B（色付きのブーツ・タグ）、C（買い替えのときにそろえる） |
 | [Cisco の IP 電話と自宅の内線](proposals/ip-phone.md) | 検討中 | MPP（3PCC）版の機種、Asterisk・FreePBX、Voice VLAN、PoE の予算 |
 | [メディアサーバー](proposals/media-server.md) | 検討中 | Jellyfin、Plex、Emby のどれにするか。置き場所とメディアの置き場所 |
+| [テレビ（tv01）の置き場所](proposals/tv-placement.md) | 検討中 | 案 A（Trusted）、B（IoT に置き、テレビから端末への通信を個別に許可）。ミラーリングのポートを調べる |
 | [テレビを統合する](proposals/tv-integration.md) | 検討中 | やりたいことが、まだ決まっていない |
 | [uptime-kuma](proposals/uptime-kuma.md) | 見送り | 外形監視とステータスページ |
 | [Loki + Grafana Alloy](proposals/loki-alloy.md) | 見送り | 全ホストの journald と Docker のログの収集 |
