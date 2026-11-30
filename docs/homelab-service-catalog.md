@@ -380,7 +380,8 @@
 
 | 状況 | ツール | 説明 | 根拠・備考 |
 | --- | --- | --- | --- |
-| 未検討 | FreePBX | オープンソース VoIP PBX | — |
+| 検討中 | FreePBX | オープンソース VoIP PBX（Asterisk の管理画面） | [提案](operations/roadmap/proposals/ip-phone.md)。Cisco の IP 電話を登録する PBX の候補 |
+| 検討中 | Asterisk | オープンソースの IP-PBX | [提案](operations/roadmap/proposals/ip-phone.md)。Cisco の IP 電話を登録する PBX の候補 |
 | 未検討 | 3CX | VoIP PBX | — |
 | 未検討 | bytemark/smtp | SMTP メールサーバー | — |
 
