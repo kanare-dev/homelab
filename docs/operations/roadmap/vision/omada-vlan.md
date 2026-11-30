@@ -52,7 +52,7 @@
 
 ### 段階 4: AP（EAP）
 
-作業は [#102](https://github.com/kanare-dev/homelab/issues/102) で追う。
+作業は [#102](https://github.com/kanare-dev/homelab/issues/102) で追う。段階 4 の前に、`sw01` のポートを役割ごとのポートプロファイルに移す（[ADR-0050](../../../adr/0050-switch-ports-by-role-profiles.md)、[ポートプロファイルへの移行](../../changes/switch-port-profiles.md)）。段階 4 では、p3 のプロファイルを `trunk-ap` に替える。
 
 - [x] AP の機種を選ぶ。**2026-11-28 に、運用者が EAP653（Wi-Fi 6、AX3000、PoE+ 給電）を購入した**（[EAP653 の資料](../../../architecture/lld/hardware/eap653.md)）。技適の表示は、本体のラベルで確かめる
 - [ ] AP を設置し、SSID と VLAN を対応させる（設置場所は電波の届き方で決める）。手順は[段階 4 の作業](../../changes/network-stage-4-ap.md)

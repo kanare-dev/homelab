@@ -54,11 +54,9 @@
 **順番を守る。** Buffalo を繋いだまま p3 を trunk にすると、Buffalo がネイティブの Management をそのまま無線に流し、Wi-Fi の端末が Management に入ってしまう（Management の緊急用プール `.240–.250` から IP を受け取る）。
 
 1. 運用者が、Buffalo のケーブル（ケーブル B。p3 側に繋がっている）を、**Buffalo 側で**抜く。Buffalo の電源も切る。
-2. Claude が、デバイス > `sw01` > ポート > ポート 3 を編集で、次のとおりにする。
-   - 「VLAN設定」: カスタム
-   - ネイティブネットワーク: `Management(Default)(10)`
-   - ネットワークタグ設定: カスタム
-   - タグ付きネットワーク: Trusted(30)、IoT(50)、Guests(60)
+2. Claude が、デバイス > `sw01` > ポート > ポート 3 を編集で、次のとおりにする（[ADR-0050](../../adr/0050-switch-ports-by-role-profiles.md)。プロファイル `trunk-ap` は、[ポートプロファイルへの移行](switch-port-profiles.md)で作ってある）。
+   - 「プロファイル」: `trunk-ap`（ネイティブ `Management(Default)(10)`、タグ付き Trusted(30)・IoT(50)・Guests(60)）
+   - 「VLAN設定」: プロファイルに従う（今のまま）
    - 「ポート設定」は変えない（PoE は有効のまま）
 3. Claude が、入力した値を運用者に見せ、運用者が確かめてから「適用」を押す。
 
@@ -138,7 +136,7 @@ Trusted の常用機 3 台（`dock01`、`canales-iphone-14`、`canales-ipad-a16`
 
 1. `make omada-export` を流し、`git diff docs/architecture/lld/network/omada/snapshot/` で、次の差分だけが出ることを確かめる。
    - `network.json`: `ssid Onda`、`ssid Onda-IoT`、`ssid Onda-Guest` の 3 つが増える。パスフレーズ（`pskSetting.securityKey`）は書き出されない。
-   - `device-sw01.json`: p3 のネイティブが Management、タグがカスタム（30、50、60）になる。
+   - `device-sw01.json`: p3 の `profileId` が `trunk-ap` になり、ネイティブが Management、タグがカスタム（30、50、60）になる。
    - `devices.json`: EAP653（`ap01`、`10.77.10.4`）が増える。
    - `device-ap01.json` が増える（一般設定、IP、VLAN、無線、LLDP など）。スクリプトは 2026-11-28 に AP と SSID に対応させたが、AP が無かったので、AP の窓口はまだ試していない。`_error` が出たら、窓口を直す。
 

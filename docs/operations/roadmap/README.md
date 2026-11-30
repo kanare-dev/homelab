@@ -113,7 +113,6 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [Cisco の IP 電話と自宅の内線](proposals/ip-phone.md) | 検討中 | MPP（3PCC）版の機種、Asterisk・FreePBX、Voice VLAN、PoE の予算 |
 | [メディアサーバー](proposals/media-server.md) | 検討中 | Jellyfin、Plex、Emby のどれにするか。置き場所とメディアの置き場所 |
 | [テレビを統合する](proposals/tv-integration.md) | 検討中 | やりたいことが、まだ決まっていない |
-| [スイッチのポートを、役割ごとのポートプロファイルで設定する](proposals/switch-port-profiles.md) | 検討中 | `All` ＋ ポートごとのカスタムをやめ、`trunk-*`・`access-*`・`unused` のプロファイルにする。段階 4 の前に行いたい |
 | [uptime-kuma](proposals/uptime-kuma.md) | 見送り | 外形監視とステータスページ |
 | [Loki + Grafana Alloy](proposals/loki-alloy.md) | 見送り | 全ホストの journald と Docker のログの収集 |
 | [回線速度の定期測定（Speedtest）](proposals/speedtest.md) | 見送り | 回線の速度の定期測定 |
@@ -132,4 +131,5 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [ER605・SG2210P の移行計画](archive/er605-sg2210p-migration-plan.md) | Omada・VLAN 化の段階 1〜3 の具体的な計画と記録 |
 | [to-be の IP 割り当てと DHCP の見直し](archive/ip-address-and-dhcp-review.md) | 採用済み（[ADR-0025](../../adr/0025-address-octets-by-role.md)〜[ADR-0027](../../adr/0027-servers-octet-bands-and-emergency-dns.md)）。検討の経緯と選択肢 |
 | [管理系の VLAN10 化（段階 3b）](archive/management-vlan10.md) | 実施済み（2026-11-19。[ADR-0028](../../adr/0028-defer-management-vlan10.md)、[ADR-0031](../../adr/0031-stage3b-devices-before-controller.md)、[ADR-0032](../../adr/0032-merge-default-network-into-management-vlan10.md)）。前提、試験と本番の記録 |
+| [スイッチのポートプロファイル](archive/switch-port-profiles.md) | 採用（[ADR-0050](../../adr/0050-switch-ports-by-role-profiles.md)）。検討の経緯と、画面で確かめたこと |
 | [ホストの名前と DNS のレコード](archive/host-names-and-dns-records.md) | 採用・適用済み（[ADR-0035](../../adr/0035-network-device-names-by-role.md)、[ADR-0036](../../adr/0036-a-record-for-every-fixed-ip-host.md)）。検討の経緯 |
