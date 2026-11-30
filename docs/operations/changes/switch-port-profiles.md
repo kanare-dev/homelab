@@ -1,6 +1,6 @@
 # スイッチのポートを、役割ごとのポートプロファイルに移す
 
-**状態: 計画中（未実施）。** Issue: 未作成
+**状態: 計画中（未実施）。** Issue: [#119](https://github.com/kanare-dev/homelab/issues/119)
 
 [ADR-0050](../../adr/0050-switch-ports-by-role-profiles.md) の実施の手順である。`sw01` のポートを、標準の `All` ＋ ポートごとの「カスタム」から、役割ごとの自作のプロファイルに移す。値は p8 を除いて変えないので、移す前と後で、書き出しの `vlan-membership` が変わらないことを確かめながら進める。段階 4（[段階 4 の作業](network-stage-4-ap.md)）の前に行う。
 
