@@ -22,9 +22,11 @@ services:
     stop_grace_period: 60s
     # INC-2026-11-09: 上限が無く、Java（ヒープ最大 1GB）と MongoDB（キャッシュ最大 約 1GB）が VM（3GB）を使い切って固まった。
     # コンテナに上限を付け、超えたらコンテナだけが落ちて restart で戻る（VM は巻き込まない）。
-    # 見積り（ピーク）: Java ヒープ 768MB + ヒープ外 約 400MB + MongoDB キャッシュ 256MB + 本体 約 150MB ≒ 1.6GB。上限は余裕を見て 2.5GB
-    mem_limit: 2560m
-    memswap_limit: 2560m
+    # 見積り（ピーク）: Java ヒープ 768MB + ヒープ外 約 400MB + MongoDB キャッシュ 256MB + 本体 約 150MB ≒ 1.6GB。
+    # 2026-11-30: exporter（ADR-0039）を入れたあと、実測で 2.34GiB / 2.5GiB（93.7%）になり、上限での回収が続いていた
+    # （Java の RSS 約 1.9GB）。上限を 3GB に上げた。VM（約 3.8GiB）のうち、コンテナの外は約 300MB を使う（#83）
+    mem_limit: 3072m
+    memswap_limit: 3072m
     ulimits:
       nofile:
         soft: 4096
