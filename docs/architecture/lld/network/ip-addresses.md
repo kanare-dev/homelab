@@ -84,7 +84,7 @@ VM の IP は Terraform（`terraform.tfvars`）で固定する。VMID の規則�
 | iPhone（`canales-iphone-14`） | — | — | `10.77.30.52` | 30 | DHCP 予約（`.50–.99`）で固定（2026-11-30〜）。無線。Wi-Fi のプライベートアドレスを「固定」にしているので、予約が MAC アドレスに合い続ける（ネットワークを削除すると変わる）。予約を付けたら A レコードも足す（[ADR-0036](../../../adr/0036-a-record-for-every-fixed-ip-host.md)） |
 | iPad（`canales-ipad-a16`） | — | — | `10.77.30.53` | 30 | DHCP 予約（`.50–.99`）で固定（2026-11-30〜）。iPhone と同じ |
 | テレビ（`tv01`、Sony BRAVIA KJ-43X81L） | — | — | `10.77.50.x` | 50 | DHCP 予約（`.50–.99`）で固定。無線。名前は [ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)。予約と A レコードは、IoT に移したあとに足す（未適用）。**2026-11-30 から、仮に `Onda`（Trusted）に繋いでいる**（IoT では画面のミラーリングが映らないため。置き場所は [#121](https://github.com/kanare-dev/homelab/issues/121) で決める） |
-| カメラ（`cam01`、TP-Link Tapo C200） | — | — | `10.77.50.50`（未適用） | 50 | DHCP 予約（`.50–.99`）で固定する。帯の先頭を使う。無線。2026-11-30 に `Onda-IoT` に移り、今は DHCP で受け取っている。Frigate が RTSP で読む。名前は [ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)。予約と A レコードは [#124](https://github.com/kanare-dev/homelab/issues/124) で足す |
+| カメラ（`cam01`、TP-Link Tapo C200） | — | — | `10.77.50.50` | 50 | DHCP 予約（`.50–.99`）で固定（2026-11-30〜）。帯の先頭を使う。無線。Frigate が RTSP で読む。名前は [ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)。予約と A レコードは [#124](https://github.com/kanare-dev/homelab/issues/124) で足した |
 | `ubuntu-cloud` | 9000 | 9000 | — | — | VM のテンプレート。IP なし |
 
 スマホなどの日常端末は、DHCP で受け取る（Trusted。常用機は予約）。有線の PC は、ドック（`dock01`）の IP を使う。Mac（`canales-macbook-pro-m5`）と仕事用の PC（`worklaptop01`）は、Wi-Fi で繋いだときは別のクライアントになり、DHCP で受け取る（予約しない。[ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)）。
@@ -118,7 +118,7 @@ VM の IP は Terraform（`terraform.tfvars`）で固定する。VMID の規則�
 | `ap01.lab.kanare.dev` | EAP653 への直接アクセス | `10.77.10.4` |
 | `vm-dev.lab.kanare.dev` | `vm-dev` への直接アクセス | `10.77.40.10`（手動起動。止まっている間は繋がらない） |
 | `dock01.lab.kanare.dev`、`canales-iphone-14.lab.kanare.dev`、`canales-ipad-a16.lab.kanare.dev` | Trusted の常用機（DHCP 予約） | `10.77.30.51`〜`.53` |
-| `cam01.lab.kanare.dev` | カメラ（IoT。DHCP 予約） | `10.77.50.50`（未適用） |
+| `cam01.lab.kanare.dev` | カメラ（IoT。DHCP 予約） | `10.77.50.50` |
 
 固定 IP を持つホストには、すべてホスト名の A レコードを付ける（[ADR-0036](../../../adr/0036-a-record-for-every-fixed-ip-host.md)）。監視と緊急時の手順は、DNS が止まっても使えるように、IP で書く。
 

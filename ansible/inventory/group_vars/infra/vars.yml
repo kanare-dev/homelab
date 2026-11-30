@@ -34,6 +34,8 @@ dns_records:
   - { name: "dock01",            ip: "10.77.30.51" }   # ディスプレイ内蔵のドック（有線の PC が使う）
   - { name: "canales-iphone-14", ip: "10.77.30.52" }
   - { name: "canales-ipad-a16",  ip: "10.77.30.53" }
+  # IoT の固定する機器（DHCP 予約。ADR-0046）
+  - { name: "cam01",             ip: "10.77.50.50" }   # Tapo C200（カメラ）
 
 # UFW
 ufw_allowed_ports:
