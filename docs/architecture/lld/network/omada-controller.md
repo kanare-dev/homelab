@@ -96,6 +96,7 @@ TP-Link SG2210P V5.30（`sw01`、`10.77.10.2`）。有線のハブを兼ねる P
 
 | 日付 | 内容 |
 | --- | --- |
+| 2026-11-30 | [SG2210P] ポートを、役割ごとのポートプロファイルに移した（[ADR-0050](../../../adr/0050-switch-ports-by-role-profiles.md)、[ポートプロファイルへの移行](../../../operations/changes/switch-port-profiles.md)、#119）。プロファイルを 5 つ作り、p1・p2・p5〜p10 を「プロファイルに従う」にした。p8 は、タグ付きをすべてブロックにした。ほかのポートの `vlan-membership` は変わらず、`make acl-check` は 35 件すべて PASS、機器の再起動は無し |
 | 2026-11-30 | [コントローラー] パラメーターシートのあるべき姿にそろえた（[あるべき姿にそろえる作業](../../../operations/changes/omada-align-to-target.md)、#109）。IGMP プロキシを無効にした。`sw01` の p9・p10（SFP）を、ネイティブ `Blackhole`・タグをすべてブロックにした。LAN の `Blackhole` を、ゲートウェイを持たない VLAN にした（`rtr01` のポートは自動で残る）。前後で `make acl-check` は 35 件すべて PASS、機器の再起動は無し |
 | 2026-11-28 | [文書] 設定値を、画面の区分ごとのパラメーターシート（`omada/`）に移した。値は Open API の書き出しで確かめた。`omada-export.py` に、スイッチのポート、ポートプロファイル、VLAN ごとのポートを足した。**ずれを 2 つ見つけた**（LAN の Blackhole が ER605 のポートに割り当たっている、ポートプロファイル `Default` が `Management` になっている） |
 | 2026-11-28 | [文書] Open API で設定値を取り出す `tools/omada-export.py` を作り、`omada/snapshot/` に書き出した（[ADR-0041](../../../adr/0041-omada-settings-exported-by-open-api.md)）。Viewer の権限でデバイスアカウントのパスワードが平文で読めることを、危険として記録した |
