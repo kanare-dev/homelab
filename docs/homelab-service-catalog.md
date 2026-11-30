@@ -289,7 +289,7 @@
 | 検討中 | goauthentik/authentik | オープンソース SSO・アイデンティティプロバイダー（IdP） | [提案](operations/roadmap/proposals/authentik-sso.md)。[ADR 0008](adr/0008-no-authelia.md) が「過剰」としていた前提を、置き場所と目的から見直す |
 | 未検討 | vaultwarden/server | Bitwarden 互換パスワードマネージャ | — |
 | 未検討 | crowdsecurity/crowdsec | 侵入検知・ファイアウォール | — |
-| 未検討 | gravitational/teleport | セキュアなインフラアクセス | — |
+| 検討中 | gravitational/teleport | セキュアなインフラアクセス（証明書による SSH・Kubernetes・DB へのアクセス、セッションの録画） | [提案](operations/roadmap/proposals/infra-access.md) |
 | 検討中 | cloudflare/cloudflared | Cloudflare Tunnel（セキュアリモートアクセス） | [ADR 0005](adr/0005-tailscale-only-remote-access.md) |
 | 導入済み | SOPS + age | シークレットの暗号化（Git に暗号化して置く） | [シークレット管理](operations/runbooks/03-secrets.md) |
 | 未検討 | Wazuh | HIDS / SIEM（ホストの侵入検知・ログ分析） | — |
@@ -404,6 +404,7 @@
 | --- | --- | --- | --- |
 | 導入済み | coder/code-server | ブラウザ版 VS Code | [vm-code](architecture/lld/dev/vm-code.md) |
 | 未検討 | oznu/guacamole | ブラウザベースのリモートデスクトップ | — |
+| 検討中 | Termix-SSH/Termix | ブラウザから使う SSH ターミナル兼サーバー管理画面（ファイルの操作、SSH トンネル） | [提案](operations/roadmap/proposals/infra-access.md) |
 | 未検討 | ich777/krusader | ファイルマネージャ | — |
 | 導入済み | siteboon/claudecodeui | Claude Code をリモート管理する Web UI（CloudCLI UI） | [vm-code](architecture/lld/dev/vm-code.md) |
 | 導入済み | n8n-io/n8n | ワークフロー自動化 | [n8n](architecture/lld/apps/n8n.md) |
@@ -504,6 +505,7 @@
 | VM の OS | Ubuntu Server LTS（[ADR 0021](adr/0021-ubuntu-lts-for-vms.md)） | Debian（見送り）、Arch、openSUSE（未検討） |
 | VM イメージ | Terraform + cloud-init | Packer（見送り） |
 | 認証の一元化 | なし（各サービスのログイン） | Authelia（見送り）、authentik（検討中） |
+| サーバーへのアクセス（SSH） | 鍵認証の SSH（外出先は Tailscale 経由） | Teleport、Termix（検討中）、Tailscale SSH、Guacamole（未検討） |
 | バックアップ | なし（[ADR 0001](adr/0001-no-vm-backup.md)） | PBS、restic（検討中）、borg、kopia（未検討） |
 | バックアップの保存先 | なし | Amazon S3（検討中）、Cloudflare R2、Backblaze B2（未検討） |
 | ネットワーク探索 | なし | Scanopy（廃止）、nmap、NetAlertX、NetBox（未検討） |

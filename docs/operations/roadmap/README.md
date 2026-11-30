@@ -98,6 +98,7 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [回線の瞬断で UnboundProbeFailing を鳴らさない](proposals/unbound-alert-on-outage.md) | 見送り | 今は変えない。再検討の条件つき |
 | [実機と文書・構成図のずれを見つける](proposals/drift-detection.md) | 検討中 | 設定値と構成図の差分の検査。Omada の設定のコード化 |
 | [Authentik による SSO](proposals/authentik-sso.md) | 検討中 | ADR-0008（Authelia を見送り）の条件が変わったか、学習として試すか |
+| [サーバーへのアクセス手段（Teleport・Termix）](proposals/infra-access.md) | 検討中 | 案 A（Teleport）、B（Termix）、C（今のまま、または Tailscale SSH）。目的、置き場所、鍵の扱い |
 | [k3s のクラスタと GitOps](proposals/k3s-cluster.md) | 検討中 | 学習用クラスタと Argo CD |
 | [DNS を冗長化する](proposals/dns-redundancy.md) | 検討中 | 2 台目の AdGuard と、ADR-0024 の見直し |
 | [NAS](proposals/nas.md) | 検討中 | USB SSD の NAS（LXC の Samba）と、将来の TrueNAS 専用機 |
