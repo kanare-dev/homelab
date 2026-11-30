@@ -113,6 +113,7 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [Cisco の IP 電話と自宅の内線](proposals/ip-phone.md) | 検討中 | MPP（3PCC）版の機種、Asterisk・FreePBX、Voice VLAN、PoE の予算 |
 | [メディアサーバー](proposals/media-server.md) | 検討中 | Jellyfin、Plex、Emby のどれにするか。置き場所とメディアの置き場所 |
 | [テレビを統合する](proposals/tv-integration.md) | 検討中 | やりたいことが、まだ決まっていない |
+| [スイッチのポートを、役割ごとのポートプロファイルで設定する](proposals/switch-port-profiles.md) | 検討中 | `All` ＋ ポートごとのカスタムをやめ、`trunk-*`・`access-*`・`unused` のプロファイルにする。段階 4 の前に行いたい |
 | [uptime-kuma](proposals/uptime-kuma.md) | 見送り | 外形監視とステータスページ |
 | [Loki + Grafana Alloy](proposals/loki-alloy.md) | 見送り | 全ホストの journald と Docker のログの収集 |
 | [回線速度の定期測定（Speedtest）](proposals/speedtest.md) | 見送り | 回線の速度の定期測定 |
