@@ -128,6 +128,8 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [メディアサーバー](proposals/media-server.md) | 検討中 | 中 | Jellyfin、Plex、Emby のどれにするか。置き場所とメディアの置き場所 |
 | [テレビ（tv01）の置き場所](proposals/tv-placement.md) | 検討中 | 高 | 案 A（Trusted）、B（IoT に置き、テレビから端末への通信を個別に許可）。ミラーリングのポートを調べる |
 | [テレビを統合する](proposals/tv-integration.md) | 検討中 | 低 | やりたいことが、まだ決まっていない |
+| [ゲスト Wi-Fi のキャプティブポータルと QR コード](proposals/guest-wifi-portal.md) | 検討中 | 高 | 案 A（PSK と QR コードだけ）、B（PSK と認証なしのポータル）、C（オープンとパスワード・バウチャー）。QR コードを公開しない作り方 |
+| [Wi-Fi のヒートマップ](proposals/wifi-heatmap.md) | 検討中 | 高 | 案 A（Omada のマップで予測）、B（NetSpot などで実測）、C（両方）。間取りの画像の置き場所 |
 | [uptime-kuma](proposals/uptime-kuma.md) | 見送り | — | 外形監視とステータスページ |
 | [Loki + Grafana Alloy](proposals/loki-alloy.md) | 見送り | — | 全ホストの journald と Docker のログの収集 |
 | [回線速度の定期測定（Speedtest）](proposals/speedtest.md) | 見送り | — | 回線の速度の定期測定 |

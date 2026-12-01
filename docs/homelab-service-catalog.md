@@ -196,6 +196,7 @@
 | 未検討 | LibreNMS | ネットワーク監視 (SNMP) | — |
 | 廃止 | Scanopy | ネットワーク探索・トポロジー図の自動作成 | [見送りの理由と再検討の条件](operations/roadmap/proposals/scanopy.md) |
 | 未検討 | nmap | ネットワーク・ポートのスキャン | — |
+| 検討中 | NetSpot | Wi-Fi の電波の実測とヒートマップの作成（macOS） | [提案](operations/roadmap/proposals/wifi-heatmap.md) |
 | 未検討 | NetAlertX | ネットワーク上の端末の検出と新規端末の通知 | — |
 | 未検討 | netbox-community/netbox | IPAM / DCIM（IP アドレス・機器の台帳） | — |
 | 未検討 | Custom WiFi Monitor | Wi-Fi の電波状況・接続端末を監視する自作ツール（Wi-Fi 経由の速度・遅延の自動測定にも使う案） | [Wi-Fi 経由の測定](architecture/lld/platform/monitoring.md#wi-fi-経由の測定未実装) |
