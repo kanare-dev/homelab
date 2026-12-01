@@ -32,7 +32,7 @@
     {
       "compatible": 0,
       "deviceSeriesType": 0,
-      "firmwareVersion": "1.4.7 Build 20260522 Rel. 4516",
+      "firmwareVersion": "1.5.6 Build 20260629 Rel. 20690",
       "ip": "10.77.10.4",
       "mac": "ap01",
       "model": "EAP653(EU) v3.0",
