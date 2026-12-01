@@ -1,6 +1,6 @@
 {
   "general-config": {
-    "ledSetting": 2,
+    "ledSetting": 0,
     "location": {},
     "name": "ap01",
     "rememberDevice": 2,
