@@ -51,7 +51,7 @@
     "radioSetting2g": {
       "channel": "0",
       "channelRange": [],
-      "channelWidth": "4",
+      "channelWidth": "2",
       "freq": 0,
       "radioEnable": true,
       "txPower": 22,
@@ -60,8 +60,13 @@
     },
     "radioSetting5g": {
       "channel": "0",
-      "channelRange": [],
-      "channelWidth": "6",
+      "channelRange": [
+        5180,
+        5200,
+        5220,
+        5240
+      ],
+      "channelWidth": "5",
       "freq": 0,
       "radioEnable": true,
       "txPower": 22,
