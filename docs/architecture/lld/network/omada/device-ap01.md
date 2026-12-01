@@ -24,4 +24,4 @@
 | 設定 > IP設定 | IPv6 | 無効 | IPv6 は使わない（[ADR-0017](../../../../adr/0017-ipv6-disabled.md)） |
 
 - 設定の画面には、ほかに「ワイヤレス」と「サービス」の区分がある。画面ではまだ見ていない。値は書き出し（`radio-config`、`lldp`、`load-balance`、`management-wlan`、`trunk-setting`）にある。変えるときに、画面で確かめてから書く。
-- ファームウェアは 1.4.7 Build 20260522（2026-11-30。`devices.json`）。
+- ファームウェアは 1.5.6 Build 20260629 Rel. 20690（2026-12-02 に 1.4.7 から更新した。`devices.json`）。
