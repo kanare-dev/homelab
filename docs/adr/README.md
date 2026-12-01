@@ -51,7 +51,7 @@
 | [0043](0043-ap-on-p3-native-management.md) | AP（EAP653）は SG2210P の p3 に繋ぎ、ネイティブを Management にし、IP を `10.77.10.4` にする | 採用 | 2026-11-28 |
 | [0044](0044-verify-parameters-on-screen-before-writing.md) | 「文書が先」の設定値は、実機の画面で項目と選択肢を確かめてから書く | 採用 | 2026-11-28 |
 | [0045](0045-ssid-onda-transition-and-no-iot-isolation.md) | Trusted の SSID は WPA2/WPA3 の `Onda` 1 つにし、IoT の SSID では端末どうしを分離しない | 採用 | 2026-11-28 |
-| [0046](0046-client-device-names-and-diagram-labels.md) | IoT の端末には役割と番号の名前を付け、構成図の端末のラベルを 4 行の決まりで書く | 採用（名前と Trusted の予約・DNS は適用済み。`tv01`・`cam01` の予約と DNS は未適用） | 2026-11-29 |
+| [0046](0046-client-device-names-and-diagram-labels.md) | IoT の端末には役割と番号の名前を付け、構成図の端末のラベルを 4 行の決まりで書く | 採用（名前、Trusted と `cam01` の予約・DNS は適用済み。`tv01` の予約と DNS は、置き場所を決めてから） | 2026-11-29 |
 | [0047](0047-roadmap-split-by-kind.md) | ロードマップは、タスク・提案・構想に分け、タスクは GitHub Issues で管理する | 採用（未分類の受け皿は → 0048） | 2026-11-30 |
 | [0048](0048-triage-issues-and-one-change-per-pr.md) | 思いつきは triage の Issue で受け、1 つの PR には 1 つの変更だけを入れる | 採用 | 2026-11-30 |
 | [0049](0049-split-one-off-changes-from-runbooks.md) | 一度きりの変更作業は Runbook から分け、docs/operations/changes/ に置く | 採用 | 2026-11-30 |

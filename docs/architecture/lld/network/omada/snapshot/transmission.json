@@ -79,6 +79,31 @@
       "serverType": "gateway",
       "showingType": "Tablet",
       "type": 1
+    },
+    {
+      "abnormal": 0,
+      "clientName": "cam01",
+      "existOptions": [],
+      "exportToIpMacBinding": true,
+      "featureDescription": [
+        {
+          "changeable": true,
+          "feature": "dhcpReservation_options",
+          "featureState": 2
+        }
+      ],
+      "id": "6b0d8566bf14f25faf05ff9c",
+      "ip": "10.77.50.50",
+      "mac": "<mac>",
+      "name": "cam01",
+      "netId": "6aedd17b54553e13832c984b (IoT)",
+      "netName": "IoT",
+      "options": [],
+      "serverMac": "rtr01",
+      "serverName": "rtr01",
+      "serverType": "gateway",
+      "showingType": "IPC",
+      "type": 1
     }
   ],
   "gateway-qos-class-rules": [],
