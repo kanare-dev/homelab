@@ -56,6 +56,7 @@
 | [0048](0048-triage-issues-and-one-change-per-pr.md) | 思いつきは triage の Issue で受け、1 つの PR には 1 つの変更だけを入れる | 採用 | 2026-11-30 |
 | [0049](0049-split-one-off-changes-from-runbooks.md) | 一度きりの変更作業は Runbook から分け、docs/operations/changes/ に置く | 採用 | 2026-11-30 |
 | [0050](0050-switch-ports-by-role-profiles.md) | スイッチのポートの VLAN は、役割ごとのポートプロファイルで決める | 採用 | 2026-11-30 |
+| [0051](0051-wifi-radio-for-single-ap.md) | Wi-Fi の無線は、AP 1 台に合わせて、チャネル幅を固定し、複数の AP 向けの機能を切る | 採用（未適用） | 2026-12-02 |
 
 ## 書き方
 
