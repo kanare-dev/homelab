@@ -69,60 +69,74 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 
 完了の一覧は作らない。終わった作業は閉じた Issue で、決めたことは ADR で追う。
 
+### 優先度
+
+次に何をするかを選びやすくするために、タスク・提案・構想に、高・中・低の 3 段階の優先度を付ける（[ADR-0052](../../adr/0052-roadmap-priority-levels.md)）。タスクの Issue には `priority:high`・`priority:medium`・`priority:low` のラベルを 1 つ付け、提案と構想は、下の一覧の表の「優先度」の列に書く。`triage` の Issue には付けず、仕分けるときに付ける。見送り・廃止の提案は「—」にする。
+
+| 優先度 | ラベル | 付けるもの |
+| --- | --- | --- |
+| 高 | `priority:high` | すぐ終わるもの、毎日の使い勝手がよくなるもの、運用者がすぐやってみたいもの、放置すると危ないもの（セキュリティ修正など） |
+| 中 | `priority:medium` | 急がないが、いずれやるもの |
+| 低 | `priority:low` | 購入を伴うもの、前提の作業が終わっていないもの |
+
+購入を伴うものは、運用者がすぐやってみたいときを除いて、低にする。手元にある機器だけで試せるもの（購入済みのカメラで Frigate を試すなど）は、購入を伴うものに含めない。
+
+優先度は、運用者の関心や状況で変わる。PR をマージしたときや、次の作業を選ぶときに見直し、変えたらラベルか表を直す。高の一覧は、`gh issue list --label priority:high` と、下の表で「高」の行を見ればわかる。
+
 ## 構想
 
-| 文書 | 状態 | 内容 |
-| --- | --- | --- |
-| [Omada 導入・VLAN 化](vision/omada-vlan.md) | 進行中（段階 1〜3 は完了。段階 4 はこれから） | ER605・SG2210P・AP（EAP653）と VLAN の段階、チェック項目 |
-| [OPNsense 導入](vision/opnsense.md) | 未着手 | 補助的な役割での検証から ER605 の後継へ。購入基準、Phase 1〜3 |
-| [GPU 搭載ゲーミング PC 兼ホームサーバー](vision/gpu-pc.md) | 未着手 | 目的、構成、Phase 1〜6 |
-| [ネットワーク通信の収集・可視化](vision/network-traffic-analysis.md) | 未着手 | 要件、Wi-Fi 端末の取得位置、Phase 1〜4 |
-| [DMZ と外部公開](vision/dmz.md) | 未着手 | DMZ の VLAN、ハニーポット（Cowrie）、公開用 Web サーバー、外部公開の経路、Phase 1〜5 |
-| [ラックの導入と 3D プリントのマウント](vision/rack.md) | 未着手 | 10 インチラックに M70q・ER605・SG2210P を載せる。マウントの調達、パッチパネル、移設、Phase 1〜5 |
-| [Proxmox のクラスタ化と HA](vision/proxmox-cluster-ha.md) | 未着手 | 3 台のクラスタ、ストレージとバックアップの分離、HA。段階 (1)〜(5) |
-| [ドキュメント体系の整理](vision/docs-reorganization.md) | 一部が進行中 | テンプレート、古い文書の整理、パラメーターシート、運用ルールの一本化 |
+| 文書 | 状態 | 優先度 | 内容 |
+| --- | --- | --- | --- |
+| [Omada 導入・VLAN 化](vision/omada-vlan.md) | 進行中（段階 1〜3 は完了。段階 4 はこれから） | 高 | ER605・SG2210P・AP（EAP653）と VLAN の段階、チェック項目 |
+| [OPNsense 導入](vision/opnsense.md) | 未着手 | 低 | 補助的な役割での検証から ER605 の後継へ。購入基準、Phase 1〜3 |
+| [GPU 搭載ゲーミング PC 兼ホームサーバー](vision/gpu-pc.md) | 未着手 | 低 | 目的、構成、Phase 1〜6 |
+| [ネットワーク通信の収集・可視化](vision/network-traffic-analysis.md) | 未着手 | 低 | 要件、Wi-Fi 端末の取得位置、Phase 1〜4 |
+| [DMZ と外部公開](vision/dmz.md) | 未着手 | 中 | DMZ の VLAN、ハニーポット（Cowrie）、公開用 Web サーバー、外部公開の経路、Phase 1〜5 |
+| [ラックの導入と 3D プリントのマウント](vision/rack.md) | 未着手 | 低 | 10 インチラックに M70q・ER605・SG2210P を載せる。マウントの調達、パッチパネル、移設、Phase 1〜5 |
+| [Proxmox のクラスタ化と HA](vision/proxmox-cluster-ha.md) | 未着手 | 低 | 3 台のクラスタ、ストレージとバックアップの分離、HA。段階 (1)〜(5) |
+| [ドキュメント体系の整理](vision/docs-reorganization.md) | 一部が進行中 | 中 | テンプレート、古い文書の整理、パラメーターシート、運用ルールの一本化 |
 
 ## 提案
 
-| 文書 | 状態 | 内容 |
-| --- | --- | --- |
-| [構成レビューの改善案](proposals/design-review-ideas.md) | 検討中 | 構成図のレビューから、取り入れられそうな改善案（通信許可マトリクス、管理アクセスの制限など） |
-| [syslog によるネットワーク機器のログ収集](proposals/syslog-collection.md) | 検討中 | ER605・SG2210P などのログを `vm-monitoring` に集める。案 A（rsyslog）、B-1（Alloy + Loki）、B-2（Fluent Bit + Loki） |
-| [Omada Cloud](proposals/omada-cloud.md) | 検討中 | クラウドアクセスを使い続けるか、無効にするか |
-| [Cloudflare Tunnel と Split-Horizon DNS](proposals/cloudflare-tunnel.md) | 見送り | 他の人と共有したいニーズが出るまで着手しない |
-| [vm-infra の役割を分ける](proposals/vm-infra-split.md) | 検討中 | DNS・リバースプロキシを LXC にし、Tailscale を分ける。Tailscale の ACL と exit node |
-| [Omada コントローラーを Proxmox の外に移す](proposals/omada-controller-off-proxmox.md) | 検討中 | 別のハードを買ったときに検討する |
-| [apply のあとに ubuntu がロックされないようにする](proposals/cloud-init-ubuntu-lock.md) | 検討中 | 案 A（cloud-init の設定）、B（`cicustom`）、C（今のまま） |
-| [取り直せないデータを VM の外へバックアップする](proposals/offsite-backup.md) | 検討中 | restic と S3。Omada のバックアップの保存先 |
-| [vm-omada のプロセス別のメモリ](proposals/omada-process-memory.md) | 検討中 | 案 A（cAdvisor）、B（process-exporter）、C（入れない） |
-| [回線の瞬断で UnboundProbeFailing を鳴らさない](proposals/unbound-alert-on-outage.md) | 見送り | 今は変えない。再検討の条件つき |
-| [実機と文書・構成図のずれを見つける](proposals/drift-detection.md) | 検討中 | 設定値と構成図の差分の検査。Omada の設定のコード化 |
-| [Authentik による SSO](proposals/authentik-sso.md) | 検討中 | ADR-0008（Authelia を見送り）の条件が変わったか、学習として試すか |
-| [サーバーへのアクセス手段（Teleport・Termix）](proposals/infra-access.md) | 検討中 | 案 A（Teleport）、B（Termix）、C（今のまま、または Tailscale SSH）。目的、置き場所、鍵の扱い |
-| [k3s のクラスタと GitOps](proposals/k3s-cluster.md) | 検討中 | 学習用クラスタと Argo CD |
-| [DNS を冗長化する](proposals/dns-redundancy.md) | 検討中 | 2 台目の AdGuard と、ADR-0024 の見直し |
-| [NAS](proposals/nas.md) | 検討中 | USB SSD の NAS（LXC の Samba）と、将来の TrueNAS 専用機 |
-| [IP カメラと Frigate](proposals/frigate.md) | 検討中 | 録画の方針、置き場所、物体検知、カメラへの通信の許可 |
-| [Home Assistant の機器の検出と VLAN](proposals/home-assistant-discovery.md) | 検討中 | 案 A（mDNS の中継）、B（Home Assistant を IoT か Trusted に置く） |
-| [UPS と自動シャットダウン](proposals/ups.md) | 検討中 | 機種、予算、繋ぐ機器、シャットダウンの仕組み（NUT など） |
-| [CO2 濃度の監視](proposals/co2-monitoring.md) | 検討中 | センサーの機種としきい値 |
-| [ネットワーク対応の三色灯でアラートを知らせる](proposals/signal-tower.md) | 検討中 | 案 A（警子ちゃん）、B（PATLITE の LAN 対応品）、C（USB 接続）、D（ESP32 で自作）。Alertmanager との連携、点灯のルール、置く VLAN |
-| [加湿器を遠隔・自動で動かす](proposals/remote-humidifier.md) | 検討中 | 案 A（スマートプラグ）、B（SwitchBot の赤外線）、C（Wi-Fi 対応の機種）。Home Assistant の自動化と湿度のアラート |
-| [ケーブルタグの規約](proposals/cable-tags.md) | 検討中 | タグに書く内容と書式、タグの種類、パッチパネルとの関係 |
-| [ケーブルの色の規約](proposals/cable-colors.md) | 検討中 | 案 A（今の色に役割を割り当てる）、B（色付きのブーツ・タグ）、C（買い替えのときにそろえる） |
-| [Cisco の IP 電話と自宅の内線](proposals/ip-phone.md) | 検討中 | MPP（3PCC）版の機種、Asterisk・FreePBX、Voice VLAN、PoE の予算 |
-| [メディアサーバー](proposals/media-server.md) | 検討中 | Jellyfin、Plex、Emby のどれにするか。置き場所とメディアの置き場所 |
-| [テレビ（tv01）の置き場所](proposals/tv-placement.md) | 検討中 | 案 A（Trusted）、B（IoT に置き、テレビから端末への通信を個別に許可）。ミラーリングのポートを調べる |
-| [テレビを統合する](proposals/tv-integration.md) | 検討中 | やりたいことが、まだ決まっていない |
-| [uptime-kuma](proposals/uptime-kuma.md) | 見送り | 外形監視とステータスページ |
-| [Loki + Grafana Alloy](proposals/loki-alloy.md) | 見送り | 全ホストの journald と Docker のログの収集 |
-| [回線速度の定期測定（Speedtest）](proposals/speedtest.md) | 見送り | 回線の速度の定期測定 |
-| [Glances](proposals/glances.md) | 見送り | Homepage での VM ごとのバー表示 |
-| [Scanopy](proposals/scanopy.md) | 廃止 | ネットワークの探索とトポロジー図の自動作成 |
-| [AdGuard Home の exporter の他の候補](proposals/adguard-exporter-alternatives.md) | 見送り | 採用しなかった exporter と、再検討の条件 |
-| [Omada の exporter の他の候補](proposals/omada-exporter-alternatives.md) | 見送り | 採用しなかった exporter と、再検討の条件 |
-| [方針のない候補](proposals/minor-candidates.md) | 見送り | 理由や設計を詰めていない小さな候補（telegraf、Portainer、Packer など） |
-| [Debian（VM の OS）](proposals/debian-for-vms.md) | 見送り | VM の OS を Ubuntu から Debian に替える |
+| 文書 | 状態 | 優先度 | 内容 |
+| --- | --- | --- | --- |
+| [構成レビューの改善案](proposals/design-review-ideas.md) | 検討中 | 中 | 構成図のレビューから、取り入れられそうな改善案（通信許可マトリクス、管理アクセスの制限など） |
+| [syslog によるネットワーク機器のログ収集](proposals/syslog-collection.md) | 検討中 | 中 | ER605・SG2210P などのログを `vm-monitoring` に集める。案 A（rsyslog）、B-1（Alloy + Loki）、B-2（Fluent Bit + Loki） |
+| [Omada Cloud](proposals/omada-cloud.md) | 検討中 | 中 | クラウドアクセスを使い続けるか、無効にするか |
+| [Cloudflare Tunnel と Split-Horizon DNS](proposals/cloudflare-tunnel.md) | 見送り | — | 他の人と共有したいニーズが出るまで着手しない |
+| [vm-infra の役割を分ける](proposals/vm-infra-split.md) | 検討中 | 高 | DNS・リバースプロキシを LXC にし、Tailscale を分ける。Tailscale の ACL と exit node |
+| [Omada コントローラーを Proxmox の外に移す](proposals/omada-controller-off-proxmox.md) | 検討中 | 低 | 別のハードを買ったときに検討する |
+| [apply のあとに ubuntu がロックされないようにする](proposals/cloud-init-ubuntu-lock.md) | 検討中 | 中 | 案 A（cloud-init の設定）、B（`cicustom`）、C（今のまま） |
+| [取り直せないデータを VM の外へバックアップする](proposals/offsite-backup.md) | 検討中 | 高 | restic と S3。Omada のバックアップの保存先 |
+| [vm-omada のプロセス別のメモリ](proposals/omada-process-memory.md) | 検討中 | 低 | 案 A（cAdvisor）、B（process-exporter）、C（入れない） |
+| [回線の瞬断で UnboundProbeFailing を鳴らさない](proposals/unbound-alert-on-outage.md) | 見送り | — | 今は変えない。再検討の条件つき |
+| [実機と文書・構成図のずれを見つける](proposals/drift-detection.md) | 検討中 | 中 | 設定値と構成図の差分の検査。Omada の設定のコード化 |
+| [Authentik による SSO](proposals/authentik-sso.md) | 検討中 | 中 | ADR-0008（Authelia を見送り）の条件が変わったか、学習として試すか |
+| [サーバーへのアクセス手段（Teleport・Termix）](proposals/infra-access.md) | 検討中 | 中 | 案 A（Teleport）、B（Termix）、C（今のまま、または Tailscale SSH）。目的、置き場所、鍵の扱い |
+| [k3s のクラスタと GitOps](proposals/k3s-cluster.md) | 検討中 | 中 | 学習用クラスタと Argo CD |
+| [DNS を冗長化する](proposals/dns-redundancy.md) | 検討中 | 中 | 2 台目の AdGuard と、ADR-0024 の見直し |
+| [NAS](proposals/nas.md) | 検討中 | 高 | USB SSD の NAS（LXC の Samba）と、将来の TrueNAS 専用機 |
+| [IP カメラと Frigate](proposals/frigate.md) | 検討中 | 高 | 録画の方針、置き場所、物体検知、カメラへの通信の許可 |
+| [Home Assistant の機器の検出と VLAN](proposals/home-assistant-discovery.md) | 検討中 | 中 | 案 A（mDNS の中継）、B（Home Assistant を IoT か Trusted に置く） |
+| [UPS と自動シャットダウン](proposals/ups.md) | 検討中 | 低 | 機種、予算、繋ぐ機器、シャットダウンの仕組み（NUT など） |
+| [CO2 濃度の監視](proposals/co2-monitoring.md) | 検討中 | 低 | センサーの機種としきい値 |
+| [ネットワーク対応の三色灯でアラートを知らせる](proposals/signal-tower.md) | 検討中 | 低 | 案 A（警子ちゃん）、B（PATLITE の LAN 対応品）、C（USB 接続）、D（ESP32 で自作）。Alertmanager との連携、点灯のルール、置く VLAN |
+| [加湿器を遠隔・自動で動かす](proposals/remote-humidifier.md) | 検討中 | 低 | 案 A（スマートプラグ）、B（SwitchBot の赤外線）、C（Wi-Fi 対応の機種）。Home Assistant の自動化と湿度のアラート |
+| [ケーブルタグの規約](proposals/cable-tags.md) | 検討中 | 低 | タグに書く内容と書式、タグの種類、パッチパネルとの関係 |
+| [ケーブルの色の規約](proposals/cable-colors.md) | 検討中 | 低 | 案 A（今の色に役割を割り当てる）、B（色付きのブーツ・タグ）、C（買い替えのときにそろえる） |
+| [Cisco の IP 電話と自宅の内線](proposals/ip-phone.md) | 検討中 | 低 | MPP（3PCC）版の機種、Asterisk・FreePBX、Voice VLAN、PoE の予算 |
+| [メディアサーバー](proposals/media-server.md) | 検討中 | 中 | Jellyfin、Plex、Emby のどれにするか。置き場所とメディアの置き場所 |
+| [テレビ（tv01）の置き場所](proposals/tv-placement.md) | 検討中 | 高 | 案 A（Trusted）、B（IoT に置き、テレビから端末への通信を個別に許可）。ミラーリングのポートを調べる |
+| [テレビを統合する](proposals/tv-integration.md) | 検討中 | 低 | やりたいことが、まだ決まっていない |
+| [uptime-kuma](proposals/uptime-kuma.md) | 見送り | — | 外形監視とステータスページ |
+| [Loki + Grafana Alloy](proposals/loki-alloy.md) | 見送り | — | 全ホストの journald と Docker のログの収集 |
+| [回線速度の定期測定（Speedtest）](proposals/speedtest.md) | 見送り | — | 回線の速度の定期測定 |
+| [Glances](proposals/glances.md) | 見送り | — | Homepage での VM ごとのバー表示 |
+| [Scanopy](proposals/scanopy.md) | 廃止 | — | ネットワークの探索とトポロジー図の自動作成 |
+| [AdGuard Home の exporter の他の候補](proposals/adguard-exporter-alternatives.md) | 見送り | — | 採用しなかった exporter と、再検討の条件 |
+| [Omada の exporter の他の候補](proposals/omada-exporter-alternatives.md) | 見送り | — | 採用しなかった exporter と、再検討の条件 |
+| [方針のない候補](proposals/minor-candidates.md) | 見送り | — | 理由や設計を詰めていない小さな候補（telegraf、Portainer、Packer など） |
+| [Debian（VM の OS）](proposals/debian-for-vms.md) | 見送り | — | VM の OS を Ubuntu から Debian に替える |
 
 ## 過去の記録（archive）
 
