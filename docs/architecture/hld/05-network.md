@@ -89,7 +89,7 @@ Trusted は、WPA2 と WPA3 を兼ねる `Onda` の 1 つだけにする。Omada
 - **DMZ の VM は、Proxmox の同じブリッジに載せる場合、ホスト侵害のリスクが VLAN 分離だけでは消えない。** Proxmox の管理面を DMZ に出さず、仮想 NIC とブリッジの設定を確認する。DMZ の置き場所は、まず同じホストで検証し、将来は別の機器（小型 PC やラズパイなど）にする（検討中。[Omada・VLAN 化の構想](../../operations/roadmap/vision/omada-vlan.md)）。
 - **`vm-dev` は Lab、`vm-code` と `vm-apps` は Servers に置く。** 開発環境と一時的な検証用 VM は、常時稼働のサーバーと分け、Lab から他の VLAN へは入れないようにする。`vm-code` は常時稼働にしたいので Servers に置く。他の VM とは性質が違うので、`.30–.39` の「開発・作業用」の帯に置く（番号の整理のためで、隔離ではない。[ADR-0027](../../adr/0027-servers-octet-bands-and-emergency-dns.md)）。
 - **テレビは IoT に置く。** ベンダーのクラウドに繋がる機器であり、他の VLAN から隔離したい。ただし AirPlay・Cast の発見のために mDNS の中継が必要（次節）。
-- **Wi-Fi は、Omada の AP（EAP653、`ap01`）が、SSID ごとに VLAN を分けて出す**（2026-11-30〜。[ADR-0043](../../adr/0043-ap-on-p3-native-management.md)、[ADR-0045](../../adr/0045-ssid-onda-transition-and-no-iot-isolation.md)）。`Onda` は Trusted、`Onda-IoT` は IoT、`Onda-Guest` は Guests に入る。AP は SG2210P の p3（プロファイル `trunk-ap`）に繋ぎ、管理は Management（`10.77.10.4`）で行う。それまでの Buffalo（AP モード）は、VLAN に対応せず、1 つの SSID で Trusted に入るだけだったので、退役させて予備にした。
+- **Wi-Fi は、Omada の AP（EAP653、`ap01`）が、SSID ごとに VLAN を分けて出す**（2026-11-30〜。[ADR-0043](../../adr/0043-ap-on-p3-native-management.md)、[ADR-0045](../../adr/0045-ssid-onda-transition-and-no-iot-isolation.md)）。`Onda` は Trusted、`Onda-IoT` は IoT、`Onda-Guest` は Guests に入る。AP は SG2210P の p3（プロファイル `trunk-ap`）に繋ぎ、管理は Management（`10.77.10.4`）で行う。それまでの Buffalo（AP モード）は、VLAN に対応せず、1 つの SSID で Trusted に入るだけだったので、退役させて予備にした。無線は、AP が 1 台であることに合わせて、2.4GHz を 20MHz、5GHz を 80MHz（DFS を使わない W52）に固定し、メッシュやローミングなど複数の AP 向けの機能を切る（[ADR-0051](../../adr/0051-wifi-radio-for-single-ap.md)。値は [ap01 のパラメーターシート](../lld/network/omada/device-ap01.md#ワイヤレス)）。
 
 ## mDNS（AirPlay / Google Cast）
 
