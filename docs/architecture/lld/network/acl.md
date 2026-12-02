@@ -36,6 +36,7 @@
 | `170-lab-to-servers-dns` | `Lab → Servers : DNS(53) を vm-infra へのみ許可（個別の許可）` |
 | `171-iot-to-servers-dns` | `IoT → Servers : DNS(53) を vm-infra へのみ許可（個別の許可）` |
 | `172-guests-to-servers-dns` | `Guests → Servers : DNS(53) を vm-infra へのみ許可（個別の許可）` |
+| `173-iot-tv-to-trusted-udp` | `IoT → Trusted : tv01 から画面のミラーリングの宛先 4 台への UDP を、ポートを問わず許可（個別の許可）（ADR-0053）` |
 | `910-deny-from-mgmt` | `Management → 他 VLAN : 拒否（末尾。Management から他の VLAN への許可は無い）（通信ポリシー）` |
 | `920-deny-from-servers` | `Servers → 他 VLAN : 拒否（末尾）（通信ポリシー）` |
 | `930-deny-from-trusted` | `Trusted → 他 VLAN : 拒否（末尾）（通信ポリシー）` |

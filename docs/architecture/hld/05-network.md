@@ -122,7 +122,7 @@ AirPlay も Google Cast も、機器の発見に mDNS を使う。mDNS の呼び
 | **Servers** | 下記「Servers → Management」 | 許可 | 拒否 | 下記「Servers → Lab」 | 下記「Servers → IoT」 | 拒否 | ログ取得のポートのみ（`vm-monitoring` から） | 許可 |
 | **Trusted** | 下記「Trusted → Management」 | 許可（ポートは UFW で絞る） | 許可 | 許可（ポートは UFW で絞る） | 許可 | 拒否 | Web(80/443)、SSH(22) | 許可 |
 | **Lab** | 拒否 | DNS(53) を `vm-infra` へのみ | 拒否 | 許可 | 拒否 | 拒否 | 拒否 | 許可 |
-| **IoT** | 拒否 | DNS(53) を `vm-infra` へのみ | 拒否（例外は mDNS の節の、`tv01` から 4 台への UDP） | 拒否 | 許可 | 拒否 | 拒否 | 許可 |
+| **IoT** | 拒否 | DNS(53) を `vm-infra` へのみ | 下記「IoT → Trusted」 | 拒否 | 許可 | 拒否 | 拒否 | 許可 |
 | **Guests** | 拒否 | DNS(53) を `vm-infra` へのみ | 拒否 | 拒否 | 拒否 | 許可（端末間は隔離） | 拒否 | 許可 |
 | **DMZ** | 拒否 | 拒否（DNS は検討中） | 拒否 | 拒否 | 拒否 | 拒否 | 許可 | ハニーポットは拒否。Web サーバーと `cloudflared` は必要な宛先・ポートだけ許可 |
 
@@ -150,6 +150,7 @@ AirPlay も Google Cast も、機器の発見に mDNS を使う。mDNS の呼び
   - `vm-infra` → Lab の SSH(22)、mosh(UDP 60000–61000)、Web(80/443)。外出先から Tailscale 経由で `vm-dev` に入る通信は、subnet router（`vm-infra`）が送信元になって Lab に届くため、この許可が要る。
   - `vm-monitoring`（Prometheus）→ Lab の `:9100`（node_exporter）。
   - Lab からサーバーへの取得は許可しない（DNS を除く）。Lab の VM が Servers の何かを必要とするときは、その都度、宛先とポートを限って追加する。
+- **IoT → Trusted**: `tv01`（`10.77.50.51`）から、画面のミラーリングの宛先 4 台（`dock01`、`canales-iphone-14`、`canales-ipad-a16`、Mac の Wi-Fi 側。`10.77.30.51`〜`.54`）への UDP を、ポートを問わず許可する（ルール `173-iot-tv-to-trusted-udp`。理由は [ADR-0053](../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md) と、上の「mDNS」の節）。TCP は Trusted から始まるので、許可は要らない。ほかの IoT の機器から Trusted への通信は、拒否する。
 - **Servers → IoT**: 今は、許可するものがない（IoT に置く機器が決まったら、その都度、宛先とポートを限って追加する）。IoT からサーバーへの取得は許可しない。
 - **Management 以外の全 VLAN → `vm-infra:53`**: Management 以外の VLAN は、DNS を AdGuard に向ける。DHCP が配る DNS サーバーは `10.77.20.10`。Management は、緊急用プールもホストの設定もルーターの `10.77.10.1` を使うので、`vm-infra:53` を許可しない（[ADR-0027](../../adr/0027-servers-octet-bands-and-emergency-dns.md)）。
 - **インターネット → DMZ**: Tunnel（`cloudflared`）の外向き接続で届く通信が基本。ポート転送で受ける場合は、公開するポートだけ許可する（[DMZ と外部公開](../../operations/roadmap/vision/dmz.md)）。
