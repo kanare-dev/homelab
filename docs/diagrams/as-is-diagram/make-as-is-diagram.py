@@ -39,7 +39,7 @@ FONTS = HERE.parent / "fonts"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 ZW = 400                  # IoT と Guests の枠の幅（to-be と同じ。Trusted の枠は 2 つと間隔 20 を合わせた幅）
 DW = 2 * (ZW - 275)       # 枠の幅を 275 から広げたぶん、図の右側（LAN の枠、凡例、ロゴ）を右へずらす量
-W, H = 1730 + DW, 1850
+W, H = 1730 + DW, 1910
 SX = 20 + (1690 + DW) // 2   # LAN の枠の中心（x）。Internet・ルーター・スイッチをここにそろえる
 S = SX - 880                 # もとの中心（880）からのずれ
 
@@ -276,7 +276,7 @@ def layout():
     text("WAN (DHCP)", 750 + S, 128, 120, 24, align="right", cls="el")
 
     # LAN 全体の枠 ---------------------------------------------------------------------
-    frame(20, 190, 1690 + DW, 1540, "lan", to=back)  # 中の枠との余白は、左・右・下とも 20。vm-monitoring が伸びたら、ここと H とロゴの y を伸ばす
+    frame(20, 190, 1690 + DW, 1600, "lan", to=back)  # 中の枠との余白は、左・右・下とも 20。vm-monitoring が伸びたら、ここと H とロゴの y を伸ばす
     frame(40, 200, 200, 40, "lanlabel", to=back)
     text("<b>LAN</b><br>10.77.0.0/16", 40, 200, 200, 40, align="center")
 
@@ -372,9 +372,9 @@ def layout():
     # AP の下に、SSID と同じ Wi-Fi のアイコンを下向きに置き、電波を出していることを表す（SSID へは線を引かない）
     icon(None, ax - 16, ay + 64, 32, 32, svg=mono_pair(wifi_svg), rotation=180)
     text(f"<b>TP-Link Omada EAP653</b><br>{name_ip('ap01', '10.77.10.4')} (VLAN10)<br>"
-         "SSIDs: Onda (VLAN30), Onda-IoT (VLAN50)<br>Onda-Guest (VLAN60)", ax + 45, ay - 2, 330, 90)
+         "SSIDs: Onda (VLAN30), Onda-IoT (VLAN50)<br>Onda-IoT-5G (VLAN50), Onda-Guest (VLAN60)", ax + 45, ay - 2, 330, 90)
 
-    TH = 540                                            # Trusted の枠の高さ（Onda の下に 5 台。テレビを仮に置いている）
+    TH = 410                                            # Trusted の枠の高さ（Onda の下に 4 台）
     zone(30, tx, ty, 2 * ZW + 20, TH)
     dx, wx = tx + 40, tx + ZW + 50                         # ディスプレイと Wi-Fi（SSID）のアイコンの中心（x）
     edge([(910 + S, 460), (910 + S, 580), (dx, 580), (dx, ty + 57)], color="var(--l30)")  # p4: access VLAN30（VLAN の色）
@@ -409,14 +409,12 @@ def layout():
         ("iphone.png", f"<i>canales-iphone-14</i><br>{ip('DHCP reserved')}<br>Apple iPhone 14", False, None),
         ("ipad.png", f"<i>canales-ipad-a16</i><br>{ip('DHCP reserved')}<br>Apple iPad (A16)", False, None),
         # Mac と仕事用の PC は、ドックの有線とは別に、Wi-Fi でも繋ぐ（Omada では別のクライアント。ADR-0046）
-        ("macbook.png", f"<i>canales-macbook-pro-m5</i><br>{ip('DHCP')}<br>Apple MacBook Pro (M5)", False, None),
+        ("macbook.png", f"<i>canales-macbook-pro-m5</i><br>{ip('DHCP reserved')}<br>Apple MacBook Pro (M5)", False, None),
         ("windows-laptop.png", f"<i>worklaptop01</i><br>{ip('DHCP')}<br>Windows laptop<br>Corporate VPN", False, None),
-        # テレビは、IoT では画面のミラーリングが映らないので、置き場所を決めるまで仮に Trusted に置く（#121）
-        ("tv.png", f"<i>tv01</i><br>{ip('DHCP')}<br>Sony BRAVIA KJ-43X81L<br>Temporarily on Trusted (#121)", False, None),
-    ], ZW - 40, gap=80)
+    ], ZW - 40, gap=70)
 
     iy = ty + TH + 20
-    zone(50, tx, iy, ZW, 410)
+    zone(50, tx, iy, ZW, 600)
     text("<b>VLAN50 IoT</b>", tx + 10, iy + 5, 240, 30)
     ssid(tx + 30, iy + 45, "Onda-IoT", ["WPA2, 2.4 GHz only", "No client isolation"], [
         ("switchbot-hub-2.png", f"<i>hub01</i><br>{ip('DHCP')}<br>SwitchBot Hub 2", False, None),
@@ -424,15 +422,19 @@ def layout():
         ("tapo-c200.png", f"<i>cam01</i><br>{ip('DHCP reserved')}<br>TP-Link Tapo C200", False, None),
         ("kindle.png", f"<i>ereader01</i><br>{ip('DHCP')}<br>Amazon Kindle Paperwhite SE (12th gen)", False, None),
     ], ZW - 30, gap=72)
+    # テレビは、5GHz だけの SSID に繋ぐ（ADR-0053）
+    ssid(tx + 30, iy + 430, "Onda-IoT-5G", ["5 GHz only (for TV)"], [
+        ("tv.png", f"<i>tv01</i><br>{ip('DHCP reserved')}<br>Sony BRAVIA KJ-43X81L", False, None),
+    ], ZW - 30, gap=72)
     gx2 = tx + ZW + 20                                  # Guests の枠の左端
-    zone(60, gx2, iy, ZW, 410)
+    zone(60, gx2, iy, ZW, 600)
     text("<b>VLAN60 Guests</b>", gx2 + 10, iy + 5, 240, 30)
     ssid(gx2 + 30, iy + 45, "Onda-Guest", ["WPA2, 2.4/5 GHz", "Client isolation: to be tested"],
          [(None, f"Guest devices<br>{ip('DHCP')}", False, mono_pair(phone_svg))], ZW - 30)
-    text("No access to the LAN (ACL)", gx2 + 10, iy + 375, ZW - 20, 30)
+    text("No access to the LAN (ACL)", gx2 + 10, iy + 565, ZW - 20, 30)
 
     # 右下: homelab の横長のロゴ（LAN の枠の中の空き。421 × 124）
-    icon((str(LOGO / "logo-stack-light.svg"), str(LOGO / "logo-stack-dark.svg")), 1380 + DW, 1622, 300, 88)
+    icon((str(LOGO / "logo-stack-light.svg"), str(LOGO / "logo-stack-dark.svg")), 1380 + DW, 1682, 300, 88)
 
 
 mono_pair_dark = dark_pair
