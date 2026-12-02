@@ -37,7 +37,7 @@ FONTS = HERE.parent / "fonts"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 ZW = 400                  # IoT と Guests の枠の幅（2 つは同じ幅。Trusted の枠は 2 つと間隔 20 を合わせた幅）
 DW = 2 * (ZW - 275)       # 枠の幅を 275 から広げたぶん、図の右側（LAN の枠、凡例、ロゴ）を右へずらす量
-W, H = 1730 + DW, 1810
+W, H = 1730 + DW, 1930
 
 # VLAN ごとの色（塗り, 線）。信頼度の高い VLAN10 から低い VLAN70 へ、色相環を紫→赤と一方向にたどる
 # （寒色は信頼できる側、暖色は信頼できない側）。明るさと彩度はそろえる。
@@ -272,7 +272,7 @@ def layout():
     text("WAN (DHCP)", 750, 128, 120, 24, align="right", cls="el")
 
     # LAN 全体の枠 ---------------------------------------------------------------------
-    frame(20, 170, 1690 + DW, 1520, "lan", to=back)  # 中の枠との余白は、左・右・下とも 20。vm-monitoring が伸びたら、ここと H とロゴの y を伸ばす
+    frame(20, 170, 1690 + DW, 1640, "lan", to=back)  # 中の枠との余白は、左・右・下とも 20。vm-monitoring が伸びたら、ここと H とロゴの y を伸ばす
     frame(40, 180, 200, 40, "lanlabel", to=back)
     text("<b>LAN<br>10.77.0.0/16</b>", 40, 180, 200, 40, align="center")
 
@@ -368,7 +368,7 @@ def layout():
     # AP の下に、SSID と同じ Wi-Fi のアイコンを下向きに置き、電波を出していることを表す（SSID へは線を引かない）
     icon(None, ax - 16, ay + 64, 32, 32, svg=mono_pair(wifi_svg), rotation=180)
     text(f"<b>TP-Link Omada EAP653</b><br>{name_ip('ap01', '10.77.10.4')} (VLAN10)<br>"
-         "SSIDs: Onda (VLAN30), Onda-IoT (VLAN50)<br>Onda-Guest (VLAN60)", ax + 45, ay - 2, 330, 90)
+         "SSIDs: Onda (VLAN30), Onda-IoT (VLAN50)<br>Onda-IoT-5G (VLAN50), Onda-Guest (VLAN60)", ax + 45, ay - 2, 330, 90)
 
     TH = 410                                            # Trusted の枠の高さ（Onda の下に 4 台）
     zone(30, tx, ty, 2 * ZW + 20, TH)
@@ -410,24 +410,27 @@ def layout():
     ], ZW - 40, gap=70)
 
     iy = ty + TH + 20
-    zone(50, tx, iy, ZW, 500)
+    zone(50, tx, iy, ZW, 620)
     text("<b>VLAN50 IoT</b>", tx + 10, iy + 5, 240, 30)
     ssid(tx + 30, iy + 45, "Onda-IoT", ["WPA2, 2.4 GHz only", "No client isolation"], [
-        ("tv.png", f"<i>tv01</i><br>{ip('DHCP reserved')}<br>Sony BRAVIA KJ-43X81L", False, None),
         ("switchbot-hub-2.png", f"<i>hub01</i><br>{ip('DHCP')}<br>SwitchBot Hub 2", False, None),
         ("echo-dot.png", f"<i>speaker01</i><br>{ip('DHCP')}<br>Amazon Echo Dot (5th gen)", False, None),
         ("tapo-c200.png", f"<i>cam01</i><br>{ip('DHCP reserved')}<br>TP-Link Tapo C200<br>RTSP {ip(':554')}", False, None),
         ("kindle.png", f"<i>ereader01</i><br>{ip('DHCP')}<br>Amazon Kindle Paperwhite SE (12th gen)", False, None),
     ], ZW - 30, gap=72)
+    # テレビは、5GHz だけの SSID に繋ぐ（ADR-0053）
+    ssid(tx + 30, iy + 450, "Onda-IoT-5G", ["5 GHz only (for TV)"], [
+        ("tv.png", f"<i>tv01</i><br>{ip('DHCP reserved')}<br>Sony BRAVIA KJ-43X81L", False, None),
+    ], ZW - 30, gap=72)
     gx2 = tx + ZW + 20                                  # Guests の枠の左端
-    zone(60, gx2, iy, ZW, 500)
+    zone(60, gx2, iy, ZW, 620)
     text("<b>VLAN60 Guests</b>", gx2 + 10, iy + 5, 240, 30)
     ssid(gx2 + 30, iy + 45, "Onda-Guest", ["WPA2, 2.4/5 GHz", "Client isolation: to be tested"],
          [(None, f"Guest devices<br>{ip('DHCP')}", False, mono_pair(phone_svg))], ZW - 30)
-    text("No access to the LAN (ACL)", gx2 + 10, iy + 465, ZW - 20, 30)
+    text("No access to the LAN (ACL)", gx2 + 10, iy + 585, ZW - 20, 30)
 
     # 右下: homelab の横長のロゴ（LAN の枠の中の空き。421 × 124）
-    icon((str(LOGO / "logo-stack-light.svg"), str(LOGO / "logo-stack-dark.svg")), 1380 + DW, 1582, 300, 88)
+    icon((str(LOGO / "logo-stack-light.svg"), str(LOGO / "logo-stack-dark.svg")), 1380 + DW, 1702, 300, 88)
 
 
 mono_pair_dark = dark_pair
