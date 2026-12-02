@@ -239,7 +239,7 @@ def layout():
     DX[0] = 0
 
     # 外部サービス（左上） --------------------------------------------------------------
-    frame(20, 20, 500, 210, "ext")
+    frame(20, 20, 500, 222, "ext")  # 高さは、右の凡例（222）にそろえる
     text("<b>External Services</b>", 40, 30, 300, 30)
     services = [
         ("external/healthchecks.svg", "Healthchecks.io"), ("external/slack.svg", "Slack"), ("external/cloudflare.svg", "Cloudflare"),
