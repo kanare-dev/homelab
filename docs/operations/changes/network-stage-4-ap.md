@@ -182,7 +182,7 @@ Trusted の常用機 3 台（`dock01`、`canales-iphone-14`、`canales-ipad-a16`
 
 - **IoT の機器も、同じ日に移った**: 手順書では、IoT への移動を別の日にする予定だった。運用者が当日に移したので、予定していた mDNS の中継（`mdns-trusted-iot`）も、この日に有効にした。Bonjour サービスに Google Cast を足した（運用者が決めた）。
 - **テレビの AirPlay は、テレビの設定を入れ直すまで見えなかった**: 中継を有効にすると、Google Cast はすぐに Trusted から見えたが、AirPlay（`_airplay._tcp`）は見えなかった。テレビの AirPlay の設定を一度オフにしてオンにすると見えた。テレビが、IoT に移ったあとに AirPlay の案内を出し直していなかった。
-- **IoT からは、画面のミラーリングが映らない**: AirPlay で YouTube は映るが、画面のミラーリングは「接続済み」と出て映らない。テレビを `Onda` に繋ぐと映った。ミラーリングには IoT → Trusted の通信が要り、ACL が拒否している。テレビは、置き場所を決めるまで仮に `Onda` に置く（[#121](https://github.com/kanare-dev/homelab/issues/121)）。
+- **IoT からは、画面のミラーリングが映らない**: AirPlay で YouTube は映るが、画面のミラーリングは「接続済み」と出て映らない。テレビを `Onda` に繋ぐと映った。ミラーリングには IoT → Trusted の通信が要り、ACL が拒否している。テレビは、仮に `Onda` に置き、2026-12-02 に、IoT に置いて許可を足すと決めた（[ADR-0053](../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)）。
 - **テレビは 5GHz に対応している見込み**: Claude は当日、「テレビは有線なので `Onda-IoT` が 2.4GHz だけでも影響しない」と説明したが、誤りだった。テレビは無線で、仕様では 5GHz に対応する（[#121](https://github.com/kanare-dev/homelab/issues/121)）。
 - **Apple の端末の名前が変わった**: iPhone・iPad・Mac の Wi-Fi 側が、一覧で「iPhone」「iPad」「Mac」と表示された。手順 6 で Omada のクライアント名を付けて直した。
 - **DHCP 予約の画面の場所**: 手順書では「クライアントを管理」から入れる見込みだった。実際は、クライアントの詳細の「設定」タブにある「固定IPアドレスを使用」で付ける。ネットワークを選ぶと、サーバーデバイスに `rtr01` が自動で入る。画面に「DHCPプール範囲: 10.77.30.1 - 10.77.30.254」と出るが、実際のプールは `.100`〜`.199`（書き出しの `ipaddrStart`／`ipaddrEnd`）のままだった。
