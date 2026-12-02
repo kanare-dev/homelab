@@ -104,6 +104,56 @@
       "serverType": "gateway",
       "showingType": "IPC",
       "type": 1
+    },
+    {
+      "abnormal": 0,
+      "clientName": "tv01",
+      "existOptions": [],
+      "exportToIpMacBinding": true,
+      "featureDescription": [
+        {
+          "changeable": true,
+          "feature": "dhcpReservation_options",
+          "featureState": 2
+        }
+      ],
+      "id": "6b0fe553bf14f25faf06a3b6",
+      "ip": "10.77.50.51",
+      "mac": "<mac>",
+      "name": "tv01",
+      "netId": "6aedd17b54553e13832c984b (IoT)",
+      "netName": "IoT",
+      "options": [],
+      "serverMac": "rtr01",
+      "serverName": "rtr01",
+      "serverType": "gateway",
+      "showingType": "Television",
+      "type": 1
+    },
+    {
+      "abnormal": 0,
+      "clientName": "canales-macbook-pro-m5",
+      "existOptions": [],
+      "exportToIpMacBinding": true,
+      "featureDescription": [
+        {
+          "changeable": true,
+          "feature": "dhcpReservation_options",
+          "featureState": 2
+        }
+      ],
+      "id": "6b0fe553bf14f25faf06a3b7",
+      "ip": "10.77.30.54",
+      "mac": "<mac>",
+      "name": "canales-macbook-pro-m5",
+      "netId": "6aedd12454553e13832c9822 (Trusted)",
+      "netName": "Trusted",
+      "options": [],
+      "serverMac": "rtr01",
+      "serverName": "rtr01",
+      "serverType": "gateway",
+      "showingType": "Laptop",
+      "type": 1
     }
   ],
   "gateway-qos-class-rules": [],
