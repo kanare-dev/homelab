@@ -83,11 +83,12 @@ VM の IP は Terraform（`terraform.tfvars`）で固定する。VMID の規則�
 | ドック（`dock01`、Dell U2725QE に内蔵） | — | — | `10.77.30.51` | 30 | DHCP 予約（`.50–.99`）で固定（2026-11-30〜）。有線。挿した PC（MacBook、仕事用の Windows）が、この IP を使う。予約を付けたら A レコードも足す（[ADR-0036](../../../adr/0036-a-record-for-every-fixed-ip-host.md)、[ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)） |
 | iPhone（`canales-iphone-14`） | — | — | `10.77.30.52` | 30 | DHCP 予約（`.50–.99`）で固定（2026-11-30〜）。無線。Wi-Fi のプライベートアドレスを「固定」にしているので、予約が MAC アドレスに合い続ける（ネットワークを削除すると変わる）。予約を付けたら A レコードも足す（[ADR-0036](../../../adr/0036-a-record-for-every-fixed-ip-host.md)） |
 | iPad（`canales-ipad-a16`） | — | — | `10.77.30.53` | 30 | DHCP 予約（`.50–.99`）で固定（2026-11-30〜）。iPhone と同じ |
-| テレビ（`tv01`、Sony BRAVIA KJ-43X81L） | — | — | `10.77.50.x` | 50 | DHCP 予約（`.50–.99`）で固定。無線。名前は [ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)。予約と A レコードは、IoT に移したあとに足す（未適用）。**2026-11-30 から、仮に `Onda`（Trusted）に繋いでいる**（IoT では画面のミラーリングが映らないため。置き場所は [#121](https://github.com/kanare-dev/homelab/issues/121) で決める） |
+| Mac の Wi-Fi 側（`canales-macbook-pro-m5`） | — | — | `10.77.30.54` | 30 | DHCP 予約（`.50–.99`）で固定（未適用）。無線（`Onda`）。テレビのミラーリングの宛先に使うので、予約する（[ADR-0053](../../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)）。ドック経由の有線は `dock01` の IP を使う。予約を付けたら A レコードも足す |
+| テレビ（`tv01`、Sony BRAVIA KJ-43X81L） | — | — | `10.77.50.51` | 50 | DHCP 予約（`.50–.99`）で固定（未適用）。無線（`Onda-IoT-5G`。未適用）。名前は [ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)。画面のミラーリングのために、ここから Trusted の 4 台への UDP を許可する（未適用。[ADR-0053](../../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)）。予約を付けたら A レコードも足す（[ADR-0036](../../../adr/0036-a-record-for-every-fixed-ip-host.md)）。**2026-11-30 から、仮に `Onda`（Trusted）に繋いでいる**（IoT では、許可を足すまでミラーリングが映らないため） |
 | カメラ（`cam01`、TP-Link Tapo C200） | — | — | `10.77.50.50` | 50 | DHCP 予約（`.50–.99`）で固定（2026-11-30〜）。帯の先頭を使う。無線。Frigate が RTSP で読む。名前は [ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)。予約と A レコードは [#124](https://github.com/kanare-dev/homelab/issues/124) で足した |
 | `ubuntu-cloud` | 9000 | 9000 | — | — | VM のテンプレート。IP なし |
 
-スマホなどの日常端末は、DHCP で受け取る（Trusted。常用機は予約）。有線の PC は、ドック（`dock01`）の IP を使う。Mac（`canales-macbook-pro-m5`）と仕事用の PC（`worklaptop01`）は、Wi-Fi で繋いだときは別のクライアントになり、DHCP で受け取る（予約しない。[ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)）。
+スマホなどの日常端末は、DHCP で受け取る（Trusted。常用機は予約）。有線の PC は、ドック（`dock01`）の IP を使う。Mac（`canales-macbook-pro-m5`）と仕事用の PC（`worklaptop01`）は、Wi-Fi で繋いだときは別のクライアントになり、DHCP で受け取る（予約しない。ただし、Mac の Wi-Fi 側は、テレビのミラーリングの宛先にするため、予約する予定である。[ADR-0053](../../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)。[ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)）。
 
 ## FQDN の宛先
 
@@ -119,6 +120,7 @@ VM の IP は Terraform（`terraform.tfvars`）で固定する。VMID の規則�
 | `vm-dev.lab.kanare.dev` | `vm-dev` への直接アクセス | `10.77.40.10`（手動起動。止まっている間は繋がらない） |
 | `dock01.lab.kanare.dev`、`canales-iphone-14.lab.kanare.dev`、`canales-ipad-a16.lab.kanare.dev` | Trusted の常用機（DHCP 予約） | `10.77.30.51`〜`.53` |
 | `cam01.lab.kanare.dev` | カメラ（IoT。DHCP 予約） | `10.77.50.50` |
+| `tv01.lab.kanare.dev`、`canales-macbook-pro-m5.lab.kanare.dev` | テレビ（IoT）と Mac の Wi-Fi 側（Trusted）。DHCP 予約（未適用。予約と一緒に足す） | `10.77.50.51`、`10.77.30.54` |
 
 固定 IP を持つホストには、すべてホスト名の A レコードを付ける（[ADR-0036](../../../adr/0036-a-record-for-every-fixed-ip-host.md)）。監視と緊急時の手順は、DNS が止まっても使えるように、IP で書く。
 

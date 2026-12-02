@@ -2,9 +2,9 @@
 
 [ロードマップ](../README.md)の提案である。
 
-**状態:** 検討中
+**状態:** 採用（2026-12-02。案 B と B-2。[ADR-0053](../../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)）。この文書は、検討の経緯として `archive/` に残している。
 
-テレビ（`tv01`、Sony BRAVIA KJ-43X81L）を、どの VLAN と Wi-Fi に置くかを決める。設計では IoT に置くことにしている（[第5章 ネットワーク](../../../architecture/hld/05-network.md#配置の方針)）。しかし、段階 4（[#102](https://github.com/kanare-dev/homelab/issues/102)）で `Onda-IoT` に繋ぐと、画面のミラーリングが映らなかった。そのため、2026-11-30 から、決めるまでの間、仮に `Onda`（Trusted）に置いている。
+テレビ（`tv01`、Sony BRAVIA KJ-43X81L）を、どの VLAN と Wi-Fi に置くかを決める。設計では IoT に置くことにしている（[第5章 ネットワーク](../../../architecture/hld/05-network.md#配置の方針)）。しかし、段階 4（[#102](https://github.com/kanare-dev/homelab/issues/102)）で `Onda-IoT` に繋ぐと、画面のミラーリングが映らなかった。そのため、2026-11-30 から、決めるまでの間、仮に `Onda`（Trusted）に置いていた。
 
 ## 分かっていること
 
@@ -103,6 +103,6 @@ Claude は案 B を勧めた。案 A では、テレビが Trusted の通信先�
 
 最後は、ミラーリングをどのくらい使うかと、AirPlay を入れ直す手間を許せるかで決める。ミラーリングを毎日のように使うなら、手間の少ない案 A も十分ありうる。試す間に気づいたこと（AirPlay が見えなくなった日時、動画が詰まった場面）は、この節に書き足す。
 
-どちらでも、採用したら、第5章と ADR に移し、`tv01` の DHCP 予約と A レコードを付ける（IoT なら `.50–.99`、Trusted なら Trusted の予約の帯）。テレビの使い方の話（Home Assistant からの操作など）は、[テレビを統合する](tv-integration.md)で扱う。
+どちらでも、採用したら、第5章と ADR に移し、`tv01` の DHCP 予約と A レコードを付ける（IoT なら `.50–.99`、Trusted なら Trusted の予約の帯）。テレビの使い方の話（Home Assistant からの操作など）は、[テレビを統合する](../proposals/tv-integration.md)で扱う。
 
 元の Issue: [#121](https://github.com/kanare-dev/homelab/issues/121)（提案に移して閉じた）

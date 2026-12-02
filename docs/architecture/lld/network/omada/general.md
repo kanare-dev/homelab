@@ -95,4 +95,4 @@ API の呼び方を確かめていないので、書き出していない。値�
 | クライアントネットワーク VLAN | 30（Trusted） | 操作する端末の側 |
 
 - **確かめた結果（2026-11-30）**: Mac（Trusted）から `dns-sd -B` で見ると、テレビ（IoT）の Google Cast（`_googlecast._tcp`）は、有効にした直後から見えた。AirPlay（`_airplay._tcp`）は、テレビの AirPlay の設定を一度オフにしてオンにするまで見えなかった（テレビが、IoT に移ったあとに案内を出し直していなかった）。中継の定義は正しかった。
-- **画面のミラーリングは、IoT からは映らない**: AirPlay で YouTube は映るが、画面のミラーリングは「接続済み」と出て映らない。テレビを `Onda`（Trusted）に繋ぐと映った。ミラーリングには IoT → Trusted の通信が要り、ゲートウェイの ACL が拒否している（[第5章 ネットワーク](../../../hld/05-network.md)の注記どおり）。テレビの置き場所は [#121](https://github.com/kanare-dev/homelab/issues/121) で決める。
+- **画面のミラーリングは、IoT からは映らない**: AirPlay で YouTube は映るが、画面のミラーリングは「接続済み」と出て映らない。テレビを `Onda`（Trusted）に繋ぐと映った。ミラーリングには IoT → Trusted の通信が要り、ゲートウェイの ACL が拒否している（[第5章 ネットワーク](../../../hld/05-network.md)の注記どおり）。このため、テレビは IoT に置いたまま、`tv01` から 4 台への UDP を許可することにした（[ADR-0053](../../../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)。ACL は未適用）。

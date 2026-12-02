@@ -128,7 +128,6 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [ケーブルの色の規約](proposals/cable-colors.md) | 検討中 | 低 | 案 A（今の色に役割を割り当てる）、B（色付きのブーツ・タグ）、C（買い替えのときにそろえる） |
 | [Cisco の IP 電話と自宅の内線](proposals/ip-phone.md) | 検討中 | 低 | MPP（3PCC）版の機種、Asterisk・FreePBX、Voice VLAN、PoE の予算 |
 | [メディアサーバー](proposals/media-server.md) | 検討中 | 中 | Jellyfin、Plex、Emby のどれにするか。置き場所とメディアの置き場所 |
-| [テレビ（tv01）の置き場所](proposals/tv-placement.md) | 検討中 | 高 | 案 A（Trusted）、B（IoT に置き、テレビから端末への通信を個別に許可）。ミラーリングのポートを調べる |
 | [テレビを統合する](proposals/tv-integration.md) | 検討中 | 低 | やりたいことが、まだ決まっていない |
 | [ゲスト Wi-Fi のキャプティブポータルと QR コード](proposals/guest-wifi-portal.md) | 検討中 | 高 | 案 A（PSK と QR コードだけ）、B（PSK と認証なしのポータル）、C（オープンとパスワード・バウチャー）。QR コードを公開しない作り方 |
 | [Wi-Fi のヒートマップ](proposals/wifi-heatmap.md) | 検討中 | 高 | 案 A（Omada のマップで予測）、B（NetSpot などで実測）、C（両方）。間取りの画像の置き場所 |
@@ -150,5 +149,6 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [ER605・SG2210P の移行計画](archive/er605-sg2210p-migration-plan.md) | Omada・VLAN 化の段階 1〜3 の具体的な計画と記録 |
 | [to-be の IP 割り当てと DHCP の見直し](archive/ip-address-and-dhcp-review.md) | 採用済み（[ADR-0025](../../adr/0025-address-octets-by-role.md)〜[ADR-0027](../../adr/0027-servers-octet-bands-and-emergency-dns.md)）。検討の経緯と選択肢 |
 | [管理系の VLAN10 化（段階 3b）](archive/management-vlan10.md) | 実施済み（2026-11-19。[ADR-0028](../../adr/0028-defer-management-vlan10.md)、[ADR-0031](../../adr/0031-stage3b-devices-before-controller.md)、[ADR-0032](../../adr/0032-merge-default-network-into-management-vlan10.md)）。前提、試験と本番の記録 |
+| [テレビ（tv01）の置き場所](archive/tv-placement.md) | 採用（2026-12-02。案 B と B-2。[ADR-0053](../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)）。ミラーリングの通信を調べた経緯 |
 | [スイッチのポートプロファイル](archive/switch-port-profiles.md) | 採用（[ADR-0050](../../adr/0050-switch-ports-by-role-profiles.md)）。検討の経緯と、画面で確かめたこと |
 | [ホストの名前と DNS のレコード](archive/host-names-and-dns-records.md) | 採用・適用済み（[ADR-0035](../../adr/0035-network-device-names-by-role.md)、[ADR-0036](../../adr/0036-a-record-for-every-fixed-ip-host.md)）。検討の経緯 |
