@@ -49,7 +49,7 @@
 | `960-deny-from-guests` | 拒否 | すべて | ネットワーク Guests | !ネットワーク Guests |
 | `970-deny-from-dmz` | 拒否 | すべて | ネットワーク DMZ | !ネットワーク DMZ |
 
-- `173-iot-tv-to-trusted-udp` は、2026-12-02 に画面で、宛先に「IP グループ」を選べることを確かめて書いた（保存はしていない。[ADR-0053](../../../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)）。ポートを問わない UDP なので、宛先は IP-Port グループではなく IP グループにする。`950-deny-from-iot` より上に置く。`make acl-check` は、Trusted の Mac と各ホストから流すので、IoT の `tv01` からの通信は流せない。この許可は、実際のミラーリング（[#142](https://github.com/kanare-dev/homelab/issues/142)）で確かめる。
+- `173-iot-tv-to-trusted-udp` は、2026-12-02 に作った。画面で、宛先に「IP グループ」を選べることを確かめて書いた（[ADR-0053](../../../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)）。ポートを問わない UDP なので、宛先は IP-Port グループではなく IP グループにする。`172` の直後（インデックス 15）に置いた。`950-deny-from-iot` より上でなければ効かない。作ったときは末尾（22 番目）に入り、ドラッグで移した。それに伴って、`910` 以降のインデックスが 1 つずつ後ろにずれた（書き出しの差分で確認）。`make acl-check` は、Trusted の Mac と各ホストから流すので、IoT の `tv01` からの通信は流せない。この許可は、実際のミラーリング（[#142](https://github.com/kanare-dev/homelab/issues/142)）で確かめる。
 - すべてのルールで、ログは無効にしている。ログを使うには、サイトのリモートログ（syslog の送り先）が要る。末尾の拒否（`9xx`）だけログを有効にする案は、[syslog 収集の提案](../../../../operations/roadmap/proposals/syslog-collection.md) で検討中である。
 - 戻りの通信（確立済み）は、ルールが無くても通る（2026-11-27 に確認。拒否を有効にした VLAN へ、許可した向きから SSH で入れた）。
 - Trusted → DMZ（Web・SSH）、Servers → DMZ（ログの取得）、Management → DMZ（管理用ポート）は、DMZ に何も置いていないので、作らない（今は末尾の拒否に当たる）。DMZ に機器を置くときに足す。

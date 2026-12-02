@@ -41,6 +41,47 @@
       "type": 3
     },
     {
+      "count": 4,
+      "groupId": "6b0fe970bf14f25faf06a539 (grp-tv-mirror-targets)",
+      "ipList": [
+        {
+          "description": "",
+          "ip": "10.77.30.51",
+          "mask": 32
+        },
+        {
+          "description": "",
+          "ip": "10.77.30.52",
+          "mask": 32
+        },
+        {
+          "description": "",
+          "ip": "10.77.30.53",
+          "mask": 32
+        },
+        {
+          "description": "",
+          "ip": "10.77.30.54",
+          "mask": 32
+        }
+      ],
+      "name": "grp-tv-mirror-targets",
+      "type": 0
+    },
+    {
+      "count": 1,
+      "groupId": "6b0fe93abf14f25faf06a4d8 (grp-tv01)",
+      "ipList": [
+        {
+          "description": "",
+          "ip": "10.77.50.51",
+          "mask": 32
+        }
+      ],
+      "name": "grp-tv01",
+      "type": 0
+    },
+    {
       "count": 1,
       "groupId": "6b098c68a878955b39adb1c7 (grp-vm-infra)",
       "ipList": [

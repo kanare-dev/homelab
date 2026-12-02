@@ -432,6 +432,31 @@
       "syslog": false
     },
     {
+      "description": "173-iot-tv-to-trusted-udp",
+      "destinationIds": [
+        "6b0fe970bf14f25faf06a539 (grp-tv-mirror-targets)"
+      ],
+      "destinationType": 1,
+      "direction": {
+        "lanToLan": true,
+        "lanToWan": false,
+        "vpnInIds": [],
+        "wanInIds": []
+      },
+      "id": "6b0fe9ecbf14f25faf06a548",
+      "index": 15,
+      "policy": 1,
+      "protocols": [
+        17
+      ],
+      "sourceIds": [
+        "6b0fe93abf14f25faf06a4d8 (grp-tv01)"
+      ],
+      "sourceType": 1,
+      "stateMode": 0,
+      "syslog": false
+    },
+    {
       "description": "910-deny-from-mgmt",
       "destinationIds": [
         "6ae995d254553e13832c7388 (Management(Default))"
@@ -444,7 +469,7 @@
         "wanInIds": []
       },
       "id": "6b0993f6a878955b39adb4ec",
-      "index": 15,
+      "index": 16,
       "policy": 0,
       "protocols": [
         256
@@ -469,7 +494,7 @@
         "wanInIds": []
       },
       "id": "6b0991cea878955b39adb43f",
-      "index": 16,
+      "index": 17,
       "policy": 0,
       "protocols": [
         256
@@ -494,7 +519,7 @@
         "wanInIds": []
       },
       "id": "6b09935da878955b39adb491",
-      "index": 17,
+      "index": 18,
       "policy": 0,
       "protocols": [
         256
@@ -519,7 +544,7 @@
         "wanInIds": []
       },
       "id": "6b09914ba878955b39adb402",
-      "index": 18,
+      "index": 19,
       "policy": 0,
       "protocols": [
         256
@@ -544,7 +569,7 @@
         "wanInIds": []
       },
       "id": "6b099108a878955b39adb3d5",
-      "index": 19,
+      "index": 20,
       "policy": 0,
       "protocols": [
         256
@@ -569,7 +594,7 @@
         "wanInIds": []
       },
       "id": "6b0990eca878955b39adb3d0",
-      "index": 20,
+      "index": 21,
       "policy": 0,
       "protocols": [
         256
@@ -594,7 +619,7 @@
         "wanInIds": []
       },
       "id": "6b0990d9a878955b39adb3c4",
-      "index": 21,
+      "index": 22,
       "policy": 0,
       "protocols": [
         256
