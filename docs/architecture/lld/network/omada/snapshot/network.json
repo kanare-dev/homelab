@@ -697,6 +697,91 @@
       "wlanScheduleEnable": false
     }
   },
+  "ssid Onda-IoT-5G": {
+    "apGroupIds": [
+      "6ae995d254553e13832c7397"
+    ],
+    "autoWanAccess": false,
+    "band": 2,
+    "bandSteer": {
+      "mode": 3
+    },
+    "broadcast": true,
+    "chooseDevices": 0,
+    "clientRateLimit": {
+      "customSetting": {
+        "downLimitEnable": false,
+        "upLimitEnable": false
+      },
+      "profileId": "6aff1166e7ed9d29bb7af7c6"
+    },
+    "deviceType": 3,
+    "dhcpOption82": {
+      "dhcpEnable": false
+    },
+    "enable11r": false,
+    "enhancedIotConnectivity": false,
+    "guestNetEnable": false,
+    "id": "6b0fe03cbf14f25faf06a226",
+    "loadBalance": {
+      "enable": false
+    },
+    "macFilter": {
+      "macFilterEnable": false
+    },
+    "mloEnable": false,
+    "multiCast": {
+      "arpCastEnable": true,
+      "channelUtil": 100,
+      "filterEnable": false,
+      "ipv6CastEnable": true,
+      "multiCastEnable": true
+    },
+    "name": "Onda-IoT-5G",
+    "pmfMode": 3,
+    "prohibitWifiShare": false,
+    "pskSetting": {
+      "encryptionPsk": 3,
+      "gikRekeyPskEnable": false,
+      "versionPsk": 2
+    },
+    "rateControl": {
+      "manageRateControl2gEnable": false,
+      "manageRateControl5gEnable": false,
+      "rate2gCtrlEnable": false,
+      "rate5gCtrlEnable": false,
+      "rate6gCtrlEnable": false
+    },
+    "security": 3,
+    "ssidEnable": true,
+    "ssidId": "6b0fe03cbf14f25faf06a226",
+    "ssidRateLimit": {
+      "customSetting": {
+        "downLimitEnable": false,
+        "upLimitEnable": false
+      },
+      "profileId": "6aff1166e7ed9d29bb7af7c6"
+    },
+    "vlanEnable": true,
+    "vlanId": 50,
+    "vlanSetting": {
+      "customConfig": {
+        "bridgeVlan": 50,
+        "customMode": 0,
+        "lanNetworkId": "6aedd17b54553e13832c984b (IoT)",
+        "lanNetworkVlanIds": {
+          "6aedd17b54553e13832c984b": [
+            50
+          ]
+        }
+      },
+      "mode": 1
+    },
+    "wifiCallingEnable": false,
+    "wlanSchedule": {
+      "wlanScheduleEnable": false
+    }
+  },
   "upnp": {
     "enable": false,
     "supportByDsLiteAndMapE": false
