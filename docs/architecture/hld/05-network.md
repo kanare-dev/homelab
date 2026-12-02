@@ -103,7 +103,7 @@ AirPlay も Google Cast も、機器の発見に mDNS を使う。mDNS の呼び
 **関連する通信**:
 
 - Trusted → IoT の新規接続は許可済み（許可表）。AirPlay・Cast の制御・ストリーミングはこの向き。
-- AirPlay の画面のミラーリングでは、テレビから端末へ、UDP（時刻合わせ）を新しく始める必要がある（2026-12-01 の実験）。宛先のポートは、端末がセッションごとに選ぶので、ポートでは絞れない。**既定では IoT → Trusted を拒否する**ので、`tv01` の IP から、`dock01`、`canales-iphone-14`、`canales-ipad-a16`、Mac の Wi-Fi 側（DHCP 予約した IP）への UDP を、ポートを問わず許可する（2026-12-02 に適用。[ADR-0053](../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)）。TCP は Trusted から始まるので、許可は要らない。iPhone と iPad も同じ通信かは、確かめていない。
+- AirPlay の画面のミラーリングでは、テレビから端末へ、UDP（時刻合わせ）を新しく始める必要がある（2026-12-01 の実験）。宛先のポートは、端末がセッションごとに選ぶので、ポートでは絞れない。**既定では IoT → Trusted を拒否する**ので、`tv01` の IP から、`dock01`、`canales-iphone-14`、`canales-ipad-a16`、Mac の Wi-Fi 側（DHCP 予約した IP）への UDP を、ポートを問わず許可する（2026-12-02 に適用。[ADR-0053](../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)）。TCP は Trusted から始まるので、許可は要らない。2026-12-02 に、Mac（Wi-Fi）、iPhone、iPad から、ミラーリングが映ることを確かめた。**有線だけの Mac は、テレビを発見できない**（mDNS の中継が、有線のポートに届かない）。有線のドックを使うときも、Wi-Fi をオンにしておく（[ADR-0053](../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)）。
 - mDNS の中継対象は Trusted ↔ IoT のみ。Management・Servers・Lab・Guests には中継しない。IoT → Trusted の向きの中継（逆向き）は、今は作らない（必要という結果が出ていない）。
 
 **代替案（採らなかった）**: テレビを Trusted に置く。IoT の隔離は弱くなるが、許可は要らない（[ADR-0053](../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)）。
