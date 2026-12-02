@@ -276,9 +276,9 @@ def layout():
     text("WAN (DHCP)", 750 + S, 128, 120, 24, align="right", cls="el")
 
     # LAN 全体の枠 ---------------------------------------------------------------------
-    frame(20, 170, 1690 + DW, 1560, "lan", to=back)  # 中の枠との余白は、左・右・下とも 20。vm-monitoring が伸びたら、ここと H とロゴの y を伸ばす
-    frame(40, 180, 200, 40, "lanlabel", to=back)
-    text("<b>LAN</b><br>10.77.0.0/16", 40, 180, 200, 40, align="center")
+    frame(20, 190, 1690 + DW, 1540, "lan", to=back)  # 中の枠との余白は、左・右・下とも 20。vm-monitoring が伸びたら、ここと H とロゴの y を伸ばす
+    frame(40, 200, 200, 40, "lanlabel", to=back)
+    text("<b>LAN</b><br>10.77.0.0/16", 40, 200, 200, 40, align="center")
 
     icon("hardware/tplink-er605.png", 789 + S, 219, 182, 61, max_px=700)  # 実寸の幅の比（ER605 158mm : SG2210P 209mm ≒ 0.76）。下端は 280 のまま
     text(f"<b>TP-Link ER605 V2</b><br>{name_ip('rtr01', '10.77.10.1')} (VLAN10)<br>Gateway for each VLAN ({ip('10.77.&lt;VLAN&gt;.1')}), DHCP, ACL", 1010 + S, 200, 420, 80)
