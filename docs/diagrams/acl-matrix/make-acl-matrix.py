@@ -34,7 +34,7 @@ MATRIX = {
     "Servers": [(L, "proxy,<br>metrics"), S, D, (L, "ssh, web,<br>metrics"), D, D, (L, "logs"), (A, "")],
     "Trusted": [(L, "admin,<br>ping"), (A, "UFW"), S, (A, "UFW"), A, D, (L, "web, ssh"), (A, "")],
     "Lab":     [D, (L, "DNS"), D, S, D, D, D, (A, "")],
-    "IoT":     [D, (L, "DNS"), D, D, S, D, D, (A, "")],
+    "IoT":     [D, (L, "DNS"), (L, "TV UDP"), D, S, D, D, (A, "")],
     "Guests":  [D, (L, "DNS"), D, D, D, S, D, (A, "")],
     "DMZ":     [D, D, D, D, D, D, S, (L, "web only")],
 }
