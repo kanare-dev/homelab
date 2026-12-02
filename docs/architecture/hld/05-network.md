@@ -91,19 +91,19 @@ Trusted は、WPA2 と WPA3 を兼ねる `Onda` の 1 つだけにする。Omada
 - **Omada コントローラーは Management の VM に置く。** 管理機器と同じ面に置き、Trusted・Servers・Lab から直接触れないようにする。現在は `10.77.10.3`（VLAN10）に置いている（[ADR-0031](../../adr/0031-stage3b-devices-before-controller.md)）。
 - **DMZ の VM は、Proxmox の同じブリッジに載せる場合、ホスト侵害のリスクが VLAN 分離だけでは消えない。** Proxmox の管理面を DMZ に出さず、仮想 NIC とブリッジの設定を確認する。DMZ の置き場所は、まず同じホストで検証し、将来は別の機器（小型 PC やラズパイなど）にする（検討中。[Omada・VLAN 化の構想](../../operations/roadmap/vision/omada-vlan.md)）。
 - **`vm-dev` は Lab、`vm-code` と `vm-apps` は Servers に置く。** 開発環境と一時的な検証用 VM は、常時稼働のサーバーと分け、Lab から他の VLAN へは入れないようにする。`vm-code` は常時稼働にしたいので Servers に置く。他の VM とは性質が違うので、`.30–.39` の「開発・作業用」の帯に置く（番号の整理のためで、隔離ではない。[ADR-0027](../../adr/0027-servers-octet-bands-and-emergency-dns.md)）。
-- **テレビは IoT に置く**（判断の記録: [ADR-0053](../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)）。ベンダーのクラウドに繋がる機器であり、他の VLAN から隔離したい。AirPlay・Cast の発見には mDNS の中継が要る（次節）。画面のミラーリングには、テレビから映す端末への UDP が要るので、その 4 台への許可だけを、ACL に足す（未適用）。帯域は、テレビ用の 5GHz の SSID `Onda-IoT-5G` で確保する（未適用）。
+- **テレビは IoT に置く**（判断の記録: [ADR-0053](../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)）。ベンダーのクラウドに繋がる機器であり、他の VLAN から隔離したい。AirPlay・Cast の発見には mDNS の中継が要る（次節）。画面のミラーリングには、テレビから映す端末への UDP が要るので、その 4 台への許可だけを、ACL に足した（2026-12-02）。帯域は、テレビ用の 5GHz の SSID `Onda-IoT-5G` で確保する（2026-12-02 に作った）。
 - **Wi-Fi は、Omada の AP（EAP653、`ap01`）が、SSID ごとに VLAN を分けて出す**（2026-11-30〜。[ADR-0043](../../adr/0043-ap-on-p3-native-management.md)、[ADR-0045](../../adr/0045-ssid-onda-transition-and-no-iot-isolation.md)）。`Onda` は Trusted、`Onda-IoT` は IoT、`Onda-Guest` は Guests に入る。AP は SG2210P の p3（プロファイル `trunk-ap`）に繋ぎ、管理は Management（`10.77.10.4`）で行う。それまでの Buffalo（AP モード）は、VLAN に対応せず、1 つの SSID で Trusted に入るだけだったので、退役させて予備にした。無線は、AP が 1 台であることに合わせて、2.4GHz を 20MHz、5GHz を 80MHz（DFS を使わない W52）に固定し、メッシュやローミングなど複数の AP 向けの機能を切る（[ADR-0051](../../adr/0051-wifi-radio-for-single-ap.md)。値は [ap01 のパラメーターシート](../lld/network/omada/device-ap01.md#ワイヤレス)）。
 
 ## mDNS（AirPlay / Google Cast）
 
 AirPlay も Google Cast も、機器の発見に mDNS を使う。mDNS の呼びかけは同じ VLAN の中にしか届かないため、Trusted のスマホ・Mac から IoT のテレビが見えなくなる。
 
-**対処**: ルーターまたは AP で mDNS の中継（リフレクター）を有効にし、Trusted と IoT の間でだけ中継する。Omada に該当機能がある。2026-11-30 に、ゲートウェイの mDNS の中継（AirPlay と Google Cast）を有効にし、Trusted の端末から IoT のテレビが見えることを確かめた（[mDNS の中継](../lld/network/omada/general.md#mdns-の中継)）。ただし、画面のミラーリングは、下の「テレビ → Trusted」の通信が要り、許可を足すまでは IoT からは映らない。許可の内容は、[ADR-0053](../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md) で決めた（未適用。それまでは仮に Trusted に置く）。
+**対処**: ルーターまたは AP で mDNS の中継（リフレクター）を有効にし、Trusted と IoT の間でだけ中継する。Omada に該当機能がある。2026-11-30 に、ゲートウェイの mDNS の中継（AirPlay と Google Cast）を有効にし、Trusted の端末から IoT のテレビが見えることを確かめた（[mDNS の中継](../lld/network/omada/general.md#mdns-の中継)）。ただし、画面のミラーリングは、下の「テレビ → Trusted」の通信が要り、許可を足すまでは IoT からは映らない。許可は、2026-12-02 に ACL に足した（[ADR-0053](../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)。ミラーリングが映るかは、テレビを繋ぎ替えて確かめる）。
 
 **関連する通信**:
 
 - Trusted → IoT の新規接続は許可済み（許可表）。AirPlay・Cast の制御・ストリーミングはこの向き。
-- AirPlay の画面のミラーリングでは、テレビから端末へ、UDP（時刻合わせ）を新しく始める必要がある（2026-12-01 の実験）。宛先のポートは、端末がセッションごとに選ぶので、ポートでは絞れない。**既定では IoT → Trusted を拒否する**ので、`tv01` の IP から、`dock01`、`canales-iphone-14`、`canales-ipad-a16`、Mac の Wi-Fi 側（DHCP 予約した IP）への UDP を、ポートを問わず許可する（未適用。[ADR-0053](../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)）。TCP は Trusted から始まるので、許可は要らない。iPhone と iPad も同じ通信かは、確かめていない。
+- AirPlay の画面のミラーリングでは、テレビから端末へ、UDP（時刻合わせ）を新しく始める必要がある（2026-12-01 の実験）。宛先のポートは、端末がセッションごとに選ぶので、ポートでは絞れない。**既定では IoT → Trusted を拒否する**ので、`tv01` の IP から、`dock01`、`canales-iphone-14`、`canales-ipad-a16`、Mac の Wi-Fi 側（DHCP 予約した IP）への UDP を、ポートを問わず許可する（2026-12-02 に適用。[ADR-0053](../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)）。TCP は Trusted から始まるので、許可は要らない。iPhone と iPad も同じ通信かは、確かめていない。
 - mDNS の中継対象は Trusted ↔ IoT のみ。Management・Servers・Lab・Guests には中継しない。IoT → Trusted の向きの中継（逆向き）は、今は作らない（必要という結果が出ていない）。
 
 **代替案（採らなかった）**: テレビを Trusted に置く。IoT の隔離は弱くなるが、許可は要らない（[ADR-0053](../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)）。
@@ -150,7 +150,7 @@ AirPlay も Google Cast も、機器の発見に mDNS を使う。mDNS の呼び
   - `vm-infra` → Lab の SSH(22)、mosh(UDP 60000–61000)、Web(80/443)。外出先から Tailscale 経由で `vm-dev` に入る通信は、subnet router（`vm-infra`）が送信元になって Lab に届くため、この許可が要る。
   - `vm-monitoring`（Prometheus）→ Lab の `:9100`（node_exporter）。
   - Lab からサーバーへの取得は許可しない（DNS を除く）。Lab の VM が Servers の何かを必要とするときは、その都度、宛先とポートを限って追加する。
-- **IoT → Trusted**: `tv01`（`10.77.50.51`）から、画面のミラーリングの宛先 4 台（`dock01`、`canales-iphone-14`、`canales-ipad-a16`、Mac の Wi-Fi 側。`10.77.30.51`〜`.54`）への UDP を、ポートを問わず許可する（ルール `173-iot-tv-to-trusted-udp`。理由は [ADR-0053](../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md) と、上の「mDNS」の節）。TCP は Trusted から始まるので、許可は要らない。ほかの IoT の機器から Trusted への通信は、拒否する。
+- **IoT → Trusted**: `tv01`（`10.77.50.51`）から、画面のミラーリングの宛先 4 台（`dock01`、`canales-iphone-14`、`canales-ipad-a16`、Mac の Wi-Fi 側。`10.77.30.51`〜`.54`）への UDP を、ポートを問わず許可する（2026-12-02 に適用。ルール `173-iot-tv-to-trusted-udp`。理由は [ADR-0053](../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md) と、上の「mDNS」の節）。TCP は Trusted から始まるので、許可は要らない。ほかの IoT の機器から Trusted への通信は、拒否する。
 - **Servers → IoT**: 今は、許可するものがない（IoT に置く機器が決まったら、その都度、宛先とポートを限って追加する）。IoT からサーバーへの取得は許可しない。
 - **Management 以外の全 VLAN → `vm-infra:53`**: Management 以外の VLAN は、DNS を AdGuard に向ける。DHCP が配る DNS サーバーは `10.77.20.10`。Management は、緊急用プールもホストの設定もルーターの `10.77.10.1` を使うので、`vm-infra:53` を許可しない（[ADR-0027](../../adr/0027-servers-octet-bands-and-emergency-dns.md)）。
 - **インターネット → DMZ**: Tunnel（`cloudflared`）の外向き接続で届く通信が基本。ポート転送で受ける場合は、公開するポートだけ許可する（[DMZ と外部公開](../../operations/roadmap/vision/dmz.md)）。

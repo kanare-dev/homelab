@@ -58,7 +58,7 @@
 | [0050](0050-switch-ports-by-role-profiles.md) | スイッチのポートの VLAN は、役割ごとのポートプロファイルで決める | 採用 | 2026-11-30 |
 | [0051](0051-wifi-radio-for-single-ap.md) | Wi-Fi の無線は、AP 1 台に合わせて、チャネル幅を固定し、複数の AP 向けの機能を切る | 採用 | 2026-12-02 |
 | [0052](0052-roadmap-priority-levels.md) | ロードマップの項目に、高・中・低の 3 段階の優先度を付ける | 採用 | 2026-12-02 |
-| [0053](0053-tv-on-iot-with-acl-and-5ghz-ssid.md) | テレビ（`tv01`）は IoT に置き、端末への UDP を許可し、5GHz の IoT の SSID を足す | 採用（未適用） | 2026-12-02 |
+| [0053](0053-tv-on-iot-with-acl-and-5ghz-ssid.md) | テレビ（`tv01`）は IoT に置き、端末への UDP を許可し、5GHz の IoT の SSID を足す | 採用（適用済み。ミラーリングの確認は #142） | 2026-12-02 |
 
 ## 書き方
 

@@ -1,6 +1,6 @@
 # 0053. テレビ（`tv01`）は IoT に置き、端末への UDP を許可し、5GHz の IoT の SSID を足す
 
-- ステータス: 採用（未適用。ACL、SSID、DHCP 予約、A レコードは、実機を変える作業で足す）
+- ステータス: 採用（`Onda-IoT-5G`、DHCP 予約、A レコード、ACL は適用済み。ミラーリングの確認は、テレビを繋ぎ替えたあとの [#142](https://github.com/kanare-dev/homelab/issues/142)）
 - 日付: 2026-12-02
 - 置き換えるもの: なし（第5章の「テレビは IoT に置く」を、許可と帯域まで決めて確定する）
 
@@ -53,7 +53,7 @@
 
 ## 結果
 
-- [第5章 ネットワーク](../architecture/hld/05-network.md)、[IP アドレス一覧](../architecture/lld/network/ip-addresses.md)、構成図（to-be）に、未適用の値として書いた。
+- [第5章 ネットワーク](../architecture/hld/05-network.md)、[IP アドレス一覧](../architecture/lld/network/ip-addresses.md)、構成図（to-be）に書いた。
 - 提案 `tv-placement.md` は、採用したので `archive/` に移した。
 - 実機を変える作業は、Issue にして、1 つずつ「文書が先 → 実機 → 確認」で進める。次の項目がある。
   - `Onda-IoT-5G` の追加
