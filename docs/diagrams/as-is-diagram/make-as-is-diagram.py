@@ -40,6 +40,8 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 ZW = 400                  # IoT と Guests の枠の幅（to-be と同じ。Trusted の枠は 2 つと間隔 20 を合わせた幅）
 DW = 2 * (ZW - 275)       # 枠の幅を 275 から広げたぶん、図の右側（LAN の枠、凡例、ロゴ）を右へずらす量
 W, H = 1730 + DW, 1850
+SX = 20 + (1690 + DW) // 2   # LAN の枠の中心（x）。Internet・ルーター・スイッチをここにそろえる
+S = SX - 880                 # もとの中心（880）からのずれ
 
 # VLAN ごとの色（塗り, 線）。信頼度の高い VLAN10 から低い VLAN70 へ、色相環を紫→赤と一方向にたどる
 # （寒色は信頼できる側、暖色は信頼できない側）。明るさと彩度はそろえる。
@@ -247,7 +249,7 @@ def layout():
     for k, (ic, label) in enumerate(services):
         col, rowi = divmod(k, 4)
         row(ic, label, 40 + 240 * col, 70 + 40 * rowi, 200)
-    edge([(520, 125), (852, 125)])
+    edge([(520, 125), (852 + S, 125)])
 
     # 凡例の右半分: 線と文字の意味
     DX[0] = DW
@@ -266,32 +268,32 @@ def layout():
     OFF[0] = 80  # ここから下は 80 下げる（凡例と LAN の枠が重ならないように）
 
     # インターネット・ルーター・スイッチ ------------------------------------------------
-    out.append(f'<div class="tile" style="{pos(852, 17, 56, 56)}"></div>')
-    icon(None, 860, 25, 40, 40, svg=INTERNET[0])
-    text("Internet", 920, 30, 100, 30)
-    edge([(880, 73), (880, 219)])  # タイルの下から ER605 の上まで、1 本で繋ぐ
-    text(f"Building router {ip('172.22.0.1')} (double NAT)", 520, 94, 350, 24, align="right", cls="el")
-    text("WAN (DHCP)", 750, 128, 120, 24, align="right", cls="el")
+    out.append(f'<div class="tile" style="{pos(852 + S, 17, 56, 56)}"></div>')
+    icon(None, 860 + S, 25, 40, 40, svg=INTERNET[0])
+    text("Internet", 920 + S, 30, 100, 30)
+    edge([(SX, 73), (SX, 219)])  # タイルの下から ER605 の上まで、1 本で繋ぐ
+    text(f"Building router {ip('172.22.0.1')} (double NAT)", 520 + S, 94, 350, 24, align="right", cls="el")
+    text("WAN (DHCP)", 750 + S, 128, 120, 24, align="right", cls="el")
 
     # LAN 全体の枠 ---------------------------------------------------------------------
     frame(20, 170, 1690 + DW, 1560, "lan", to=back)  # 中の枠との余白は、左・右・下とも 20。vm-monitoring が伸びたら、ここと H とロゴの y を伸ばす
     frame(40, 180, 200, 40, "lanlabel", to=back)
     text("<b>LAN</b><br>10.77.0.0/16", 40, 180, 200, 40, align="center")
 
-    icon("hardware/tplink-er605.png", 789, 219, 182, 61, max_px=700)  # 実寸の幅の比（ER605 158mm : SG2210P 209mm ≒ 0.76）。下端は 280 のまま
-    text(f"<b>TP-Link ER605 V2</b><br>{name_ip('rtr01', '10.77.10.1')} (VLAN10)<br>Gateway for each VLAN ({ip('10.77.&lt;VLAN&gt;.1')}), DHCP, ACL", 1010, 200, 420, 80)
-    edge([(880, 280), (880, 380)], width=5)  # p1: trunk（太い線）
-    text("ER605 p2 ⇔ SG2210P p1: trunk (untagged: VLAN10 / tagged: VLAN20,30,40,50,60,70)", 890, 320, 700, 40, cls="el")
+    icon("hardware/tplink-er605.png", 789 + S, 219, 182, 61, max_px=700)  # 実寸の幅の比（ER605 158mm : SG2210P 209mm ≒ 0.76）。下端は 280 のまま
+    text(f"<b>TP-Link ER605 V2</b><br>{name_ip('rtr01', '10.77.10.1')} (VLAN10)<br>Gateway for each VLAN ({ip('10.77.&lt;VLAN&gt;.1')}), DHCP, ACL", 1010 + S, 200, 420, 80)
+    edge([(SX, 280), (SX, 380)], width=5)  # p1: trunk（太い線）
+    text("ER605 p2 ⇔ SG2210P p1: trunk (untagged: VLAN10 / tagged: VLAN20,30,40,50,60,70)", 890 + S, 320, 700, 40, cls="el")
 
-    icon("hardware/tplink-sg2210p.png", 760, 380, 240, 80, max_px=700)
-    text(f"<b>TP-Link SG2210P</b><br>{name_ip('sw01', '10.77.10.2')} (VLAN10)<br>p1: rtr01 / p2: pve01 / p3: ap01 (PoE+) / p4: dock01<br>p5–p7: unused (native Blackhole) / p8: recovery port (native VLAN10)", 1010, 380, 690, 80)
+    icon("hardware/tplink-sg2210p.png", 760 + S, 380, 240, 80, max_px=700)
+    text(f"<b>TP-Link SG2210P</b><br>{name_ip('sw01', '10.77.10.2')} (VLAN10)<br>p1: rtr01 / p2: pve01 / p3: ap01 (PoE+) / p4: dock01<br>p5–p7: unused (native Blackhole) / p8: recovery port (native VLAN10)", 1010 + S, 380, 690, 80)
 
     # Proxmox ---------------------------------------------------------------------------
     gx, gy = 40, 640
     icon("hardware/thinkcentre-m70q-tiny.png", 433.03, 586, 293.94, 97, max_px=700)
     text("<b>Lenovo ThinkCentre M70q Tiny Gen1</b><br>CPU: Intel Core i5-10400T (6C/12T)<br>RAM: 1 x 8 GB + 1 x 16 GB DDR4-3200<br>"
          "Storage: 1 x 256GB NVMe SSD", 430, 519, 300, 80, align="center")
-    edge([(800, 460), (800, 620)], width=5)  # p2: trunk（太い線）
+    edge([(800 + S, 460), (800 + S, 540), (800, 540), (800, 620)], width=5)  # p2: trunk（太い線）
     text("p2: trunk (native: Blackhole / tagged: VLAN10,20,30,40,50,60,70)", 220, 468, 570, 24, align="right", cls="el")
 
     # 右の列（Management / Lab / DMZ）と、Servers の 2 列を先に配置して高さを決める
@@ -364,8 +366,8 @@ def layout():
     # AP はスイッチと VLAN の枠の間に置き、SSID ごとの VLAN の枠には、Wi-Fi のアイコン（SSID）から端末をぶら下げる（to-be と同じ描き方）。
     tx, ty = 1120, 640
     ax, ay = 1330, 500                                  # AP のアイコンの中心（x）と上端（y）
-    edge([(960, 460), (960, 480), (ax, 480), (ax, ay)], width=5)  # p3: trunk（太い線）
-    text("p3: trunk (native: VLAN10 / tagged: VLAN30,50,60)", 970, 484, 340, 40, cls="el")
+    edge([(960 + S, 460), (960 + S, 480), (ax, 480), (ax, ay)], width=5)  # p3: trunk（太い線）
+    text("p3: trunk (native: VLAN10<br>/ tagged: VLAN30,50,60)", 970 + S, 484, 220, 40, cls="el")
     icon("hardware/omada-eap.png", ax - 30, ay, 60, 60, max_px=300)
     # AP の下に、SSID と同じ Wi-Fi のアイコンを下向きに置き、電波を出していることを表す（SSID へは線を引かない）
     icon(None, ax - 16, ay + 64, 32, 32, svg=mono_pair(wifi_svg), rotation=180)
@@ -375,8 +377,8 @@ def layout():
     TH = 540                                            # Trusted の枠の高さ（Onda の下に 5 台。テレビを仮に置いている）
     zone(30, tx, ty, 2 * ZW + 20, TH)
     dx, wx = tx + 40, tx + ZW + 50                         # ディスプレイと Wi-Fi（SSID）のアイコンの中心（x）
-    edge([(910, 460), (910, 580), (dx, 580), (dx, ty + 57)], color="var(--l30)")  # p4: access VLAN30（VLAN の色）
-    text("p4: access (untagged: VLAN30)", 920, 550, 260, 24, cls="el")
+    edge([(910 + S, 460), (910 + S, 580), (dx, 580), (dx, ty + 57)], color="var(--l30)")  # p4: access VLAN30（VLAN の色）
+    text("p4: access (untagged: VLAN30)", 920 + S, 546, 260, 24, cls="el")
     text("<b>VLAN30 Trusted</b>", dx + 16, ty + 5, 200, 30)  # 見出しは p4 の線の右
 
     # 有線: ディスプレイ（DHCP 予約）に、ノート PC をぶら下げる
