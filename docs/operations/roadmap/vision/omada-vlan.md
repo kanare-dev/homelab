@@ -1,6 +1,6 @@
 # Omada 導入・VLAN 化
 
-[ロードマップ](../README.md)の大型計画である。ER605、SG2210P、EAP（AP）を使って Omada のネットワークを作り、VLAN で分離する。OPNsense は、別の大型計画（[OPNsense 導入](opnsense.md)）に分け、この計画が完了したあと、機器が買いやすくなってから進める。段階 1〜3（ER605・SG2210P と VLAN）は 2026-11 に終えた。AP（EAP653）は 2026-11-28 に購入し、段階 4 はこれから行う。
+[ロードマップ](../README.md)の大型計画である。ER605、SG2210P、EAP（AP）を使って Omada のネットワークを作り、VLAN で分離する。OPNsense は、別の大型計画（[OPNsense 導入](opnsense.md)）に分け、この計画が完了したあと、機器が買いやすくなってから進める。段階 1〜3（ER605・SG2210P と VLAN）は 2026-11 に終えた。AP（EAP653）は 2026-11-28 に購入し、段階 4 は 2026-11-30 に実施した。
 
 詳しい内容は、設計書と ADR に書いている。この文書には、進める順序とチェック項目だけを書く。
 
@@ -61,7 +61,7 @@
   - Lab（VLAN40）の SSID は、無線で繋ぐ検証機が出てから追加する。SSID を増やすとビーコンの電波オーバーヘッドが増えるため、最小構成で始める
   - Management（VLAN10）と Servers（VLAN20）は有線のみ。SSID は出さない
 - [x] Trusted の常用機（`dock01`、`canales-iphone-14`、`canales-ipad-a16`）に DHCP 予約を付け、A レコードを足す（**2026-11-30 に実施**）。手順は[段階 4 の作業](../../changes/network-stage-4-ap.md) の手順 6（[ADR-0046](../../../adr/0046-client-device-names-and-diagram-labels.md)）
-- [ ] IoT の端末（`tv01`、`hub01`、`speaker01`、`cam01`、`ereader01`）を `Onda-IoT` に移し、`tv01` と `cam01` に DHCP 予約と A レコードを付ける。**2026-11-30 に、運用者が `hub01`、`speaker01`、`cam01`、`ereader01` を `Onda-IoT` に移した**（段階 4 の当日。予定より早い）。mDNS の中継も同じ日に有効にした。テレビは、IoT では画面のミラーリングが映らないので、仮に `Onda` に戻した（[#121](https://github.com/kanare-dev/homelab/issues/121)）。`cam01` の DHCP 予約（`10.77.50.50`）と A レコードは、同じ日に付けた（#124）。テレビは、2026-12-02 に、IoT に置き、`tv01` から Trusted の 4 台への UDP を許可し、5GHz の `Onda-IoT-5G` を足すと決めた（[ADR-0053](../../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)、[検討の経緯](../archive/tv-placement.md)）。残りは、その実機の変更である。以下は、もとの計画の記述である。移す前に、移す順序、Trusted ↔ IoT の mDNS の中継、テレビの AirPlay・Cast の確認と一緒に書く。Omada の DHCP 予約はネットワークごとに付くので、IoT の IP での予約は、`Onda-IoT` に移したあとに付ける
+- [x] IoT の端末（`tv01`、`hub01`、`speaker01`、`cam01`、`ereader01`）を IoT の SSID に移し、`tv01` と `cam01` に DHCP 予約と A レコードを付ける。2026-11-30 に、運用者が `hub01`、`speaker01`、`cam01`、`ereader01` を `Onda-IoT` に移し、mDNS の中継を有効にした。`cam01` の予約（`10.77.50.50`）と A レコードも同じ日に付けた（#124）。テレビは、IoT では画面のミラーリングが映らず、仮に `Onda` に戻していた（[#121](https://github.com/kanare-dev/homelab/issues/121)）。2026-12-02 に、`tv01` を IoT に置き、`tv01` から Trusted の 4 台への UDP を許可し、5GHz の `Onda-IoT-5G` を足して、ミラーリングが映ることを確かめた（[ADR-0053](../../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)、[検討の経緯](../archive/tv-placement.md)）。`tv01` の予約は `10.77.50.51` で、`ereader01` は `Onda-IoT-5G` に移した。有線だけの Mac からは、テレビを mDNS で発見できない（[#150](https://github.com/kanare-dev/homelab/issues/150)）
 - [x] Buffalo を退役または予備にする（**2026-11-30**。外して電源を切り、予備として保管する。戻し方は[段階 4 の作業](../../changes/network-stage-4-ap.md#戻し方)）
   - **検討中（2026-11-29、運用者が方針に同意）**: 段階 4 で外したあと、homelab から独立した Wi-Fi ルーターとして、**電源を切って保管する**（コールドスタンバイ）。homelab が止まり、建物の Wi-Fi も使えないとき（建物の Wi-Fi が無い家に引っ越したときなど）に、壁のケーブルを ER605 から Buffalo に挿し替え、ルーターモードでインターネットに繋ぐ。今の家では、建物の Wi-Fi が障害時の逃げ道になっている（[ADR-0030](../../../adr/0030-stage3-no-rollback-deadline.md)、[障害対応](../../runbooks/11-troubleshooting.md)）ので、急がない。
   - 常に電源を入れておく形（壁と ER605 の間にハブを入れ、Buffalo の WAN も繋ぐ）は採らない見込み。ハブが壊れると homelab のインターネットも止まり、止まる原因が増える。建物の共用ルーターが、1 つのポートに 2 台目の機器を許すかも分からない（未確認）。

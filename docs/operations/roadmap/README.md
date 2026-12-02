@@ -89,7 +89,7 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 
 | 文書 | 状態 | 優先度 | 内容 |
 | --- | --- | --- | --- |
-| [Omada 導入・VLAN 化](vision/omada-vlan.md) | 進行中（段階 1〜3 は完了。段階 4 はこれから） | 高 | ER605・SG2210P・AP（EAP653）と VLAN の段階、チェック項目 |
+| [Omada 導入・VLAN 化](vision/omada-vlan.md) | 進行中（段階 1〜4 は完了。残りは未決事項） | 高 | ER605・SG2210P・AP（EAP653）と VLAN の段階、チェック項目 |
 | [OPNsense 導入](vision/opnsense.md) | 未着手 | 低 | 補助的な役割での検証から ER605 の後継へ。購入基準、Phase 1〜3 |
 | [GPU 搭載ゲーミング PC 兼ホームサーバー](vision/gpu-pc.md) | 未着手 | 低 | 目的、構成、Phase 1〜6 |
 | [ネットワーク通信の収集・可視化](vision/network-traffic-analysis.md) | 未着手 | 低 | 要件、Wi-Fi 端末の取得位置、Phase 1〜4 |
