@@ -8,6 +8,7 @@ ADR-0034（ACL は VLAN の境界、ポートは UFW）。許可表を変えた�
 
 - 縦が送信元、横が宛先。新規の接続の可否だけを示す（戻りの通信は常に許可）。
 - 記号: allow（許可）、limit（必要な通信だけ。セルに短い説明）、deny（拒否）、same（同じ VLAN。ACL を通らない）。
+- 図には、凡例より長い説明文を入れない（注記は docs/diagrams/README.md の「VLAN 間の通信マトリクス」に書く）。
 - 図の文字は英語。見た目（フォント、ライト・ダーク、OKLCH の色）は構成図に揃える。
 """
 import base64
@@ -19,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 FONTS = HERE.parent / "fonts"
 OUT = HERE / "acl-matrix.html"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-W, H = 980, 900
+W, H = 980, 810
 
 COLS = ["Mgmt", "Servers", "Trusted", "Lab", "IoT", "Guests", "DMZ", "Internet"]
 ROWS = ["Mgmt", "Servers", "Trusted", "Lab", "IoT", "Guests", "DMZ"]
@@ -76,7 +77,7 @@ def css():
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{background:var(--paper);color:var(--ink);font-family:var(--display)}}
 .canvas{{width:{W}px;height:{H}px;padding:28px;background:var(--paper)}}
-.card{{height:100%;border:1px solid var(--rule);border-radius:16px;background:var(--card);padding:28px 32px}}
+.card{{height:100%;padding:28px 32px}}
 h1{{font-size:21px;font-weight:600;letter-spacing:-.01em}}
 .sub{{margin-top:6px;font-size:13px;color:var(--muted)}}
 .grid{{margin-top:22px;display:grid;grid-template-columns:118px repeat({len(COLS)},84px);gap:6px;align-items:center}}
@@ -99,8 +100,6 @@ h1{{font-size:21px;font-weight:600;letter-spacing:-.01em}}
 .legend{{margin-top:26px;display:flex;gap:22px;font-size:13px;color:var(--ink2);align-items:center}}
 .legend i{{display:inline-flex;width:18px;height:18px;vertical-align:-4px;margin-right:6px}}
 .legend i svg{{width:18px;height:18px}}
-.notes{{margin-top:16px;font-size:12.5px;line-height:1.6;color:var(--muted)}}
-.notes code{{font-family:var(--mono);font-size:11.5px}}
 """
 
 
@@ -113,14 +112,9 @@ def build():
                  + "".join(cell(x) for x in MATRIX[r]))
     legend = "".join(f'<span><i style="color:var(--{k})">{ICON[k]}</i>{t}</span>' for k, t in (
         (A, "Allow"), (L, "Only what is needed"), (D, "Deny"), (S, "Same VLAN (not via the ACL)")))
-    notes = ("Rows are the source, columns the destination. Only new connections are shown; return traffic is always allowed.<br>"
-             "Applied to the gateway ACL on 2026-11-27. Ports on each host are restricted by its own UFW, "
-             "so Trusted &rarr; Servers / Lab is allowed per VLAN.<br>"
-             "The rules into the DMZ are not created yet (nothing is in the DMZ), so that traffic is denied for now.<br>"
-             "Traffic inside a VLAN and traffic through the Tailscale subnet router does not pass the ACL.")
     body = (f'<div class="canvas"><div class="card"><h1>Inter-VLAN traffic matrix</h1>'
             f'<p class="sub">Gateway ACL (rtr01) &middot; source &darr; / destination &rarr;</p>'
-            f'<div class="grid">{head}{rows}</div><div class="legend">{legend}</div><p class="notes">{notes}</p></div></div>')
+            f'<div class="grid">{head}{rows}</div><div class="legend">{legend}</div></div></div>')
     html = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
             '<title>Inter-VLAN traffic matrix</title>\n<style>' + css() + '</style>\n'
