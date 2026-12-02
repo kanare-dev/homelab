@@ -75,7 +75,7 @@ Trusted は、WPA2 と WPA3 を兼ねる `Onda` の 1 つだけにする。Omada
 | --- | --- | --- | --- |
 | `Onda` | 30 Trusted | `WPA2-PSK/WPA3-SAE`（PMF は対応） | 2026-11-30 に EAP653 へ移した |
 | `Onda-IoT` | 50 IoT | `WPA2-PSK`（2.4GHz のみ。端末どうしは分離しない） | AP（EAP653）の導入時に作る |
-| `Onda-IoT-5G` | 50 IoT | 未確認（5GHz のみ。テレビ用。端末どうしは分離しない） | 未適用（[ADR-0053](../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)）。WPA モードなどは、Omada の画面で確かめてから決める |
+| `Onda-IoT-5G` | 50 IoT | `WPA2-PSK`（5GHz のみ。テレビ用。端末どうしは分離しない） | 未適用（[ADR-0053](../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)）。値は、画面で確かめた（[ネットワーク](../lld/network/omada/network.md#wlan)） |
 | `Onda-Guest` | 60 Guests | `WPA2-PSK` | AP（EAP653）の導入時に作る。端末どうしの分離（ゲストネットワーク）は、実機で試してから決める |
 | `Onda-Lab` | 40 Lab | 未定 | 無線で繋ぐ検証機が出たときに作る |
 
