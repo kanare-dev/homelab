@@ -72,9 +72,9 @@ LAN のネットワークは、VLAN ごとに 1 つ作っている。すべて E
 | 高度な設定 > PMF | 対応 | 無効 | 無効 | 無効 | 選択肢は、必須、対応、無効。WPA3 には PMF が要る。「必須」にすると WPA2 の端末が繋がらないので、`Onda` は「対応」にする。`WPA2-PSK` の既定は「無効」 |
 | 高度な設定 > 802.11r | 無効 | 無効 | 無効 | 無効 | 既定。AP は 1 台なので、高速ローミングは要らない |
 
-- **`Onda-IoT` を 2.4GHz だけにする理由**: IoT の機器（Tapo C200 など）は 2.4GHz にしか対応しない。スマホのアプリから初期設定（ペアリング）をするとき、SSID が 2.4GHz と 5GHz の両方を出していると、うまくいかないことがある。2.4GHz だけにすれば、「IoT 接続の強化」も使える。テレビは 5GHz に対応するので、テレビ用に 5GHz だけの `Onda-IoT-5G` を足す（[ADR-0053](../../../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)。2026-12-02 に画面で項目を確かめた。保存はしていない。**未適用**）。`Onda-IoT-5G` の列は、IoT の `Onda-IoT` に合わせ、WPA モードを `WPA2-PSK`、PMF を「無効」にした。テレビは、`Onda` の `WPA2-PSK/WPA3-SAE`（PMF は対応）に繋ぎ直せなくなったことがあるので（[テレビの置き場所](../../../../operations/roadmap/archive/tv-placement.md)）、WPA3 を使わない。
+- **`Onda-IoT` を 2.4GHz だけにする理由**: IoT の機器（Tapo C200 など）は 2.4GHz にしか対応しない。スマホのアプリから初期設定（ペアリング）をするとき、SSID が 2.4GHz と 5GHz の両方を出していると、うまくいかないことがある。2.4GHz だけにすれば、「IoT 接続の強化」も使える。テレビは 5GHz に対応するので、テレビ用に 5GHz だけの `Onda-IoT-5G` を足す（[ADR-0053](../../../../adr/0053-tv-on-iot-with-acl-and-5ghz-ssid.md)。2026-12-02 に画面で項目を確かめ、同じ日に作って、書き出しで確かめた）。`Onda-IoT-5G` の列は、IoT の `Onda-IoT` に合わせ、WPA モードを `WPA2-PSK`、PMF を「無効」にした。テレビは、`Onda` の `WPA2-PSK/WPA3-SAE`（PMF は対応）に繋ぎ直せなくなったことがあるので（[テレビの置き場所](../../../../operations/roadmap/archive/tv-placement.md)）、WPA3 を使わない。
 - **パラメーターシートに無かった項目**（2026-11-30 に画面で見た。どれも既定のまま）: EoGRE トンネル（無効）、Wi-Fi 通話（無効）、ロードバランス（無効）、条件付き SSID ブロードキャスト制御（無効）、Wi-Fi 共有を禁止する（無効）、MLO（無効。EAP653 は対応しない）、グループキーの更新期間（無効）、クライアント・SSID のレート制限プロファイル（既定）。
-- **書き出しのキー**: バンド `band`（`Onda`・`Onda-Guest` は `3`、`Onda-IoT` は `1`）、VLAN `vlanSetting.customConfig.bridgeVlan`（30、50、60）、PMF `pmfMode`（`Onda` は `2` が「対応」、ほかは `3` が「無効」）、ゲスト `guestNetEnable`（すべて `false`）、802.11r `enable11r`（`false`）。
+- **書き出しのキー**: バンド `band`（`Onda`・`Onda-Guest` は `3`、`Onda-IoT` は `1`、`Onda-IoT-5G` は `2`）、VLAN `vlanSetting.customConfig.bridgeVlan`（30、50、60。`Onda-IoT-5G` は 50）、PMF `pmfMode`（`Onda` は `2` が「対応」、ほかは `3` が「無効」）、ゲスト `guestNetEnable`（すべて `false`）、802.11r `enable11r`（`false`）。
 
 ## そのほかのサービス
 
