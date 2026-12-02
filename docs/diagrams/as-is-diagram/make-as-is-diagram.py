@@ -365,9 +365,9 @@ def layout():
     # AP（EAP653）は Management（VLAN10）の機器で、スイッチの p3 から trunk で SSID ごとの VLAN を受ける（2026-11-30〜。段階 4）。
     # AP はスイッチと VLAN の枠の間に置き、SSID ごとの VLAN の枠には、Wi-Fi のアイコン（SSID）から端末をぶら下げる（to-be と同じ描き方）。
     tx, ty = 1120, 640
-    ax, ay = 1330, 500                                  # AP のアイコンの中心（x）と上端（y）
+    ax, ay = 1560, 500                                  # AP のアイコンの中心（x）と上端（y）
     edge([(960 + S, 460), (960 + S, 480), (ax, 480), (ax, ay)], width=5)  # p3: trunk（太い線）
-    text("p3: trunk (native: VLAN10<br>/ tagged: VLAN30,50,60)", 970 + S, 484, 220, 40, cls="el")
+    text("p3: trunk (native: VLAN10 / tagged: VLAN30,50,60)", 970 + S, 484, 440, 24, cls="el")
     icon("hardware/omada-eap.png", ax - 30, ay, 60, 60, max_px=300)
     # AP の下に、SSID と同じ Wi-Fi のアイコンを下向きに置き、電波を出していることを表す（SSID へは線を引かない）
     icon(None, ax - 16, ay + 64, 32, 32, svg=mono_pair(wifi_svg), rotation=180)
