@@ -34,8 +34,10 @@ dns_records:
   - { name: "dock01",            ip: "10.77.30.51" }   # ディスプレイ内蔵のドック（有線の PC が使う）
   - { name: "canales-iphone-14", ip: "10.77.30.52" }
   - { name: "canales-ipad-a16",  ip: "10.77.30.53" }
+  - { name: "canales-macbook-pro-m5", ip: "10.77.30.54" }   # Mac の Wi-Fi 側（テレビのミラーリングの宛先。ADR-0053）
   # IoT の固定する機器（DHCP 予約。ADR-0046）
   - { name: "cam01",             ip: "10.77.50.50" }   # Tapo C200（カメラ）
+  - { name: "tv01",              ip: "10.77.50.51" }   # テレビ（Sony BRAVIA。ADR-0053）
 
 # UFW
 ufw_allowed_ports:
