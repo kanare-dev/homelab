@@ -62,6 +62,21 @@
   - テレビの繋ぎ替え
 - Omada の画面で確かめていない値（SSID の項目、ACL の項目）は、パラメーターシートに書かず、作業の中で確かめてから書く（[ADR-0044](0044-verify-parameters-on-screen-before-writing.md)）。
 
+### Kindle の移動と、ほかの IoT 機器の対応帯域（2026-12-02）
+
+`Onda-IoT-5G` は、テレビ専用ではなく、5GHz に対応した IoT の機器の SSID として使う。同じ日に、Kindle（`ereader01`）を `Onda-IoT` から `Onda-IoT-5G` に移した。Omada のクライアントの詳細で、`ereader01` が `Onda-IoT-5G`、5GHz、チャネル 36（11ac）で、`ap01` に繋がっていることを確かめた（`10.77.50.103`、`-54 dBm`）。
+
+ほかの IoT の機器の対応帯域を、公開された仕様から調べた（Amazon・TP-Link・SwitchBot の資料、販売店の仕様。Amazon の公式の仕様ページではないものもある）。
+
+| 機器 | 5GHz | 扱い |
+| --- | --- | --- |
+| Kindle Paperwhite（第 12 世代、`ereader01`） | 対応 | `Onda-IoT-5G` に移した |
+| Echo Dot 第 5 世代（`speaker01`） | 対応 | 移していない。移すと、本体のアクションボタンの操作が要る。戻すときも同じで、5GHz が不安定な場所では、戻す手間が出る |
+| SwitchBot Hub 2（`hub01`） | 非対応 | `Onda-IoT` のまま |
+| Tapo C200（`cam01`） | 非対応 | `Onda-IoT` のまま |
+
+2.4GHz だけの機器が残るので、`Onda-IoT` は、廃止しない。
+
 ### 適用後の確認（2026-12-02、[#142](https://github.com/kanare-dev/homelab/issues/142)）
 
 テレビを `Onda-IoT-5G`（`10.77.50.51`）に、Mac を `Onda`（`10.77.30.54`）に繋ぎ直して確かめた。
