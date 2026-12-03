@@ -4,7 +4,7 @@
 
 - **全 VM が止まる。** カーネルと QEMU の更新を反映するために、ホストを再起動する。止まる時間は、再起動と VM の起動を合わせて 20 分ほどと見込んでいる（2026-11-24 のホスト名の変更が約 20 分だった。未確認）。
 - **VM のディスクのバックアップは無い**（[ADR-0001](../../adr/0001-no-vm-backup.md)）。ホストの NVMe は 1 本だけなので、更新で VM のディスクが壊れても、戻す手段が無い。そのため、戻せないデータを先に退避する（手順 2）。
-- **カーネルが 6.17 から 7.0 に上がる。** 2026-10-25 に NIC（e1000e）が送信を止めた障害（[INC-2026-10-25](../incidents/2026-10-25-nic-hardware-unit-hang.md)）の回避策が、新しいカーネルでも効くかを、再起動のあとに確かめる（手順 6）。
+- **カーネルが 6.17 から 7.0 に上がる見込み**（「今の状態」を見る）。 2026-10-25 に NIC（e1000e）が送信を止めた障害（[INC-2026-10-25](../incidents/2026-10-25-nic-hardware-unit-hang.md)）の回避策が、新しいカーネルでも効くかを、再起動のあとに確かめる（手順 6）。
 - 秘密の値と、機器の MAC アドレスは書かない（台帳へ）。
 
 ## 決めること
@@ -38,17 +38,26 @@
 | `ansible/roles/proxmox` | 更新後に、既存のタスクが壊れないか | 手順 6 で、`ansible-playbook playbooks/proxmox.yml` を実行し、`changed=0` になることを確かめる |
 | 文書 | `docs/architecture/lld/platform/proxmox-host.md` の OS とカーネルの版、変更履歴 | 手順 7 |
 
-## 今の状態（未確認。実施の直前に確認する）
+## 今の状態（2026-12-03 12:38 に、読み取りのコマンドだけで測った）
 
-次のコマンドで確かめて、結果をこの節に書き直す。
+実施の直前に、もう一度測って書き直す。`apt update` は実行していないので、更新の一覧は、2026-12-02 22:39 に取得した情報（Proxmox のリポジトリ）に基づく。
 
-- `pveversion -v`、`uname -r`。9.1.7 と、カーネル 6.17.2-1-pve のはずである。
-- `apt update && apt list --upgradable`。保留の件数と、`pve-manager`、`proxmox-kernel-*`、`qemu-server`、`pve-qemu-kvm` の版。更新の中身を読み、公式のリリースノートと照らす。
-- `proxmox-boot-tool status`。使っていれば、memtest86+ の項目が入るかを確かめる。
-- `lvs`、`vgs`、`df -h /var/lib/vz`。thin pool の使用率（`Data%`、`Meta%`）と、`local` の空き。
-- `qm list`。全 VM の VMID と状態。`onboot` の VM がすべて running のはずである。
-- `ethtool -k nic0 | grep -E "tcp-segmentation|generic-segmentation|generic-receive"` と、`journalctl -k | grep -c "Hardware Unit Hang"`。回避策が効いている基準値として控える。
-- `terraform plan`（`terraform/proxmox/`）が、変更 0 件であること。
+| 項目 | 測った値 |
+| --- | --- |
+| 版 | `pve-manager` 9.1.7、`proxmox-ve` 9.1.0、`pve-qemu-kvm` 10.1.2-3、`qemu-server` 9.0.30、`proxmox-widget-toolkit` 5.2.10。カーネルは 6.17.2-1-pve。稼働は 1 週間と 1 日 |
+| 更新の件数 | 289 件（#86 に書いた 248 件より増えた） |
+| **更新後の版** | **`pve-manager` 9.3.1、`proxmox-ve` 9.3.0、`pve-qemu-kvm` 11.1.3-4、`qemu-server` 9.2.24。9.2 ではなく、9.3 に上がる**。リポジトリが 9.2 のあとも進んだため |
+| カーネル | `apt-get -s dist-upgrade` の結果では、`proxmox-kernel-7.0.14-31-pve` と `proxmox-kernel-6.17.13-21-pve` の両方が入る。既定のカーネル（`proxmox-default-kernel` 2.1.0）は 7.0 に依存する。起動するのは、版番号が最も新しい 7.0 の見込み（GRUB の既定。未確認）。今の 6.17.2-1 も残るので、起動時に選べば戻せる |
+| 削除されるパッケージ | `libzfs6linux` が削除される（シミュレーションの結果）。ZFS のプールは使っていない見込み（`zpool list` は未確認） |
+| 起動ローダー | `proxmox-boot-tool` は使っていない（`/etc/kernel/proxmox-boot-uuids` が無い）。memtest86+ の既知の問題は、当たらない |
+| リポジトリ | `pve-no-subscription` が有効で、`pve-enterprise` と ceph は無効。Debian は trixie |
+| ストレージ | `local-lvm`（thin pool、155.6GiB）の使用率は、データ 36.76%、メタデータ 2.46%（使用 約 57GiB）。VG の空きは 2.0GiB。`local`（`/` と同じ LV、68GiB）は、使用 17GiB、空き 48GiB。VM のディスクの割り当ての合計は 160GiB で、pool を少し超える（過剰割り当て）。使用量が一番多い VM は、`vm-code`（30GiB のうち 67%、約 20GiB） |
+| VM | 111 `vm-infra`、112 `vm-omada`、113 `vm-monitoring`、120 `vm-apps`、121 `vm-dev`、122 `vm-code` が running。9000 `ubuntu-cloud`（テンプレート）は stopped。`vm-dev` 以外は `onboot: 1`。`startup` は、手順書（[VM 自動起動・停止](../runbooks/01-vm-startup-shutdown.md)）と一致 |
+| `vzdump` | ジョブは無い（`/etc/pve/vzdump.cron` は空） |
+| NIC | ドライバは `e1000e`。`nic0` の TSO、GSO、GRO は off。今回の起動後に `Hardware Unit Hang` は 0 件 |
+| メモリ | 23GiB のうち、使用 18GiB、`available` 4.8GiB |
+| 今回の起動後のエラー（`journalctl -b -p err`） | `pveproxy` の inotify の警告と、`10.77.20.10`（`vm-infra`）からの `root@pam` の認証失敗（11 月下旬に数回）。今回の更新とは関係が無い見込み。認証失敗の出どころは未確認 |
+| 未実施 | `terraform plan`（手元の Mac で実行する。手順 0 で行う）、`zpool list`、更新のパッケージ一覧の全文の確認 |
 
 ## 0. 準備（当日の前）
 
@@ -143,7 +152,7 @@ reboot
 
 更新後にホストが起動しない、または VM が壊れたときの戻し方は、事前に確定していない。次の順に考える。
 
-1. カーネルだけの問題なら、起動時に、前のカーネル（6.17.2-1-pve）を選ぶ。`proxmox-boot-tool kernel list` で、前のカーネルが残っているかを、手順 0 で確かめる（未確認）。
+1. カーネルだけの問題なら、起動時に GRUB の「Advanced options」から、前のカーネル（6.17.2-1-pve。更新後も残る見込み）か、6.17.13-21 を選ぶ。物理コンソールが要る。
 2. 管理画面だけの問題なら、[手順書](../runbooks/13-pve-webui-recovery.md)に従う。
 3. VM のディスクが壊れたら、手順 3 で取ったバックアップから戻す。バックアップが無い VM は、Terraform と Ansible で作り直し、手順 2 で退避したデータを戻す（[災害対策](../../architecture/hld/02-reliability.md)）。
 
