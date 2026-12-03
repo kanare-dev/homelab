@@ -134,6 +134,7 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [uptime-kuma](proposals/uptime-kuma.md) | 見送り | — | 外形監視とステータスページ |
 | [Loki + Grafana Alloy](proposals/loki-alloy.md) | 見送り | — | 全ホストの journald と Docker のログの収集 |
 | [回線速度の定期測定（Speedtest）](proposals/speedtest.md) | 見送り | — | 回線の速度の定期測定 |
+| [社用 PC を Guests に入れる](proposals/work-pc-guests.md) | 見送り | — | ドックを共有する有線のまま分ける方法（案 X・Y・Z・D）と、見送る理由、再検討の条件 |
 | [Glances](proposals/glances.md) | 見送り | — | Homepage での VM ごとのバー表示 |
 | [Scanopy](proposals/scanopy.md) | 廃止 | — | ネットワークの探索とトポロジー図の自動作成 |
 | [AdGuard Home の exporter の他の候補](proposals/adguard-exporter-alternatives.md) | 見送り | — | 採用しなかった exporter と、再検討の条件 |
