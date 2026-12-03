@@ -11,7 +11,7 @@
 
 | 項目 | 内容 | 状態 |
 | --- | --- | --- |
-| VM ディスクのバックアップ | 取る（一部の VM だけ、または全部）か、取らずに受け入れるか。保存先は `local`（同じ NVMe、空き約 48GiB。2026-11-26）しかなく、thin pool は過剰割り当て（約 1.05 倍）なので、`vzdump` の `snapshot` モードが pool を使い切るおそれがある。容量を実測してから決める（手順 1） | 未決。[提案](../roadmap/proposals/offsite-backup.md)（検討中）と関係する |
+| VM ディスクのバックアップ | **取る**（2026-12-03、運用者が了承した方針）。`local` に取り、Mac に写す。対象は、`vm-omada`（112）、`vm-apps`（120）、`vm-monitoring`（113）。S3 は使わない（別の作業。[提案](../roadmap/proposals/offsite-backup.md)） | 決定。詳細は手順 3 |
 | 実施する日と時間帯 | 全 VM が止まるので、DNS と Home Assistant が止まっても困らない時間にする | 未決 |
 | 9.2 のリリースノートの確認 | 破壊的変更と既知の不具合を読み、この文書に書く | 手順 0 |
 
@@ -63,7 +63,8 @@
 
 - [ ] 公式のリリースノートと既知の問題を全文読み、上の節を書き直す。`proxmox-boot-tool` を使うかも確かめる。
 - [ ] 「今の状態」のコマンドを実行し、結果を書く。thin pool に、`vzdump` の分の余裕があるかを判断する。
-- [ ] 「決めること」のバックアップの方針を決める。取る場合は、対象の VM、保存先、`stop` か `snapshot` かを、この文書に書く。
+- [ ] 手順 3 の容量の条件（`local` の空き）を、手順 1 の実測で確かめる。足りなければ、対象を絞る。
+- [ ] Mac に、ダンプの保存先（`~/Backups/homelab-pve-dumps/`。Git のリポジトリと iCloud Drive の外）を作り、空きを確かめる（2026-12-03 時点で 336GiB）。
 - [ ] 物理コンソール（キーボードとモニター）をすぐ繋げられるようにする。Mac に、有線の口（SG2210P の p6、緊急用）がある。
 - [ ] 平日の 9〜18 時を避け、実施の日時を決める。
 - [ ] Alertmanager のサイレンスを、実施の直前に設定できるようにしておく（手順 4）。外部の Heartbeat（INC-2026-10-25 で入れたもの）が、止まる間に通知を出すかも確かめる。
@@ -97,9 +98,88 @@ tar czf /root/etc-pve.bak-$(date +%Y%m%d).tgz --exclude=pve/priv -C /etc pve
 
 退避したファイルを、Mac の iCloud Drive の `homelab/` にもコピーする（`scp`）。`/etc/pve` の退避には、VM の設定が入っている。Git には入れない。
 
-## 3. VM のディスクのバックアップ（決めたあとに書く）
+## 3. VM のディスクのバックアップを取る
 
-「決めること」で、取ると決めた場合だけ実施する。手順と、戻し方（`qmrestore`）は、決めたあとにここへ書く。取らないと決めた場合は、その旨を、受け入れるリスクとして実施の記録に書く。
+今回は重い更新（QEMU のメジャー更新、カーネルの系列の変更、PVE のマイナーバージョンの更新）なので、VM のダンプを取る。軽い更新と中くらいの更新では取らない（更新の種類ごとの扱いは、実施のあと、`runbooks/02-updates.md` に抜き出す）。
+
+方針は、「`local` に取り、Mac に写し、更新が成功してから `local` のダンプを消す」である。目的は、ホストの NVMe の故障への備えではなく、更新に失敗したときに VM を戻すことである。S3 などの外部への保存は、この手順に含めない。
+
+対象は、VM の中にしかないデータを持つ 3 台とする。
+
+| VMID | VM | 取る理由 |
+| --- | --- | --- |
+| 112 | `vm-omada` | Omada の設定が VM の中にある。手動のバックアップも、手順 2 で取る |
+| 120 | `vm-apps` | Home Assistant の `.storage/`、n8n の認証情報、FreshRSS のデータがある |
+| 113 | `vm-monitoring` | Prometheus と Grafana の履歴。失ってもよい扱いだが、`local` に余裕があれば取る |
+
+`vm-infra`（111）、`vm-code`（122）、`vm-dev`（121）は取らない。Terraform と Ansible で作り直せ、Git に入っていない作業を置かない運用である（[ADR-0001](../../adr/0001-no-vm-backup.md)）。
+
+### 3.1 容量を確かめる
+
+次の条件を、**すべて**満たしたときだけ進める。満たさなければ、対象を絞るか、中止して運用者に相談する。
+
+- [ ] 手順 1 で測った `local` の空きが、取るダンプの見積もりの合計に、15GiB を足した値より大きい（ルートの LV を埋めると、ホストが動かなくなるため）。
+- [ ] thin pool の使用率が、80% 未満である。
+- [ ] 見積もりは、**1 台目を取ったあとの実際のサイズ**で出し直す。VM のディスクの使用量（`vm-apps` は 40GiB のうち約 26%、`vm-monitoring` は 40GiB のうち約 19%、`vm-omada` は 20GiB のうち約 29%）から、圧縮の効き方を見積もる（未確認）。
+
+### 3.2 取る
+
+`pve01` で、小さい VM から 1 台ずつ実行する。
+
+```bash
+# 例: vm-omada（112）
+vzdump 112 --storage local --mode snapshot --compress zstd --notes-template '{{guestname}} before pve upgrade'
+ls -lh /var/lib/vz/dump/
+df -h /var/lib/vz
+```
+
+- [ ] 1 台取るたびに、ダンプのサイズと `local` の空きを控え、3.1 の条件をもう一度確かめる。
+- [ ] 実行中の VM に対する `snapshot` モードは、QEMU が動いたまま取る。VM が一瞬重くなることがある。3 台とも `agent: 0`（QEMU のゲストエージェントは無効。2026-12-03 に確認）なので、ファイルシステムは静止せず、クラッシュコンシステントなダンプになる。DB（`vm-apps` の Home Assistant、n8n）は、戻したときに、起動時の復旧で立ち上がる前提である（未検証）。
+- [ ] 取れたら、ダンプの整合を確かめる。
+
+```bash
+zstd -t /var/lib/vz/dump/vzdump-qemu-112-*.vma.zst
+```
+
+### 3.3 Mac に写す
+
+Mac から `pve01` へ SSH で入れる（Trusted → Management は、すでに使っている経路。ACL の変更は要らない）ので、Mac から引き取る。
+
+```bash
+mkdir -p ~/Backups/homelab-pve-dumps/<日付>
+rsync -av --partial --progress pve01:/var/lib/vz/dump/ ~/Backups/homelab-pve-dumps/<日付>/
+# 両方のハッシュを比べる
+ssh pve01 'cd /var/lib/vz/dump && sha256sum vzdump-qemu-*.vma.zst'
+(cd ~/Backups/homelab-pve-dumps/<日付> && shasum -a 256 vzdump-qemu-*.vma.zst)
+```
+
+- [ ] 2 つのハッシュが一致する。
+- [ ] ダンプを、Git のリポジトリと iCloud Drive の中に置かない（大きく、VM の中の秘密を含むため）。保存先は、手順 0 で作ったフォルダにする。
+- [ ] 値（ハッシュ）は、手順書や記録に書かない。
+
+### 3.4 戻し方（確かめていない手順）
+
+更新のあとに、VM が壊れたとき、同じ VMID に戻す。**戻す前に、運用者に確認する。** 壊れた VM のディスクを上書きするため。
+
+```bash
+# Mac から、ダンプを pve01 に戻す（local のダンプを先に消していた場合）
+rsync -av ~/Backups/homelab-pve-dumps/<日付>/vzdump-qemu-112-*.vma.zst pve01:/var/lib/vz/dump/
+
+# pve01 で、VM を止めてから、同じ VMID に戻す
+qm stop 112
+qmrestore /var/lib/vz/dump/vzdump-qemu-112-<日時>.vma.zst 112 --force --storage local-lvm
+qm start 112
+```
+
+- `--force` は、既存の VM を上書きする。VMID が同じなので、Terraform の state とは食い違わない見込みである（未確認。戻したあとに `terraform plan` で確かめる）。
+- 戻した VM は、`onboot` と `startup` の設定がダンプの時点のものになる。戻したあとに `qm config` で確かめる。
+- この手順は、**実際に戻して試していない。** 余裕があれば、更新の前に、小さい VM（`vm-omada` など）を別の VMID に戻して、起動できることを確かめる（`--unique` を付ける。`local-lvm` の空きが足りるときだけ）。
+
+### 3.5 ダンプを消す
+
+- [ ] 手順 6 の確認が終わり、数日、問題が無かったら、`pve01` の `local` のダンプを消す（`rm /var/lib/vz/dump/vzdump-qemu-*`）。**消す前に、Mac のダンプが開けること（`zstd -t`）を確かめる。**
+- [ ] Mac のダンプは、さらに 1〜2 週間、様子を見てから消す。
+- [ ] 消した日を、実施の記録に書く。
 
 ## 4. 更新して再起動する
 
@@ -144,6 +224,7 @@ reboot
 
 - [ ] `docs/architecture/lld/platform/proxmox-host.md` の OS とカーネルの版を直し、変更履歴に 1 行足す。
 - [ ] 設定変更が、監視や容量に影響したときは、[監視・アラート](../../architecture/lld/platform/monitoring.md)の「容量の上限設定」を直す。
+- [ ] 手順 3.5 に従って、`local` のダンプを消した日を記録する。
 - [ ] この文書の状態を「実施済み」にし、「実績」の節に、予測が外れた点を書く。繰り返し使える手順があれば、Runbook（[更新手順](../runbooks/02-updates.md)など）に抜き出す。
 - [ ] [提案: 取り直せないデータを VM の外へバックアップする](../roadmap/proposals/offsite-backup.md)に、今回の判断（取った、または取らなかった理由）を書き足す。
 - [ ] #86 を閉じる。
