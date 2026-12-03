@@ -17,7 +17,7 @@
 
 | 作業 | 状態 |
 | --- | --- |
-| [Proxmox ホストを 9.1 から 9.2 に更新する](pve-upgrade-9-2.md) | 計画中（下書き。[#86](https://github.com/kanare-dev/homelab/issues/86)） |
+| [Proxmox ホストを更新する（9.1 から 9.3。#86 の題は 9.2）](pve-upgrade-9-2.md) | 計画中（下書き。[#86](https://github.com/kanare-dev/homelab/issues/86)） |
 | [スイッチのポートを、役割ごとのポートプロファイルに移す](switch-port-profiles.md)（ADR-0050） | 実施済み（2026-11-30。[#119](https://github.com/kanare-dev/homelab/issues/119)） |
 | [段階 4: Buffalo を EAP653 に置き換え、SSID ごとに VLAN を出す](network-stage-4-ap.md) | 実施済み（2026-11-30。[#102](https://github.com/kanare-dev/homelab/issues/102)） |
 | [Omada の設定を、あるべき姿にそろえる](omada-align-to-target.md)（IGMP、SFP ポート、Blackhole） | 実施済み（2026-11-30。[#109](https://github.com/kanare-dev/homelab/issues/109)） |
