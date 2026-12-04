@@ -118,7 +118,7 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [サーバーへのアクセス手段（Teleport・Termix）](proposals/infra-access.md) | 検討中 | 中 | 案 A（Teleport）、B（Termix）、C（今のまま、または Tailscale SSH）。目的、置き場所、鍵の扱い |
 | [k3s のクラスタと GitOps](proposals/k3s-cluster.md) | 検討中 | 中 | 学習用クラスタと Argo CD |
 | [DNS を冗長化する](proposals/dns-redundancy.md) | 検討中 | 中 | 2 台目の AdGuard と、ADR-0024 の見直し |
-| [NAS](proposals/nas.md) | 検討中 | 高 | USB SSD の NAS（LXC の Samba）と、将来の TrueNAS 専用機 |
+| [NAS](proposals/nas.md) | 検討中 | 高 | USB SSD の NAS（LXC の Samba）と、将来の TrueNAS 専用機（候補: UGREEN DXP4800 Plus） |
 | [IP カメラと Frigate](proposals/frigate.md) | 検討中 | 高 | 録画の方針、置き場所、物体検知、カメラへの通信の許可 |
 | [Home Assistant の機器の検出と VLAN](proposals/home-assistant-discovery.md) | 検討中 | 中 | 案 A（mDNS の中継）、B（Home Assistant を IoT か Trusted に置く） |
 | [有線ポートの端末から、IoT のテレビを mDNS で発見する](proposals/wired-mdns-discovery.md) | 検討中 | 中 | 案 A（Omada の設定で有線側にも中継）、B（avahi などのリフレクター）、C（今のまま Wi-Fi をオンにする） |
