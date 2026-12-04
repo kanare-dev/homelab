@@ -97,6 +97,7 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [ラックの導入と 3D プリントのマウント](vision/rack.md) | 未着手 | 低 | 10 インチラックに M70q・ER605・SG2210P を載せる。マウントの調達、パッチパネル、移設、Phase 1〜5 |
 | [Proxmox のクラスタ化と HA](vision/proxmox-cluster-ha.md) | 未着手 | 低 | 3 台のクラスタ、ストレージとバックアップの分離、HA。段階 (1)〜(5) |
 | [ドキュメント体系の整理](vision/docs-reorganization.md) | 一部が進行中 | 中 | テンプレート、古い文書の整理、パラメーターシート、運用ルールの一本化 |
+| [Label as Code（ホームラボの物理資産のラベル）](vision/label-as-code.md) | 未着手 | 中 | PT-P710BT で、機器・ケーブル・収納のラベルを、データとデザインをコードで管理して作る。Phase 0〜5 |
 
 ## 提案
 
@@ -135,6 +136,9 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [Loki + Grafana Alloy](proposals/loki-alloy.md) | 見送り | — | 全ホストの journald と Docker のログの収集 |
 | [回線速度の定期測定（Speedtest）](proposals/speedtest.md) | 見送り | — | 回線の速度の定期測定 |
 | [社用 PC を Guests に入れる](proposals/work-pc-guests.md) | 見送り | — | ドックを共有する有線のまま分ける方法（案 X・Y・Z・D）と、見送る理由、再検討の条件 |
+| [ラベルプリンター（PT-P710BT）を動かすツール](proposals/label-printing-tools.md) | 検討中 | 中 | ptouch-print、Python の ptouch などの調査。Mac での USB 印刷は未確認 |
+| [ラベルのデータの置き方と、ID の付け方](proposals/label-data-model.md) | 検討中 | 中 | 既存の情報から作る、公開と非公開のデータを分ける、ID と QR コードの中身 |
+| [ラベルの印刷サービスと Claude Code の連携](proposals/label-print-service.md) | 検討中 | 低 | Mac から始める。USB パススルーと自動電源オフの問題。API と MCP |
 | [Glances](proposals/glances.md) | 見送り | — | Homepage での VM ごとのバー表示 |
 | [Scanopy](proposals/scanopy.md) | 廃止 | — | ネットワークの探索とトポロジー図の自動作成 |
 | [AdGuard Home の exporter の他の候補](proposals/adguard-exporter-alternatives.md) | 見送り | — | 採用しなかった exporter と、再検討の条件 |

@@ -57,6 +57,7 @@
 | 未検討 | HP EliteDesk Mini | 省スペース型デスクトップ PC | — |
 | 未検討 | Raspberry Pi | シングルボードコンピュータ | — |
 | 未検討 | RTL-SDR | USB 接続のソフトウェア無線レシーバー（電波の受信・解析） | — |
+| 導入済み | Brother P-touch CUBE PT-P710BT | ラベルプリンター（機器、ケーブル、収納のラベル） | [仕様と公式資料](architecture/lld/hardware/pt-p710bt.md)、[Label as Code](operations/roadmap/vision/label-as-code.md) |
 
 ---
 
@@ -420,6 +421,9 @@
 | 未検討 | go-gitea/gitea | セルフホスト型 Git サービス | — |
 | 未検討 | solidnerd/bookstack | Wiki 型のドキュメント管理 | — |
 | 導入済み | GitHub Actions | CI（lint のみ） | [CI/CD](architecture/lld/dev/cicd.md) |
+| 検討中 | ptouch-print | PT-P710BT などに USB で印刷する CLI（C、GPL-3.0）。ラベル印刷の第一候補 | [提案](operations/roadmap/proposals/label-printing-tools.md) |
+| 検討中 | nbuchwitz/ptouch | Brother P-touch に印刷する Python ライブラリと CLI（LGPL）。第二候補 | [提案](operations/roadmap/proposals/label-printing-tools.md) |
+| 未検討 | crdx/label | PT-P710BT にテキストを印刷する Go の CLI（MIT）。テキストのみ | [提案](operations/roadmap/proposals/label-printing-tools.md) |
 
 ---
 
@@ -514,4 +518,5 @@
 | ホームオートメーション | Home Assistant（Container 版） | HAOS（見送り） |
 | RSS | FreshRSS | RSSHub（未検討） |
 | ダッシュボード | Homepage | Glance、Heimdall、Fenrus（未検討） |
+| ラベル印刷（PT-P710BT） | 未決定（検討中: ptouch-print、nbuchwitz/ptouch。[提案](operations/roadmap/proposals/label-printing-tools.md)） | crdx/label（未検討）、Brother 公式のアプリ（コードで管理できないので、逃げ道） |
 | メディアリクエスト | なし | Jellyseerr、Ombi、Requestrr、Plex Requests（未検討） |
