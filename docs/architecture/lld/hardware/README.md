@@ -12,6 +12,7 @@
 | Buffalo WSR-1800AX4P | Wi-Fi ルーター。2026-11-30 に退役し、予備として保管している（それまでは AP モード） | [wsr-1800ax4p](wsr-1800ax4p.md) | [Buffalo の設定](../network/wsr-1800ax4p.md) |
 | TP-Link Omada EAP653 | Wi-Fi 6 の AP（`ap01`）。2026-11-30 に設置し、Buffalo と置き換えた | [eap653](eap653.md) | [Omada のパラメーターシート](../network/omada/device-ap01.md) |
 | TP-Link Tapo C200 | Wi-Fi のカメラ（`cam01`）。デスクの上に仮に置いている。2026-11-30 に `Onda-IoT`（IoT）に移した。置き場所は決めていない。Frigate で使う | [tapo-c200](tapo-c200.md) | 置き場所を決めたら書く |
+| Brother P-touch CUBE PT-P710BT | ラベルプリンター。機器、ケーブル、収納のラベルを作る | [pt-p710bt](pt-p710bt.md) | [Label as Code](../../../operations/roadmap/vision/label-as-code.md)（設定値は、まだ無い） |
 
 機器ではないものは、次に置く。
 
