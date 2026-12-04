@@ -127,7 +127,7 @@ VM の中にしかないデータを、先に手元へ取る。
 - [ ] Omada の手動バックアップ（コントローラーとサイトの 2 つ）を、iCloud Drive の `homelab/` に保存する（`omada-backup` skill）。
 - [ ] `make ha-config-pull`、`make n8n-workflows-pull`、`make freshrss-opml-pull FRESHRSS_USER=<ユーザー名>` を実行し、差分があればコミットする（[バックアップの手順](../runbooks/06-backup-restore.md)）。
 - [ ] 非公開の台帳（`private/secrets-inventory.md`）に、SSH 鍵、`terraform.tfstate`、証明書が揃っているかを確かめる。age 秘密鍵が iCloud Keychain にあるかも確かめる。
-- [ ] `vm-code`（ダンプを取らない）に、Git に入っていない作業が無いことを確かめる。各リポジトリで、`git status --short` と、`git log @{u}..HEAD` を見る。2026-12-04 に見たときは、`~/dotfiles` に未 commit の変更が 2 件あった（`homelab` と `agent-match` は無し）。実施の直前に、もう一度見る。Git の外にある `~/.claude` なども、失ってよいかを決める。
+- [ ] `vm-code`（ダンプを取らない）に、失ってはいけない作業が無いことを確かめる。各リポジトリで、`git status --short` と、`git log @{u}..HEAD` を見る。2026-12-04 に見たときは、`~/dotfiles` に未 commit の変更が 2 件あった（`git/.gitconfig` の SSH 署名の設定と、`claude/settings.json` の `moshi-hook` の hooks。どちらも `vm-code` の絶対パスを含み、ツールが書き足したもの）。これは、`vm-code` を作り直したときに、ツールを入れ直せば戻るので、失ってよいと判断した（運用者の了承、2026-12-05）。放置し、commit も破棄もしない。ほかに、新しい未 commit・未 push が増えていないかを、実施の直前に見る。Git の外にある `~/.claude` なども、失ってよいかを決める。
 - [ ] ホストの設定を退避する。
 
 ```bash
