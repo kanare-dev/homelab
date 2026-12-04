@@ -121,6 +121,7 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [NAS](proposals/nas.md) | 検討中 | 高 | USB SSD の NAS（LXC の Samba）と、将来の TrueNAS 専用機 |
 | [IP カメラと Frigate](proposals/frigate.md) | 検討中 | 高 | 録画の方針、置き場所、物体検知、カメラへの通信の許可 |
 | [Home Assistant の機器の検出と VLAN](proposals/home-assistant-discovery.md) | 検討中 | 中 | 案 A（mDNS の中継）、B（Home Assistant を IoT か Trusted に置く） |
+| [有線ポートの端末から、IoT のテレビを mDNS で発見する](proposals/wired-mdns-discovery.md) | 検討中 | 中 | 案 A（Omada の設定で有線側にも中継）、B（avahi などのリフレクター）、C（今のまま Wi-Fi をオンにする） |
 | [UPS と自動シャットダウン](proposals/ups.md) | 検討中 | 低 | 機種、予算、繋ぐ機器、シャットダウンの仕組み（NUT など） |
 | [CO2 濃度の監視](proposals/co2-monitoring.md) | 検討中 | 低 | センサーの機種としきい値 |
 | [ネットワーク対応の三色灯でアラートを知らせる](proposals/signal-tower.md) | 検討中 | 低 | 案 A（警子ちゃん）、B（PATLITE の LAN 対応品）、C（USB 接続）、D（ESP32 で自作）。Alertmanager との連携、点灯のルール、置く VLAN |
