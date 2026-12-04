@@ -431,7 +431,7 @@ def layout():
     text("<b>VLAN60 Guests</b>", gx2 + 10, iy + 5, 240, 30)
     ssid(gx2 + 30, iy + 45, "Onda-Guest", ["WPA2, 2.4/5 GHz", "Client isolation: to be tested"],
          [(None, f"Guest devices<br>{ip('DHCP')}", False, mono_pair(phone_svg))], ZW - 30)
-    text("No access to the LAN (ACL)", gx2 + 10, iy + 565, ZW - 20, 30)
+    text("No access to other VLANs (DNS only)", gx2 + 10, iy + 565, ZW - 20, 30)
 
     # 右下: homelab の横長のロゴ（LAN の枠の中の空き。421 × 124）
     icon((str(LOGO / "logo-stack-light.svg"), str(LOGO / "logo-stack-dark.svg")), 1380 + DW, 1682, 300, 88)
