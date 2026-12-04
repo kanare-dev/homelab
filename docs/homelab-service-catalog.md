@@ -209,7 +209,7 @@
 
 | 状況 | ツール | 説明 | 根拠・備考 |
 | --- | --- | --- | --- |
-| 計画中 | truenas/core | NAS 用オープンソース OS（将来の NAS 専用機で） | [提案](operations/roadmap/proposals/nas.md) |
+| 計画中 | truenas/core | NAS 用オープンソース OS（将来の NAS 専用機で。候補機は UGREEN DXP4800 Plus） | [提案](operations/roadmap/proposals/nas.md) |
 | 検討中 | Samba | USB SSD の NAS（ホストでマウント + LXC で配る） | [提案](operations/roadmap/proposals/nas.md) |
 | 未検討 | nextcloud/nextcloud | セルフホスト型クラウドストレージ | — |
 | 未検討 | linuxserver/duplicati | バックアップ・リストア | — |
@@ -223,6 +223,9 @@
 | 未検討 | kopia/kopia | 暗号化・重複排除つきのバックアップ（Web UI あり） | — |
 | 未検討 | rclone/rclone | クラウドストレージとの同期・転送 | — |
 | 未検討 | copyparty | ファイルサーバー（ブラウザからのアップロード・共有） | — |
+| 検討中 | UGREEN UGOS | UGREEN の NAS（DXP4800 Plus）に付属の OS。TrueNAS に入れ替えるかは、別に検討する | [提案](operations/roadmap/proposals/nas.md) |
+| 未検討 | Synology DSM | Synology の NAS 用 OS（Synology 機を選ぶ場合） | [提案](operations/roadmap/proposals/nas.md) |
+| 未検討 | QNAP QTS / QuTS hero | QNAP の NAS 用 OS（QuTS hero は ZFS 版。QNAP 機を選ぶ場合） | [提案](operations/roadmap/proposals/nas.md) |
 | 未検討 | OpenMediaVault (OMV) | Debian ベースの NAS 用 OS | — |
 | 未検討 | filebrowser/filebrowser | Web ブラウザで操作するファイルマネージャ（NAS 向け） | — |
 | 未検討 | kern/filepizza | ブラウザ間の P2P ファイル転送 | — |
