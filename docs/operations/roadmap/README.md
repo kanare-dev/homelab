@@ -107,7 +107,7 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [syslog によるネットワーク機器のログ収集](proposals/syslog-collection.md) | 検討中 | 中 | ER605・SG2210P などのログを `vm-monitoring` に集める。案 A（rsyslog）、B-1（Alloy + Loki）、B-2（Fluent Bit + Loki） |
 | [Omada Cloud](proposals/omada-cloud.md) | 検討中 | 中 | クラウドアクセスを使い続けるか、無効にするか |
 | [Cloudflare Tunnel と Split-Horizon DNS](proposals/cloudflare-tunnel.md) | 見送り | — | 他の人と共有したいニーズが出るまで着手しない |
-| [vm-infra の役割を分ける](proposals/vm-infra-split.md) | 検討中 | 高 | DNS・リバースプロキシを LXC にし、Tailscale を分ける。Tailscale の ACL と exit node |
+| [vm-infra の役割を分ける](proposals/vm-infra-split.md) | 検討中 | 中 | DNS・リバースプロキシを LXC にし、Tailscale を分ける。Tailscale の ACL と exit node |
 | [Omada コントローラーを Proxmox の外に移す](proposals/omada-controller-off-proxmox.md) | 検討中 | 低 | 別のハードを買ったときに検討する |
 | [apply のあとに ubuntu がロックされないようにする](proposals/cloud-init-ubuntu-lock.md) | 検討中 | 中 | 案 A（cloud-init の設定）、B（`cicustom`）、C（今のまま） |
 | [取り直せないデータを VM の外へバックアップする](proposals/offsite-backup.md) | 検討中 | 高 | restic と S3。Omada のバックアップの保存先 |
