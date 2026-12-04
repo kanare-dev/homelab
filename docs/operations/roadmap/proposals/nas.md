@@ -6,7 +6,7 @@
 
 ## 将来の TrueNAS 専用機
 
-NAS の導入（TrueNAS）。**将来は、NAS 専用機で TrueNAS を動かしたい**（2026-11-20、運用者の考え）。その前の段階として、下の節の「USB SSD の NAS」を試す。導入後は、PBS / restic による自動バックアップ（[ADR 0001](../../../adr/0001-no-vm-backup.md)）と、Home Assistant の `.storage/` と履歴の保護（[ADR 0011](../../../adr/0011-home-assistant-on-vm-apps.md) の再検討の条件）も見直す
+NAS の導入（TrueNAS）。**将来は、NAS 専用機で TrueNAS を動かしたい**（2026-11-20、運用者の考え）。その前の段階として、下の節の「USB SSD の NAS」を試す。運用者は、将来はバックアップを取れるようにしたいと考えている（2026-12-05。[バックアップの提案](offsite-backup.md)）。導入後は、PBS / restic による自動バックアップ（[ADR 0001](../../../adr/0001-no-vm-backup.md)）と、Home Assistant の `.storage/` と履歴の保護（[ADR 0011](../../../adr/0011-home-assistant-on-vm-apps.md) の再検討の条件）も見直す
 
 ### 専用機の候補: UGREEN DXP4800 Plus
 
