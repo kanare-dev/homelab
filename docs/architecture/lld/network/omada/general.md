@@ -79,7 +79,7 @@ ER605・SG2210P に共通の管理者のアカウントである（サイト設�
 | キー | 値 | 意味 | 理由・備考 |
 | --- | --- | --- | --- |
 | `remote-logging.remoteLog.enable` | `false` | 機器のログを syslog で送る | 受け手がまだ無い。syslog の収集は[syslog 収集の提案](../../../../operations/roadmap/proposals/syslog-collection.md) で検討中。ゲートウェイ ACL のログを使うにも、これが要る |
-| `remote-logging.remoteLog.port` | `514` | syslog のポート | 既定 |
+| `remote-logging.remoteLog.port` | 無し（画面の初期値は `514`） | syslog のポート | 2026-12-08 の実験で有効にしてから無効に戻すと、書き出しからこの項目が消えた |
 | `remote-logging.remoteLog.moreClientLog` | `false` | クライアントのログも送る | 既定 |
 
 ## mDNS の中継

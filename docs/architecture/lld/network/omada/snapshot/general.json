@@ -18,7 +18,6 @@
     "remoteLog": {
       "enable": false,
       "moreClientLog": false,
-      "port": 514,
       "resource": 0
     }
   },
