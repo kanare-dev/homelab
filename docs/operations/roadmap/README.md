@@ -113,6 +113,7 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [apply のあとに ubuntu がロックされないようにする](proposals/cloud-init-ubuntu-lock.md) | 検討中 | 中 | 案 A（cloud-init の設定）、B（`cicustom`）、C（今のまま） |
 | [取り直せないデータを VM の外へバックアップする](proposals/offsite-backup.md) | 検討中 | 高 | restic と S3。Omada のバックアップの保存先 |
 | [vm-omada のプロセス別のメモリ](proposals/omada-process-memory.md) | 検討中 | 低 | 案 A（cAdvisor）、B（process-exporter）、C（入れない） |
+| [回線断のときの経路を自動で記録する](proposals/outage-route-capture.md) | 検討中 | 中 | きっかけ（アラート、定期実行、常時）、`traceroute` か `mtr` か、保存先と期間 |
 | [回線の瞬断で UnboundProbeFailing を鳴らさない](proposals/unbound-alert-on-outage.md) | 見送り | — | 今は変えない。再検討の条件つき |
 | [実機と文書・構成図のずれを見つける](proposals/drift-detection.md) | 検討中 | 中 | 設定値と構成図の差分の検査。Omada の設定のコード化 |
 | [Authentik による SSO](proposals/authentik-sso.md) | 検討中 | 中 | ADR-0008（Authelia を見送り）の条件が変わったか、学習として試すか |
