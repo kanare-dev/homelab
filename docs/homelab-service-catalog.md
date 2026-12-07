@@ -272,6 +272,7 @@
 | 未検討 | gnmyt/myspeed | インターネット回線速度の定期測定・履歴表示（Prometheus・Alertmanager に載らない） | — |
 | 未検討 | librespeed/speedtest | セルフホストの回線速度テスト（LAN 内の速度測定にも使える） | — |
 | 未検討 | oss/smokeping | ネットワークの遅延・パケットロスの長期グラフ化 | — |
+| 検討中 | mtr | 経路と区間ごとの損失率を調べる。回線断のときの経路を記録する道具の候補 | [提案](operations/roadmap/proposals/outage-route-capture.md) |
 | 未検討 | statping-ng/statping-ng | サービス稼働監視・ステータスページ | — |
 | 未検討 | Monit | プロセス・ファイル・ホストの監視と自動復旧 | — |
 | 未検討 | Zabbix | エージェント型の統合監視プラットフォーム | — |
