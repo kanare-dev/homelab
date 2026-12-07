@@ -258,6 +258,7 @@
 | 検討中 | grafana/loki | ログ集約・検索。ネットワーク機器の syslog 用に検討中。全ホストのログ集約は見送り | [syslog 収集](operations/roadmap/proposals/syslog-collection.md)、[見送りの理由と再検討の条件](operations/roadmap/proposals/loki-alloy.md) |
 | 検討中 | grafana/alloy | syslog の受信と Loki への転送（案 B-1）。promtail の後継 | [syslog 収集](operations/roadmap/proposals/syslog-collection.md) |
 | 検討中 | fluent/fluent-bit | syslog の受信と Loki への転送（案 B-2。Alloy が RFC3164 に対応しない場合の代替） | [syslog 収集](operations/roadmap/proposals/syslog-collection.md) |
+| 未検討 | fluent/fluentd | ログの収集と転送。プラグインが多いが、Fluent Bit より重い | [syslog 収集](operations/roadmap/proposals/syslog-collection.md) |
 | 検討中 | rsyslog | syslog の受信とファイル保存（案 A。Loki の負担が大きい場合の代替） | [syslog 収集](operations/roadmap/proposals/syslog-collection.md) |
 | 見送り | grafana/promtail | Loki 用ログ収集エージェント | [見送りの理由と再検討の条件](operations/roadmap/proposals/loki-alloy.md) |
 | 見送り | influxdata/telegraf | メトリクス・ログ収集エージェント | [見送りの理由と再検討の条件](operations/roadmap/proposals/minor-candidates.md) |
