@@ -9,6 +9,7 @@
 | どのツールでプリンターに印刷するか（オープンソースの調査結果） | [ラベルプリンターを動かすツール](../proposals/label-printing-tools.md) |
 | ラベルのデータの置き方、ID の付け方、非公開のデータの扱い | [ラベルのデータの置き方と、ID の付け方](../proposals/label-data-model.md) |
 | 印刷サービス、API、MCP、Claude Code との連携 | [ラベルの印刷サービスと Claude Code の連携](../proposals/label-print-service.md) |
+| ホストのラベルの書き方と貼る場所 | [ホストのラベルの書き方](../proposals/label-format.md) |
 | ケーブルのタグの書式 | [ケーブルタグの規約](../proposals/cable-tags.md) |
 | ケーブルの色の規約 | [ケーブルの色の規約](../proposals/cable-colors.md) |
 | ラックのパッチパネルのラベル | [ラックの導入](rack.md)の Phase 5 |
@@ -40,7 +41,7 @@
 
 ### Phase 0: 印刷できることを確かめる
 
-- [ ] 24mm 幅の TZe テープ（ラミネート、白地・黒文字）で、Brother 公式のアプリから、1 枚印刷する
+- [x] Brother 公式のアプリから、1 枚印刷する（2026-12-07。12mm 幅で印刷した。書き方は[ホストのラベルの書き方](../proposals/label-format.md)）
 - [ ] 手元の TZe テープで、ケーブルに巻くラベルに使えるものを確かめる（自己融着、ラミネートなし、フレキシブル ID の有無）
 - [ ] Mac から USB で、オープンソースのツール（`ptouch-print`、Python の `ptouch`）が動くかを試す（[ツールの提案](../proposals/label-printing-tools.md)の「決めること」）
 
