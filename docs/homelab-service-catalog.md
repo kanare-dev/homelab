@@ -373,7 +373,7 @@
 | 計画中 | blakeblackshear/frigate | NVR・AI 物体検知 | [提案](operations/roadmap/proposals/frigate.md)。カメラ（[Tapo C200](architecture/lld/hardware/tapo-c200.md)）は購入済み。AP の段階 4 のあとに入れる。録画は、ストレージの基盤ができるまで最小限にする |
 | 未検討 | koush/scrypted | カメラ・デバイスの HomeKit ブリッジ | — |
 | 未検討 | oznu/homebridge | HomeKit ブリッジ | — |
-| 計画中 | eclipse-mosquitto/eclipse-mosquitto | MQTT ブローカー | [#92](https://github.com/kanare-dev/homelab/issues/92) |
+| 見送り | eclipse-mosquitto/eclipse-mosquitto | MQTT ブローカー | [理由と再検討の条件](operations/roadmap/proposals/minor-candidates.md) |
 | 未検討 | nodered/node-red | フローベースの自動化・IoT 連携 | — |
 | 未検討 | OctoPrint | 3D プリンターの Web 管理・遠隔操作 | — |
 | 未検討 | AlarmPi | Raspberry Pi で作る目覚まし時計・アラーム | — |

@@ -14,7 +14,7 @@
   - 案 A: アイエスエイの「警子ちゃん」。LAN に繋ぎ、ネットワーク経由のコマンドで点灯させる製品である。
   - 案 B: PATLITE の LAN 対応の信号灯（NH シリーズなど）。
   - 案 C: USB で接続する信号灯を買い、監視の VM（`vm-monitoring`）か Proxmox ホストに繋いで操作する。VM に USB を渡す手間と、ホストの置き場所に縛られる点が弱い。
-  - 案 D: ESP32 と LED で自作する。安く作れるが、見た目と耐久性は製品に劣る。ESP32 を使う作業（[#92](https://github.com/kanare-dev/homelab/issues/92)）と知識を共有できる。
+  - 案 D: ESP32 と LED で自作する。安く作れるが、見た目と耐久性は製品に劣る。ESP32 は、いったん使うのをやめている（[方針のない候補](minor-candidates.md)）。
 - 各機種が対応する操作の方法（HTTP、SNMP、rsh など）、ブザーの有無、PoE で給電できるか（どれも未確認）。
 - 予算と、買う時期。
 - Alertmanager との連携: Alertmanager の webhook を受けて、灯への命令に変える小さな仕組みが要る。`vm-monitoring` に置くか、Home Assistant を経由するか（n8n を使う案もある）。
