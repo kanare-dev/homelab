@@ -93,7 +93,7 @@ homelab の監視とアラート通知の仕組み。2026-10-22 の障害（[INC
 | DnsProbeFailed | AdGuard への名前解決が失敗（`dns-lab`: 内部ゾーン、`dns-external`: 外部の名前） | 2m | critical | AdGuard / CoreDNS / Unbound の停止。発報中は `ServiceProbeFailed` を抑制する |
 | TlsCertExpiringSoon / Critical | 証明書の残り日数 < 14 / < 3 | 1h / 10m | warning / critical | Let's Encrypt の自動更新の失敗（Cloudflare トークン失効など） |
 | BlackboxProbeMissing | 外形監視のメトリクスが存在しない | 10m | warning | blackbox-exporter の停止（監視の盲点） |
-| InternetDown | ルーターには ping が通るが、`1.1.1.1` と `8.8.8.8` の両方に通らない | 2m | critical | **回線断**（建物側・ISP・ルーターの WAN 側）。回線が落ちている間は Slack に届かないので、外部 Heartbeat の DOWN が先に届く。Slack は回線復旧後に届く |
+| InternetDown | ルーターには ping が通るが、直近 3 分の ping の成功率が `1.1.1.1` と `8.8.8.8` の両方で 50% 未満 | — | critical | **回線断**（建物側・ISP・ルーターの WAN 側）。回線が落ちている間は Slack に届かないので、外部 Heartbeat の DOWN が先に届く。Slack は回線復旧後に届く |
 | GatewayUnreachable | ルーター（`10.77.20.1`。Servers のゲートウェイ）に ping が通らない | 2m | critical | ルーターの停止、LAN の断、PVE の NIC 停止 |
 | InternetPacketLoss | `1.1.1.1` と `8.8.8.8` の**両方**で、パケットロスが 10 分間で 10% 超（ルーター自身に届かない間は評価しない） | 10m | warning | 回線の不安定（建物側の混雑など） |
 | InternetLatencyHigh | `1.1.1.1` への RTT（10 分平均）が 100ms 超かつ 7 日間の中央値の 3 倍超（平常値が溜まるまで評価しない） | 15m | warning | 回線・建物側のネットワークの遅延増加 |
@@ -207,7 +207,7 @@ Omada コントローラー（vm-omada :8043）<── Caddy（https://omada.lab
   | `8.8.8.8` | `internet-google` | インターネット（Google） |
 
 - **切り分け**: ルーター → 建物の共用ルーター → インターネットの順に、**どこまで届くか・どこから遅いか**を Grafana「Internet Connectivity」で見る。建物の共用ルーターまでで遅延が増えていれば建物内、そこまで低くてその先で増えていれば ISP 側。
-- **回線断**: ルーターに届くのに `1.1.1.1` と `8.8.8.8` の両方に届かない状態が 2 分続くと `InternetDown`。片方だけ失敗するなら、その宛先側の問題とみなして発報しない。回線断の間は、遅延・パケットロスの通知と、外の名前解決の失敗（`DnsProbeFailed` の `dns-external`）を抑制する。
+- **回線断**: ルーターに届くのに、直近 3 分の ping の成功率が `1.1.1.1` と `8.8.8.8` の両方で 50% 未満になると `InternetDown`。「2 分連続で失敗」を条件にしていたときは、1 回の成功で待ち時間が戻り、途切れ途切れの断（2026-11-27、2026-12-07）で鳴らなかった（[#163](https://github.com/kanare-dev/homelab/issues/163)）。片方だけ失敗するなら、その宛先側の問題とみなして発報しない。回線断の間は、遅延・パケットロスの通知と、外の名前解決の失敗（`DnsProbeFailed` の `dns-external`）を抑制する。
 - **遅延**: `1.1.1.1` への RTT（10 分平均）が、7 日間の中央値の 3 倍かつ 100ms を超えて 15 分続くと `InternetLatencyHigh`。平常値が溜まる前（約 2 日分）は評価しない。しきい値は `alerts.yml` の `3`（倍率）と `0.1`（下限）で変える。2026-11-09 に、平日昼の 50〜65ms 程度の揺らぎ（体感なし）で頻発したため、2 倍・50ms・10 分から引き上げた。
 - **パケットロス**: `1.1.1.1` と `8.8.8.8` の両方で 10 分間のロスが 10% を超え、かつルーター自身に届いている状態が 10 分続くと `InternetPacketLoss`。片方だけなら、その宛先側の問題とみなして発報しない。LAN 側の障害や作業でルーターごと落ちている間は評価しない（`GatewayUnreachable` が担当する）。2026-11-09 に、2026-11-08 の SG2210P の事故（[インシデント](../../../operations/incidents/2026-11-08-sg2210p-native-vlan-overwrite.md)）や、1〜3 発落ちるだけの数分のバースト（過去 7 日で 10 回発報、体感なし）で誤って鳴ったため、これらの条件を足した。同じ条件を過去 7 日に当てはめると発報は 0 回
 - **建物の共用ルーター宛て**: ICMP に応答しない構成だと誤報になるため、アラートにせず、確認用のグラフだけにしている。上流が変わったとき（引っ越しなど）は `prometheus.yml` の `blackbox_icmp` の宛先を直す（[回線と WAN](../../hld/05-network.md#回線と-wan)）。

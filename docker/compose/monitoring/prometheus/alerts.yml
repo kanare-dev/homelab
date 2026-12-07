@@ -270,16 +270,17 @@ groups:
       # 片方だけ失敗するなら、その宛先側の問題とみなして発報しない。
       # 回線が落ちている間は Slack に届かない。Healthchecks.io の DOWN（外部 Heartbeat）が先に届く。
       # Slack の通知は、回線が戻ってから届く
+      # 「2 分連続で失敗」にすると、1 回の成功で待ち時間が戻り、途切れ途切れの断を取りこぼす。
+      # そのため、直近 3 分の成功率で判定する（for は付けない）
       - alert: InternetDown
         expr: |
-          probe_success{service="internet-cloudflare"} == 0
-          and on() probe_success{service="internet-google"} == 0
+          avg_over_time(probe_success{service="internet-cloudflare"}[3m]) < 0.5
+          and on() avg_over_time(probe_success{service="internet-google"}[3m]) < 0.5
           and on() probe_success{service="gateway"} == 1
-        for: 2m
         labels:
           severity: critical
         annotations:
-          summary: "インターネットに届かない（1.1.1.1 と 8.8.8.8 の両方に ping が通らない）"
+          summary: "インターネットに届かない（直近 3 分、1.1.1.1 と 8.8.8.8 の両方への ping が半分より多く失敗）"
           description: "ルーター（10.77.20.1）には届いている。Grafana「Internet Connectivity」の「建物の共用ルーター」が通っていれば ISP・建物の先、通っていなければ建物側（共用ルーター・ONU）を疑う。ルーターの WAN 側の再起動も試す。"
 
       - alert: GatewayUnreachable
