@@ -19,7 +19,7 @@ Omada コントローラー（`vm-omada`）と、それが管理する ER605・S
 | --- | --- |
 | VM | `vm-omada`（VMID 112、`10.77.10.3`、VLAN10、NIC 1 枚）。2 vCPU、メモリ 4GB（2026-11-09 に 3GB から増やした）、ディスク 20G。起動は自動（順序 6） |
 | コントローラー | Omada Controller 6.3.0.111。Docker（`mbentley/omada-controller:6.3.0.111`、host ネットワーク）。`docker/compose/omada/docker-compose.yml`、Ansible の `omada.yml` |
-| メモリの上限 | Java ヒープ最大 768MB（`JAVA_MAX_HEAP_SIZE`）、MongoDB の WiredTiger キャッシュ 0.25GB（`MONGOD_EXTRA_ARGS`）、コンテナ全体で 2.5GB（`mem_limit`）。VM にスワップは無い。上限の根拠は [INC-2026-11-09](../../../operations/incidents/2026-11-09-omada-memory-exhaustion.md) |
+| メモリの上限 | Java ヒープ最大 768MB（`JAVA_MAX_HEAP_SIZE`）、MongoDB の WiredTiger キャッシュ 0.25GB（`MONGOD_EXTRA_ARGS`）、コンテナ全体で 3GB（`mem_limit`。2026-11-30 に 2.5GB から上げた）。VM にスワップは無い。上限の根拠は [INC-2026-11-09](../../../operations/incidents/2026-11-09-omada-memory-exhaustion.md) |
 | データ | `/opt/omada/data`、ログ `/opt/omada/logs` |
 | 反映 | `make setup-omada` |
 | ポート | 管理 HTTPS 8043、管理 HTTP 8088、ポータル 8843。機器との通信は UDP 29810（自動検出）、TCP 29811〜29816。UFW で絞る（`ansible/inventory/group_vars/omada/vars.yml`） |
@@ -102,6 +102,7 @@ TP-Link SG2210P V5.30（`sw01`、`10.77.10.2`）。有線のハブを兼ねる P
 | 2026-12-02 | [EAP653・コントローラー] Wi-Fi の無線を AP 1 台に合わせた（[ADR-0051](../../../adr/0051-wifi-radio-for-single-ap.md)、#133）。`ap01` の 2.4GHz を 20MHz、5GHz を 80MHz・範囲 36〜48 にした（チャネルは自動で 6 と 36 になった）。サイトのワイヤレス機能で、メッシュと高速ローミングを無効にした（従う項目は画面から消えた）。書き出しの差分は `radio-config` の `channelWidth` と `channelRange` だけ。AP は再起動しなかった |
 | 2026-12-02 | [EAP653] `ap01` のファームウェアを、コントローラーのワンタイムアップデート（安定チャネル）で 1.4.7 Build 20260522 から 1.5.6 Build 20260629 Rel. 20690 に上げた。更新のあと、`10.77.10.4` で戻った。書き出しの差分は `devices.json` の版だけで、設定値は変わらなかった。ER605 と SG2210P は、新しい版が無いので更新していない（ER605 は JP 版の一覧も確かめた） |
 | 2026-12-01 | [EAP653] `ap01` の LED を、機器ごとの設定でオフにした（#130）。書き出しの差分は `ledSetting` の `2` → `0` だけで、ほかの値は変わらなかった |
+| 2026-11-30 | [コントローラー] exporter を入れたあと、コンテナが上限の 93.7% を使っていたので、`mem_limit` を 2.5GB から 3GB に上げた（2026-12-07 に追記） |
 | 2026-11-30 | [コントローラー] `cam01`（Tapo C200）に、IoT の DHCP 予約 `10.77.50.50` を付けた（#124）。カメラの電源を入れ直すと、`10.77.50.104` から移った。A レコードも足した |
 | 2026-11-30 | [コントローラー・EAP653] 段階 4（[段階 4 の作業](../../../operations/changes/network-stage-4-ap.md)、#102）。SSID `Onda`・`Onda-IoT`・`Onda-Guest` を作った。Buffalo を外し、`sw01` の p3 を `trunk-ap` にし、EAP653 を採用して `ap01`・`10.77.10.4`（静的）にした。mDNS の中継 `mdns-trusted-iot` を有効にし、Google Cast を足した。Trusted の 3 台に DHCP 予約を付け、Mac の Wi-Fi 側を `canales-macbook-pro-m5` と名付けた。IoT の機器は、運用者が同じ日に `Onda-IoT` に移した（テレビは、ミラーリングのため仮に `Onda`） |
 | 2026-11-30 | [SG2210P] ポートを、役割ごとのポートプロファイルに移した（[ADR-0050](../../../adr/0050-switch-ports-by-role-profiles.md)、[ポートプロファイルへの移行](../../../operations/changes/switch-port-profiles.md)、#119）。プロファイルを 5 つ作り、p1・p2・p5〜p10 を「プロファイルに従う」にした。p8 は、タグ付きをすべてブロックにした。ほかのポートの `vlan-membership` は変わらず、`make acl-check` は 35 件すべて PASS、機器の再起動は無し |
