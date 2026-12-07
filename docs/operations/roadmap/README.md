@@ -97,7 +97,7 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [ラックの導入と 3D プリントのマウント](vision/rack.md) | 未着手 | 低 | 10 インチラックに M70q・ER605・SG2210P を載せる。マウントの調達、パッチパネル、移設、Phase 1〜5 |
 | [Proxmox のクラスタ化と HA](vision/proxmox-cluster-ha.md) | 未着手 | 低 | 3 台のクラスタ、ストレージとバックアップの分離、HA。段階 (1)〜(5) |
 | [ドキュメント体系の整理](vision/docs-reorganization.md) | 一部が進行中 | 中 | テンプレート、古い文書の整理、パラメーターシート、運用ルールの一本化 |
-| [Label as Code（ホームラボの物理資産のラベル）](vision/label-as-code.md) | 未着手 | 中 | PT-P710BT で、機器・ケーブル・収納のラベルを、データとデザインをコードで管理して作る。Phase 0〜5 |
+| [Label as Code（ホームラボの物理資産のラベル）](vision/label-as-code.md) | 未着手 | 高 | PT-P710BT で、機器・ケーブル・収納のラベルを、データとデザインをコードで管理して作る。Phase 0〜5 |
 
 ## 提案
 
@@ -128,13 +128,13 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [CO2 濃度の監視](proposals/co2-monitoring.md) | 検討中 | 低 | センサーの機種としきい値 |
 | [ネットワーク対応の三色灯でアラートを知らせる](proposals/signal-tower.md) | 検討中 | 低 | 案 A（警子ちゃん）、B（PATLITE の LAN 対応品）、C（USB 接続）、D（ESP32 で自作）。Alertmanager との連携、点灯のルール、置く VLAN |
 | [加湿器を遠隔・自動で動かす](proposals/remote-humidifier.md) | 検討中 | 低 | 案 A（スマートプラグ）、B（SwitchBot の赤外線）、C（Wi-Fi 対応の機種）。Home Assistant の自動化と湿度のアラート |
-| [ケーブルタグの規約](proposals/cable-tags.md) | 検討中 | 中 | タグに書く内容と書式、タグの種類、パッチパネルとの関係 |
+| [ケーブルタグの規約](proposals/cable-tags.md) | 検討中 | 高 | タグに書く内容と書式、タグの種類、パッチパネルとの関係 |
 | [ケーブルの色の規約](proposals/cable-colors.md) | 検討中 | 低 | 案 A（今の色に役割を割り当てる）、B（色付きのブーツ・タグ）、C（買い替えのときにそろえる） |
 | [Cisco の IP 電話と自宅の内線](proposals/ip-phone.md) | 検討中 | 低 | MPP（3PCC）版の機種、Asterisk・FreePBX、Voice VLAN、PoE の予算 |
 | [メディアサーバー](proposals/media-server.md) | 検討中 | 中 | Jellyfin、Plex、Emby のどれにするか。置き場所とメディアの置き場所 |
 | [テレビを統合する](proposals/tv-integration.md) | 検討中 | 低 | やりたいことが、まだ決まっていない |
-| [ゲスト Wi-Fi のキャプティブポータルと QR コード](proposals/guest-wifi-portal.md) | 検討中 | 高 | 案 A（PSK と QR コードだけ）、B（PSK と認証なしのポータル）、C（オープンとパスワード・バウチャー）。QR コードを公開しない作り方 |
-| [Wi-Fi のヒートマップ](proposals/wifi-heatmap.md) | 検討中 | 高 | 案 A（Omada のマップで予測）、B（NetSpot などで実測）、C（両方）。間取りの画像の置き場所 |
+| [ゲスト Wi-Fi のキャプティブポータルと QR コード](proposals/guest-wifi-portal.md) | 検討中 | 中 | 案 A（PSK と QR コードだけ）、B（PSK と認証なしのポータル）、C（オープンとパスワード・バウチャー）。QR コードを公開しない作り方 |
+| [Wi-Fi のヒートマップ](proposals/wifi-heatmap.md) | 検討中 | 中 | 案 A（Omada のマップで予測）、B（NetSpot などで実測）、C（両方）。間取りの画像の置き場所 |
 | [uptime-kuma](proposals/uptime-kuma.md) | 見送り | — | 外形監視とステータスページ |
 | [Loki + Grafana Alloy](proposals/loki-alloy.md) | 見送り | — | 全ホストの journald と Docker のログの収集 |
 | [回線速度の定期測定（Speedtest）](proposals/speedtest.md) | 見送り | — | 回線の速度の定期測定 |
