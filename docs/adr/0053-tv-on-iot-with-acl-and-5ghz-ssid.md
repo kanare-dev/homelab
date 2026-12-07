@@ -71,7 +71,7 @@
 | 機器 | 5GHz | 扱い |
 | --- | --- | --- |
 | Kindle Paperwhite（第 12 世代、`ereader01`） | 対応 | `Onda-IoT-5G` に移した |
-| Echo Dot 第 5 世代（`speaker01`） | 対応 | 移していない。移すと、本体のアクションボタンの操作が要る。戻すときも同じで、5GHz が不安定な場所では、戻す手間が出る |
+| Echo Dot 第 5 世代（`speaker01`） | 対応 | 移していない。移すと、本体のアクションボタンの操作が要る。戻すときも同じで、5GHz が不安定な場所では、戻す手間が出る。2026-12-08 に、運用者が移すと決めた（[#169](https://github.com/kanare-dev/homelab/issues/169)） |
 | SwitchBot Hub 2（`hub01`） | 非対応 | `Onda-IoT` のまま |
 | Tapo C200（`cam01`） | 非対応 | `Onda-IoT` のまま |
 

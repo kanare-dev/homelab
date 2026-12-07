@@ -405,7 +405,7 @@ def layout():
         ("iphone.png", f"<i>canales-iphone-14</i><br>{ip('DHCP reserved')}<br>Apple iPhone 14", False, None),
         ("ipad.png", f"<i>canales-ipad-a16</i><br>{ip('DHCP reserved')}<br>Apple iPad (A16)", False, None),
         # Mac と仕事用の PC は、ドックの有線とは別に、Wi-Fi でも繋ぐ（Omada では別のクライアント。ADR-0046）
-        ("macbook.png", f"<i>canales-macbook-pro-m5</i><br>{ip('DHCP')}<br>Apple MacBook Pro (M5)", False, None),
+        ("macbook.png", f"<i>canales-macbook-pro-m5</i><br>{ip('DHCP reserved')}<br>Apple MacBook Pro (M5)", False, None),
         ("windows-laptop.png", f"<i>worklaptop01</i><br>{ip('DHCP')}<br>Windows laptop<br>Corporate VPN", False, None),
     ], ZW - 40, gap=70)
 
@@ -414,13 +414,13 @@ def layout():
     text("<b>VLAN50 IoT</b>", tx + 10, iy + 5, 240, 30)
     ssid(tx + 30, iy + 45, "Onda-IoT", ["WPA2, 2.4 GHz only", "No client isolation"], [
         ("switchbot-hub-2.png", f"<i>hub01</i><br>{ip('DHCP')}<br>SwitchBot Hub 2", False, None),
-        ("echo-dot.png", f"<i>speaker01</i><br>{ip('DHCP')}<br>Amazon Echo Dot (5th gen)", False, None),
         ("tapo-c200.png", f"<i>cam01</i><br>{ip('DHCP reserved')}<br>TP-Link Tapo C200<br>RTSP {ip(':554')}", False, None),
     ], ZW - 30, gap=72)
-    # 5GHz に対応した機器（テレビ、Kindle）は、5GHz だけの SSID に繋ぐ（ADR-0053）
-    ssid(tx + 30, iy + 378, "Onda-IoT-5G", ["5 GHz only"], [
+    # 5GHz に対応した機器（テレビ、Kindle、Echo Dot）は、5GHz だけの SSID に繋ぐ（ADR-0053）
+    ssid(tx + 30, iy + 306, "Onda-IoT-5G", ["5 GHz only"], [
         ("tv.png", f"<i>tv01</i><br>{ip('DHCP reserved')}<br>Sony BRAVIA KJ-43X81L", False, None),
         ("kindle.png", f"<i>ereader01</i><br>{ip('DHCP')}<br>Amazon Kindle Paperwhite SE (12th gen)", False, None),
+        ("echo-dot.png", f"<i>speaker01</i><br>{ip('DHCP')}<br>Amazon Echo Dot (5th gen)", False, None),
     ], ZW - 30, gap=72)
     gx2 = tx + ZW + 20                                  # Guests の枠の左端
     zone(60, gx2, iy, ZW, 620)
