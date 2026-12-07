@@ -16,3 +16,44 @@
 - VMID: 分割で作る LXC は、最初から新しい VMID の規則（`VLAN ID × 100 + 第 4 オクテット`。[ADR-0026](../../../adr/0026-vmid-from-vlan-and-octet.md)）で作れる（付け替えが要らない）。今の `vm-infra`（VMID 111。付け替えると 2010）は、LXC に置き換わって、なくなる。VMID の付け替え（[#85](https://github.com/kanare-dev/homelab/issues/85)）の対象が、1 台減る。
 - 順序（運用者の考え、2026-11-20）: **ACL を絞ってから**行う。ACL の許可元・許可先が、役割ごとの IP（[ADR-0025](../../../adr/0025-address-octets-by-role.md)）で書ければ、あとで置き場所を変えても、IP を引き継げば、ACL を直さずに済む（DNS・プロキシの新しい LXC に、今の `10.77.20.10` を引き継ぐか、新しい IP にして ACL を直すかは、そのとき決める）。
 - 採用を決めたら、設計書（[システム構成・環境](../../../architecture/hld/01-system.md)、[DNS](../../../architecture/lld/network/dns.md)）と ADR に移す。
+
+## 推している構成（2026-12-07、検討中）
+
+2026-12-07 に、運用者は次の方向に基本的に賛成した。採用は決めていない。
+
+使い分けは「家の中の基盤は LXC に直接入れる。外との境界と、Docker のアプリは VM に置く」の 1 行で説明できる形にする。管理の仕方が 2 通りになるので、採用するときは、この使い分けを ADR に書く。LXC の名前は `ct-` で始める。
+
+| 役割 | 案 A（ct / ct / vm） | 案 B（ct / vm / vm） |
+| --- | --- | --- |
+| DNS（AdGuard Home、CoreDNS、Unbound） | LXC `ct-dns` | LXC `ct-dns` |
+| リバースプロキシ（Caddy） | LXC `ct-proxy` | VM で Docker Compose のまま |
+| Tailscale | 小さな VM | 小さな VM |
+
+DNS の 3 つは、名前解決という 1 つの役割なので、さらに分けない。CoreDNS は、すでに Docker を使わず直接入れているので（`ansible/roles/coredns`）、書き直すのは AdGuard Home と Unbound である。
+
+案 A と B は、Caddy の扱いで決める。今の Caddy は、Cloudflare の DNS プラグインを組み込んでビルドしている（`docker/compose/reverse-proxy/Dockerfile`）。LXC に直接入れるときにビルドと更新が重くなるなら、案 B にする。
+
+実用性だけなら、3 つとも VM で Docker Compose のままにするのが一番手間が少ない。それでも LXC を使うのは、構成を整理することと、LXC を学ぶことが目的だからである。
+
+### IP の持たせ方
+
+今の `10.77.20.10` は、DNS の宛先と、Caddy の送信元・宛先の両方に使っている。DNS に `10.77.20.10` を残すと、DHCP が配る DNS を変えずに済む。代わりに、次の参照は、Caddy の新しい IP に直す。
+
+- `dns_records` のうち、Caddy 経由の名前
+- `vm-apps` の UFW（8123）、Home Assistant の `trusted_proxies`、FreshRSS の `TRUSTED_PROXY`
+- Omada の IP グループ `grp-vm-infra` を使う ACL（使っている規則は未確認。GUI の変更なので文書が先）
+
+[DNS の冗長化](dns-redundancy.md)を考えると、`ct-dns` には自分の IP（例: `10.77.20.15`）を持たせ、`10.77.20.10` は DNS のサービス用の IP として足すのがよい。VMID は第 4 オクテットから決まる（[ADR-0026](../../../adr/0026-vmid-from-vlan-and-octet.md)）ので、`.10` をホストの IP にすると、あとで分けるときに VMID の付け直しになるためである。
+
+### 先に確かめること
+
+- Tailscale の Split DNS は、`vm-infra` の Tailscale の IP を指している。DNS を分けるときは、向き先を `10.77.20.10`（サブネット経由）に変える。
+- `PveVmStopped` などの監視は、VM を前提にしている。LXC が対象になるかは未確認である。
+- unprivileged の LXC で、追加の IP（keepalived を使う場合を含む）と node_exporter が期待どおりに動くかは未確認である。
+
+### 進める順序
+
+1. Lab に試しの LXC を作り、Caddy のビルドと監視を確かめて、案 A か B かを決める。
+2. `ct-dns` を `vm-infra` と並べて立て、名前解決を確かめてから `10.77.20.10` を移す。戻すときは、`10.77.20.10` を `vm-infra` に返す。
+3. リバースプロキシを移す。
+4. [#105](https://github.com/kanare-dev/homelab/issues/105) の記録が終わってから Tailscale を移し、`vm-infra` を消す。
