@@ -418,13 +418,13 @@ def layout():
     text("<b>VLAN50 IoT</b>", tx + 10, iy + 5, 240, 30)
     ssid(tx + 30, iy + 45, "Onda-IoT", ["WPA2, 2.4 GHz only", "No client isolation"], [
         ("switchbot-hub-2.png", f"<i>hub01</i><br>{ip('DHCP')}<br>SwitchBot Hub 2", False, None),
-        ("echo-dot.png", f"<i>speaker01</i><br>{ip('DHCP')}<br>Amazon Echo Dot (5th gen)", False, None),
         ("tapo-c200.png", f"<i>cam01</i><br>{ip('DHCP reserved')}<br>TP-Link Tapo C200", False, None),
     ], ZW - 30, gap=72)
-    # 5GHz に対応した機器（テレビ、Kindle）は、5GHz だけの SSID に繋ぐ（ADR-0053）
-    ssid(tx + 30, iy + 358, "Onda-IoT-5G", ["5 GHz only"], [
+    # 5GHz に対応した機器（テレビ、Kindle、Echo Dot）は、5GHz だけの SSID に繋ぐ（ADR-0053）
+    ssid(tx + 30, iy + 306, "Onda-IoT-5G", ["5 GHz only"], [
         ("tv.png", f"<i>tv01</i><br>{ip('DHCP reserved')}<br>Sony BRAVIA KJ-43X81L", False, None),
         ("kindle.png", f"<i>ereader01</i><br>{ip('DHCP')}<br>Amazon Kindle Paperwhite SE (12th gen)", False, None),
+        ("echo-dot.png", f"<i>speaker01</i><br>{ip('DHCP')}<br>Amazon Echo Dot (5th gen)", False, None),
     ], ZW - 30, gap=72)
     gx2 = tx + ZW + 20                                  # Guests の枠の左端
     zone(60, gx2, iy, ZW, 600)
