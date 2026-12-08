@@ -19,4 +19,4 @@
 - **確定（観測した事実）**、**推定**、**未確認**を区別する。時刻が分からないときは推測せず「未確認」と書く。
 - blameless。個人ではなく仕組みを対象にする。
 - 機密値（トークン、パスワードなど）は書かない。
-- 記録を追加したら、この表と [docs/README.md](../../README.md)、[Runbook の README](../runbooks/README.md) の障害記録へのリンクを更新する。再発防止で構成を変えたら [04-reliability.md](../../architecture/hld/02-reliability.md) の表にも足す。
+- 記録を追加したら、この表と [docs/README.md](../../README.md)、[Runbook の README](../runbooks/README.md) の障害記録へのリンクを更新する。再発防止で構成を変えたら [02-reliability.md](../../architecture/hld/02-reliability.md) の表にも足す。
