@@ -62,7 +62,7 @@ def cable(points, kind="trunk"):
 
 
 def layout():
-    text("<b>物理構成図</b>（段階 3 の完了後。有線）", 40, 14, 600, 28, cls="head")
+    text("<b>物理構成図</b>（段階 4 の完了後。有線）", 40, 14, 600, 28, cls="head")
 
     # 建物の共用ルーター ---------------------------------------------------------------
     box(40, 60, 280, 110)
@@ -136,7 +136,7 @@ def layout():
     text("ディスプレイ経由<br>（有線 LAN）", 1014, 756, 140, 40, cls="el")
 
     box(470, 810, 280, 80, "dev ghost")
-    text("<b>Wi-Fi 端末</b><br>SSID: Onda・Onda-IoT・Onda-Guest", 486, 826, 250, 50)
+    text("<b>Wi-Fi 端末</b><br>SSID: Onda・Onda-IoT<br>Onda-IoT-5G・Onda-Guest", 486, 818, 250, 66)
     cable([(610, 770), (610, 810)], "air")
     text("Wi-Fi（無線）", 624, 780, 140, 20, cls="el")
 
@@ -218,7 +218,7 @@ def build():
     layout()
     html = ('<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
-            '<title>物理構成図（段階 3 の完了後）</title>\n<style>' + css() + '</style>\n'
+            '<title>物理構成図（段階 4 の完了後）</title>\n<style>' + css() + '</style>\n'
             '<script>if(location.hash==="#dark")document.documentElement.dataset.theme="dark";'
             'if(location.hash==="#light")document.documentElement.dataset.theme="light"</script>\n</head>\n<body>\n'
             '<div class="canvas">\n' + "\n".join(out) + "\n</div>\n</body>\n</html>\n")

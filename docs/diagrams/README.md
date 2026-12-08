@@ -29,7 +29,7 @@ ER605 と SG2210P を入れて VLAN に分けた**最終形（to-be）**。管�
 
 ### 物理構成図（`physical-diagram/`）
 
-どの機器のどのポートを、どの機器のどのポートに繋ぐかを、一目で見るための図。段階 3 の完了後の、有線の最終形。機器は四角、ポートは四角（WAN・trunk・access VLAN30・未使用を色で区別）、ケーブルは線（太さと色で種類を区別）で描く。ケーブルの種類（今ある長いケーブル A・B・C と、買い足す短いケーブル）と、ポートごとの VLAN（tagged / untagged）も載せた。VM・サービス・IP は、[to-be の構成図](#to-be-の構成図-vlan-化のあとto-be-diagram)に任せる。内容は、[移行計画](../operations/roadmap/archive/er605-sg2210p-migration-plan.md)の「段階 3 の後」「ケーブルと電源」と、[ER605](../architecture/lld/network/omada-controller.md#er605ルーター)・[SG2210P](../architecture/lld/network/omada-controller.md#sg2210pスイッチ) のポート表による。**本体は、生成スクリプト [`physical-diagram/make-physical-diagram.py`](physical-diagram/make-physical-diagram.py)**。
+どの機器のどのポートを、どの機器のどのポートに繋ぐかを、一目で見るための図。段階 4 の完了後の、有線の最終形。機器は四角、ポートは四角（WAN・trunk・access VLAN30・未使用を色で区別）、ケーブルは線（太さと色で種類を区別）で描く。ケーブルの種類（今ある長いケーブル A・B・C と、買い足す短いケーブル）と、ポートごとの VLAN（tagged / untagged）も載せた。VM・サービス・IP は、[to-be の構成図](#to-be-の構成図-vlan-化のあとto-be-diagram)に任せる。内容は、[移行計画](../operations/roadmap/archive/er605-sg2210p-migration-plan.md)の「段階 3 の後」「ケーブルと電源」と、[ER605](../architecture/lld/network/omada-controller.md#er605ルーター)・[SG2210P](../architecture/lld/network/omada-controller.md#sg2210pスイッチ) のポート表による。**本体は、生成スクリプト [`physical-diagram/make-physical-diagram.py`](physical-diagram/make-physical-diagram.py)**。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="physical-diagram/physical-diagram-dark.png">
@@ -83,7 +83,7 @@ VLAN の間で、どの向きの新規の接続を許すかを、一目で見る
 | --- | --- |
 | `to-be-diagram/` | to-be の構成図（最終形）。生成スクリプト `make-to-be-diagram.py`（本体）、書き出した `to-be-diagram.html`・`to-be-diagram.png`・`to-be-diagram-dark.png` |
 | `as-is-diagram/` | 現状の構成図（**常に実機の状態を表す。削除しない**）。生成スクリプト `make-as-is-diagram.py`（本体）、書き出した `as-is-diagram.html`・`as-is-diagram.png`・`as-is-diagram-dark.png` |
-| `physical-diagram/` | 物理構成図（段階 3 の完了後の配線）。生成スクリプト `make-physical-diagram.py`（本体）、書き出した `physical-diagram.html`・`physical-diagram.png`・`physical-diagram-dark.png` |
+| `physical-diagram/` | 物理構成図（段階 4 の完了後の配線）。生成スクリプト `make-physical-diagram.py`（本体）、書き出した `physical-diagram.html`・`physical-diagram.png`・`physical-diagram-dark.png` |
 | `acl-matrix/` | VLAN 間の通信マトリクス（ゲートウェイの ACL）。生成スクリプト `make-acl-matrix.py`（本体）、書き出した `acl-matrix.html`・`acl-matrix.png`・`acl-matrix-dark.png` |
 | `fonts/` | HTML 図（to-be、as-is、物理構成図、通信マトリクス）が埋め込むフォント（Geist、JetBrains Mono。OFL） |
 | `assets/` | アイコン素材（**Git 管理外**。無ければ取得する） |
