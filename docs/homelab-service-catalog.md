@@ -415,8 +415,9 @@
 | 未検討 | ich777/krusader | ファイルマネージャ | — |
 | 導入済み | siteboon/claudecodeui | Claude Code をリモート管理する Web UI（CloudCLI UI） | [vm-code](architecture/lld/dev/vm-code.md) |
 | 導入済み | n8n-io/n8n | ワークフロー自動化 | [n8n](architecture/lld/apps/n8n.md) |
-| 未検討 | Renovate | 依存・Docker イメージのバージョン更新の自動 PR | — |
-| 未検討 | Dependabot | GitHub 標準の依存更新の自動 PR | — |
+| 検討中 | Renovate | 依存・Docker イメージのバージョン更新の自動 PR | [提案](operations/roadmap/proposals/update-policy.md) |
+| 検討中 | Dependabot | GitHub 標準の依存更新の自動 PR | [提案](operations/roadmap/proposals/update-policy.md) |
+| 検討中 | unattended-upgrades | Ubuntu のセキュリティ更新の自動適用 | [提案](operations/roadmap/proposals/update-policy.md) |
 | 導入済み | mosh | 切れにくい SSH 代替（`vm-code` で利用） | [vm-code](architecture/lld/dev/vm-code.md) |
 | 導入済み | GitHub CLI (gh) | GitHub 操作の CLI（`vm-code` で利用） | [vm-code](architecture/lld/dev/vm-code.md) |
 | 導入済み | freshrss/freshrss | RSS リーダー | [FreshRSS](architecture/lld/apps/freshrss.md) |
