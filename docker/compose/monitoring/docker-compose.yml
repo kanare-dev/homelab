@@ -23,6 +23,7 @@ services:
       - "--storage.tsdb.retention.time=30d"
       - "--storage.tsdb.retention.size=5GB"   # 暫定値。実測に基づいて調整
       - "--web.enable-lifecycle"
+      - "--enable-feature=promql-experimental-functions"   # sort_by_label（Grafana のバーの並び順）に使う
     logging: *default-logging
     networks:
       - monitoring
