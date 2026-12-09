@@ -113,6 +113,7 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [Omada コントローラーを Proxmox の外に移す](proposals/omada-controller-off-proxmox.md) | 検討中 | 低 | 別のハードを買ったときに検討する |
 | [apply のあとに ubuntu がロックされないようにする](proposals/cloud-init-ubuntu-lock.md) | 検討中 | 中 | 案 A（cloud-init の設定）、B（`cicustom`）、C（今のまま） |
 | [取り直せないデータを VM の外へバックアップする](proposals/offsite-backup.md) | 検討中 | 高 | restic と S3。Omada のバックアップの保存先 |
+| [更新の方針と、自動更新の範囲](proposals/update-policy.md) | 検討中 | 中 | OS、コンテナ、PVE、ファームウェアを、どの基準で更新するか。案 A（きっかけで上げる）、B（月に 1 回）。OS のセキュリティ更新の自動化、Renovate か Dependabot か |
 | [vm-omada のプロセス別のメモリ](proposals/omada-process-memory.md) | 検討中 | 低 | 案 A（cAdvisor）、B（process-exporter）、C（入れない） |
 | [回線断のときの経路を自動で記録する](proposals/outage-route-capture.md) | 検討中 | 中 | きっかけ（アラート、定期実行、常時）、`traceroute` か `mtr` か、保存先と期間 |
 | [回線の瞬断で UnboundProbeFailing を鳴らさない](proposals/unbound-alert-on-outage.md) | 見送り | — | 今は変えない。再検討の条件つき |
