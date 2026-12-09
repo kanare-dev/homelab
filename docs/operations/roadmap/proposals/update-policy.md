@@ -8,19 +8,25 @@ OS、コンテナ、PVE、ネットワーク機器のファームウェアを、
 
 今の方針は、[第3章 運用・保守](../../../architecture/hld/03-operations.md#更新の方針)に表で書いてあるが、現状の記録にとどまり、更新の基準や頻度は書いていない。OS の更新は手動で、自動更新は入っていない（[更新手順](../../runbooks/02-updates.md)）。更新が必要なものも、種類によって性質が違う。
 
-| 対象 | 今の状態 |
-| --- | --- |
-| Ubuntu の OS（各 VM） | 手動。自動更新は入っていない |
-| PVE | 手動。9.1 から 9.3 への更新が未実施（[#86](https://github.com/kanare-dev/homelab/issues/86)） |
-| コンテナのソフト | 版を固定したものと、`latest` のもの（Prometheus、Alertmanager、blackbox-exporter、Grafana、Homepage、Unbound）が混在している。固定は [#172](https://github.com/kanare-dev/homelab/issues/172) で扱う |
-| ネットワーク機器のファームウェア | 手動。Omada コントローラーの画面と、Grafana の「Firmware upgrades」で、更新があることだけ分かる |
+| 区分 | 対象 | 今の状態 |
+| --- | --- | --- |
+| OS | Ubuntu（各 VM） | 手動。自動更新は入っていない |
+| OS | PVE ホスト | 手動。9.1 から 9.3 への更新が未実施（[#86](https://github.com/kanare-dev/homelab/issues/86)） |
+| OS | VM のテンプレート（9000）と、Ubuntu の版の期限 | 新しい VM は、テンプレートの古い版から始まる。26.04 への移行は [#84](https://github.com/kanare-dev/homelab/issues/84) |
+| OS の外の apt | Docker Engine（Docker の公式リポジトリから入れている） | 自動更新の既定は Ubuntu の更新だけなので、別に許可しないと対象に入らない |
+| コンテナ | Omada コントローラー、Home Assistant、n8n、FreshRSS、Prometheus、Grafana など | 版を固定したものと、`latest` のもの（Prometheus、Alertmanager、blackbox-exporter、Grafana、Homepage、Unbound）が混在している。固定は [#172](https://github.com/kanare-dev/homelab/issues/172) で扱う |
+| ファームウェア | ER605、SG2210P、EAP653、Buffalo（WSR-1800AX4P）、ThinkCentre（M70q）の BIOS | 手動。Omada の機器は、コントローラーの画面と、Grafana の「Firmware upgrades」で、更新があることだけ分かる |
+| IoT の機器 | SwitchBot Hub 2、テレビ、スピーカー、カメラ（Tapo C200） | 各社のアプリの設定による。自動で更新されるかは未確認 |
+| 道具 | Terraform Provider（RC を固定）、Ansible のコレクション、GitHub Actions、CI の lint の道具 | 手動。CI の lint が、壊れたことだけ知らせる |
 
 2026-12-09 に、Omada コントローラーの新しい版（6.3.0.112）が出ていることに気づいたのが、きっかけである。このイメージの版は、おおむね 1〜2 か月ごとに出る。
 
 決めること:
 
 - 更新の基準: 案 A は、周期を決めず、きっかけで上げる（セキュリティの修正が入った、今困っている不具合が直る、欲しい機能が入った、版が 2 つ以上離れた）。あわせて、半年に 1 回、対象と版を棚卸しする。案 B は、月に 1 回のように周期を決める。案 B は、確実だが、1 人の趣味の運用では続かないおそれがある。
-- 自動更新の範囲: OS のセキュリティ更新だけを自動にする案（`unattended-upgrades`）がある。決めることは、再起動を自動にするか手動にするか（サービスが止まるおそれがある）、PVE ホストを含めるか、再起動が必要な状態をどう知るかである。
+- 管理する範囲: 上の表のすべてを、同じ手間で管理する必要は無い。IoT の機器は、各社のアプリの自動更新に任せ、このリポジトリでは追わない、という線の引き方もある。どこまでを、更新の対象として数えるかを決める。
+- 自動更新の範囲: OS のセキュリティ更新だけを自動にする案（`unattended-upgrades`）がある。Docker Engine のような、Ubuntu 以外のリポジトリのパッケージも対象にするか、PVE ホストを含めるかを決める。
+- 自動更新のあとの再起動: 今の構成は、PVE が 1 台で、各 VM も 1 台ずつなので、再起動すれば、その VM のサービスは止まる。特に `vm-infra`（DNS・Caddy・Tailscale）が止まると、フォールバックの DNS を配っていない（[ADR-0024](../../../adr/0024-dhcp-dns-single-no-fallback.md)）ので、家の名前解決が数十秒〜数分止まる。VM の再起動でディスクのデータは消えない（消えるのはメモリの内容だけ）。案 A は、夜間に自動で再起動する（VM ごとに時刻をずらして、全部が同時に止まらないようにする）。案 B は、自動では再起動せず、再起動が必要な状態を通知して、手で再起動する。案 B は、手間がかかり、通知の仕組みも要る。
 - コンテナの更新に気づく手段: 案 A は Renovate で、版を上げる PR を自動で作る。案 B は Dependabot。案 C は、手で見る（Omada は Grafana のパネルがある）。案 A と案 B は、PR が増えて、設定の手間もかかる。デプロイを自動化しない方針（[ADR-0006](../../../adr/0006-ci-lint-only.md)）とは矛盾しない（PR を作るだけで、反映は手でする）。
 - ネットワーク機器のファームウェア: 普段は触らず、不具合かセキュリティ情報が出たときだけ上げる案が、候補である。更新前にバックアップを取る（Omada の手動バックアップ）。
 - 棚卸しの表: 対象、版、最後に更新した日を、どこに置くか。第3章の「更新の方針」の表を広げるか、別の表にするか。
