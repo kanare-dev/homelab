@@ -273,7 +273,7 @@
 | 未検討 | gnmyt/myspeed | インターネット回線速度の定期測定・履歴表示（Prometheus・Alertmanager に載らない） | — |
 | 未検討 | librespeed/speedtest | セルフホストの回線速度テスト（LAN 内の速度測定にも使える） | — |
 | 未検討 | oss/smokeping | ネットワークの遅延・パケットロスの長期グラフ化 | — |
-| 検討中 | mtr | 経路と区間ごとの損失率を調べる。回線断のときの経路を記録する道具の候補 | [提案](operations/roadmap/proposals/outage-route-capture.md) |
+| 検討中 | mtr | 経路と区間ごとの損失率を調べる。経路の定期的な計測と、回線断のときの経路の記録に使う道具の候補 | [構想](operations/roadmap/vision/internet-path-analysis.md)、[提案](operations/roadmap/proposals/outage-route-capture.md) |
 | 未検討 | statping-ng/statping-ng | サービス稼働監視・ステータスページ | — |
 | 未検討 | Monit | プロセス・ファイル・ホストの監視と自動復旧 | — |
 | 未検討 | Zabbix | エージェント型の統合監視プラットフォーム | — |
@@ -508,6 +508,7 @@
 | センサー（温度・湿度・CO2）の監視 | Home Assistant の Prometheus 連携 + Prometheus + Alertmanager + Grafana（[ADR 0037](adr/0037-room-sensors-via-home-assistant-prometheus.md)） | HA のオートメーションで直接通知、Grafana のアラート、SwitchBot 用の exporter（採らなかった理由は ADR 0037 の代替案）、ESP32 + MQTT（計画中） |
 | コンテナ・プロセス別のメモリ監視 | 未決定（`vm-omada` だけ。検討中: cAdvisor、process-exporter） | 入れずに `docker stats` で見る案もある |
 | 回線の疎通・遅延の監視 | blackbox-exporter（ICMP）+ Prometheus + Grafana（計画中） | Speedtest 系: speedtest-exporter（見送り）、MySpeed、LibreSpeed（未検討） |
+| 回線の経路（ホップごと）の監視 | 未決定（検討中: mtr。[構想](operations/roadmap/vision/internet-path-analysis.md)） | SmokePing（未検討）、`traceroute` の定期実行 |
 | AdGuard Home の統計 | adguard-exporter（henrywhitaker3）+ Prometheus + Grafana（[ADR 0038](adr/0038-adguard-stats-via-adguard-exporter.md)） | AdGuardHome-Exporter（JonanekDev）、ebrianne/adguard-exporter（見送り）、AdGuard の画面で見るだけ |
 | 死活監視・ステータスページ | blackbox-exporter + Alertmanager | Uptime Kuma（見送り） |
 | ログ集約 | なし（journald と Docker のログ） | Loki + Alloy（全ホストは見送り。ネットワーク機器の syslog は検討中）、Fluent Bit、rsyslog（検討中） |

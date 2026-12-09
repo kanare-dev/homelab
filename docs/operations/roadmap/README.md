@@ -97,6 +97,7 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [ラックの導入と 3D プリントのマウント](vision/rack.md) | 未着手 | 低 | 10 インチラックに M70q・ER605・SG2210P を載せる。マウントの調達、パッチパネル、移設、Phase 1〜5 |
 | [Proxmox のクラスタ化と HA](vision/proxmox-cluster-ha.md) | 未着手 | 低 | 3 台のクラスタ、ストレージとバックアップの分離、HA。段階 (1)〜(5) |
 | [ドキュメント体系の整理](vision/docs-reorganization.md) | 一部が進行中 | 中 | テンプレート、古い文書の整理、パラメーターシート、運用ルールの一本化 |
+| [インターネット経路の監視と障害区間の分析](vision/internet-path-analysis.md) | 未着手 | 高 | 外部宛先までの経路をホップごとに測り、遅延とロスを Grafana で見る。ASN の情報、不調のときの詳細な計測、障害区間の推定。Phase 1〜5 |
 | [Label as Code（ホームラボの物理資産のラベル）](vision/label-as-code.md) | 未着手 | 高 | PT-P710BT で、機器・ケーブル・収納のラベルを、データとデザインをコードで管理して作る。Phase 0〜5 |
 
 ## 提案
