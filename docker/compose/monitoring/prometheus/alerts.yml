@@ -309,14 +309,14 @@ groups:
           description: "ルーターには届いているのに、1.1.1.1 と 8.8.8.8 の両方への ping が落ちている。建物側のネットワークの混雑や ISP 側の問題。Grafana「Internet Connectivity」で遅延と合わせて見る。"
 
       # 平常（7 日間の中央値）の 3 倍かつ 100ms 超が 15 分続いたら通知する（体感できる遅さだけ通知する）。
-      # 平常値が溜まる前（測定 2 日分 = 5760 回未満）は評価しない
+      # 平常値が溜まる前（測定 2 日分 = 5 秒毎で 34560 回に近い 30000 回未満）は評価しない
       - alert: InternetLatencyHigh
         expr: |
           avg_over_time(probe_icmp_duration_seconds{phase="rtt",service="internet-cloudflare"}[10m]) > 0.1
           and
           avg_over_time(probe_icmp_duration_seconds{phase="rtt",service="internet-cloudflare"}[10m])
             > 3 * quantile_over_time(0.5, probe_icmp_duration_seconds{phase="rtt",service="internet-cloudflare"}[7d])
-          and count_over_time(probe_icmp_duration_seconds{phase="rtt",service="internet-cloudflare"}[7d]) > 5000
+          and count_over_time(probe_icmp_duration_seconds{phase="rtt",service="internet-cloudflare"}[7d]) > 30000
         for: 15m
         labels:
           severity: warning
