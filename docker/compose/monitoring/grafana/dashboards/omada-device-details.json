@@ -107,7 +107,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, device_type, device_model) (omada_device_uptime_seconds{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} · {{device_type}} · {{device_model}}",
+          "legendFormat": "{{device_name}} · {{device_type}} · {{device_model}}",
           "range": false,
           "refId": "A"
         }
@@ -189,7 +189,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac) (omada_device_cpu_percentage{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}}",
+          "legendFormat": "{{device_name}}",
           "range": false,
           "refId": "A"
         }
@@ -271,7 +271,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac) (omada_device_mem_percentage{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}}",
+          "legendFormat": "{{device_name}}",
           "range": false,
           "refId": "A"
         }
@@ -351,7 +351,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac) (omada_device_temp{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}}",
+          "legendFormat": "{{device_name}}",
           "range": false,
           "refId": "A"
         }
@@ -424,7 +424,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac) (omada_device_rx_rate{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}}",
+          "legendFormat": "{{device_name}}",
           "range": false,
           "refId": "A"
         }
@@ -497,7 +497,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac) (omada_device_tx_rate{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}}",
+          "legendFormat": "{{device_name}}",
           "range": false,
           "refId": "A"
         }
@@ -574,7 +574,7 @@
           "expr": "count(omada_device_uptime_seconds{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\",device_status=~\"^Connected.*$\"}) or vector(0)",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · Online",
+          "legendFormat": "Online",
           "range": false,
           "refId": "A"
         }
@@ -651,7 +651,7 @@
           "expr": "count(omada_device_uptime_seconds{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\",device_status!~\"^Connected.*$\"}) or vector(0)",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · Not online",
+          "legendFormat": "Not online",
           "range": false,
           "refId": "A"
         }
@@ -745,7 +745,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, device_version, device_version_upgrade) (omada_device_need_upgrade{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} · {{device_version}} → {{device_version_upgrade}}",
+          "legendFormat": "{{device_name}} · {{device_version}} → {{device_version_upgrade}}",
           "range": false,
           "refId": "A"
         }
@@ -818,7 +818,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, device_total_power) (omada_device_poe_remain_watts{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} · {{device_total_power}} W total",
+          "legendFormat": "{{device_name}} · {{device_total_power}} W total",
           "range": false,
           "refId": "A"
         }
@@ -932,7 +932,7 @@
           "expr": "sum by (job, instance, bridge_id, site, site_id, device_name, device_mac) (rate(omada_device_download{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"}[$__rate_interval])) * 8",
           "instant": false,
           "interval": "1m",
-          "legendFormat": "${job} / ${instance} · {{device_name}} download",
+          "legendFormat": "{{device_name}} download",
           "range": true,
           "refId": "A"
         },
@@ -946,7 +946,7 @@
           "expr": "sum by (job, instance, bridge_id, site, site_id, device_name, device_mac) (rate(omada_device_upload{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"}[$__rate_interval])) * 8",
           "instant": false,
           "interval": "1m",
-          "legendFormat": "${job} / ${instance} · {{device_name}} upload",
+          "legendFormat": "{{device_name}} upload",
           "range": true,
           "refId": "B"
         }
@@ -1026,7 +1026,7 @@
           "expr": "topk(10, (sum by (job, instance, bridge_id, site, site_id, name, mac, device_type) ((rate(omada_client_traffic_down_bytes{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",ap_mac=~\"${Device:regex}\"}[$__rate_interval]) + rate(omada_client_traffic_up_bytes{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",ap_mac=~\"${Device:regex}\"}[$__rate_interval])) * 8) or sum by (job, instance, bridge_id, site, site_id, name, mac, device_type) ((rate(omada_client_traffic_down_bytes{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",switch_mac=~\"${Device:regex}\"}[$__rate_interval]) + rate(omada_client_traffic_up_bytes{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",switch_mac=~\"${Device:regex}\"}[$__rate_interval])) * 8) or sum by (job, instance, bridge_id, site, site_id, name, mac, device_type) ((rate(omada_client_traffic_down_bytes{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",gateway_mac=~\"${Device:regex}\"}[$__rate_interval]) + rate(omada_client_traffic_up_bytes{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",gateway_mac=~\"${Device:regex}\"}[$__rate_interval])) * 8)))",
           "instant": true,
           "interval": "1m",
-          "legendFormat": "${job} / ${instance} · {{device_type}} · {{name}} · {{mac}}",
+          "legendFormat": "{{device_type}} · {{name}} · {{mac}}",
           "range": false,
           "refId": "A"
         }
@@ -1106,7 +1106,7 @@
           "expr": "topk(10, max by (job, instance, bridge_id, site, site_id, name, mac, ssid) (omada_client_rx_rate{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",ap_mac=~\"${Device:regex}\",wireless=\"true\"}))",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{name}} · {{ssid}} RX",
+          "legendFormat": "{{name}} · {{ssid}} RX",
           "range": false,
           "refId": "A"
         },
@@ -1120,7 +1120,7 @@
           "expr": "topk(10, max by (job, instance, bridge_id, site, site_id, name, mac, ssid) (omada_client_tx_rate{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",ap_mac=~\"${Device:regex}\",wireless=\"true\"}))",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{name}} · {{ssid}} TX",
+          "legendFormat": "{{name}} · {{ssid}} TX",
           "range": false,
           "refId": "B"
         }
@@ -1209,7 +1209,7 @@
           "expr": "bottomk(10, max by (job, instance, bridge_id, site, site_id, name, mac, ssid) (omada_client_signal_pct{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",ap_mac=~\"${Device:regex}\",wireless=\"true\"}))",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{name}} · {{ssid}}",
+          "legendFormat": "{{name}} · {{ssid}}",
           "range": false,
           "refId": "A"
         }
@@ -1271,7 +1271,7 @@
       },
       "gridPos": {
         "h": 8,
-        "w": 6,
+        "w": 12,
         "x": 0,
         "y": 27
       },
@@ -1311,7 +1311,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, device_wp2g_mode, device_wp2g_band_width) (omada_device_2g_rx_util{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · RX · {{device_wp2g_mode}} · {{device_wp2g_band_width}} MHz",
+          "legendFormat": "RX · {{device_wp2g_mode}} · {{device_wp2g_band_width}} MHz",
           "range": false,
           "refId": "A"
         },
@@ -1325,7 +1325,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, device_wp2g_mode, device_wp2g_band_width) (omada_device_2g_tx_util{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · TX · {{device_wp2g_mode}} · {{device_wp2g_band_width}} MHz",
+          "legendFormat": "TX · {{device_wp2g_mode}} · {{device_wp2g_band_width}} MHz",
           "range": false,
           "refId": "B"
         }
@@ -1374,8 +1374,8 @@
       },
       "gridPos": {
         "h": 8,
-        "w": 6,
-        "x": 6,
+        "w": 12,
+        "x": 12,
         "y": 27
       },
       "id": 19,
@@ -1414,7 +1414,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, device_wp5g_mode, device_wp5g_band_width) (omada_device_5g_rx_util{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · RX · {{device_wp5g_mode}} · {{device_wp5g_band_width}} MHz",
+          "legendFormat": "RX · {{device_wp5g_mode}} · {{device_wp5g_band_width}} MHz",
           "range": false,
           "refId": "A"
         },
@@ -1428,218 +1428,12 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, device_wp5g_mode, device_wp5g_band_width) (omada_device_5g_tx_util{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · TX · {{device_wp5g_mode}} · {{device_wp5g_band_width}} MHz",
+          "legendFormat": "TX · {{device_wp5g_mode}} · {{device_wp5g_band_width}} MHz",
           "range": false,
           "refId": "B"
         }
       ],
       "title": "5 GHz utilization",
-      "type": "bargauge"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$datasource"
-      },
-      "description": "Current receive and transmit utilization when the selected device has a second 5 GHz radio.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [],
-          "max": 100,
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#808080",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 0
-              },
-              {
-                "color": "yellow",
-                "value": 70
-              },
-              {
-                "color": "red",
-                "value": 90
-              }
-            ]
-          },
-          "unit": "percent"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 6,
-        "x": 12,
-        "y": 27
-      },
-      "id": 20,
-      "options": {
-        "displayMode": "gradient",
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": false
-        },
-        "maxVizHeight": 300,
-        "minVizHeight": 16,
-        "minVizWidth": 8,
-        "namePlacement": "auto",
-        "orientation": "horizontal",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showUnfilled": true,
-        "sizing": "auto",
-        "valueMode": "color"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, device_wp5g2_mode, device_wp5g2_band_width) (omada_device_5g2_rx_util{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
-          "instant": true,
-          "interval": "",
-          "legendFormat": "${job} / ${instance} · RX · {{device_wp5g2_mode}} · {{device_wp5g2_band_width}} MHz",
-          "range": false,
-          "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, device_wp5g2_mode, device_wp5g2_band_width) (omada_device_5g2_tx_util{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
-          "instant": true,
-          "interval": "",
-          "legendFormat": "${job} / ${instance} · TX · {{device_wp5g2_mode}} · {{device_wp5g2_band_width}} MHz",
-          "range": false,
-          "refId": "B"
-        }
-      ],
-      "title": "5 GHz-2 utilization",
-      "type": "bargauge"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$datasource"
-      },
-      "description": "Current receive and transmit utilization when the selected device has a 6 GHz radio.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [],
-          "max": 100,
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#808080",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 0
-              },
-              {
-                "color": "yellow",
-                "value": 70
-              },
-              {
-                "color": "red",
-                "value": 90
-              }
-            ]
-          },
-          "unit": "percent"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 6,
-        "x": 18,
-        "y": 27
-      },
-      "id": 21,
-      "options": {
-        "displayMode": "gradient",
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": false
-        },
-        "maxVizHeight": 300,
-        "minVizHeight": 16,
-        "minVizWidth": 8,
-        "namePlacement": "auto",
-        "orientation": "horizontal",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showUnfilled": true,
-        "sizing": "auto",
-        "valueMode": "color"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, device_wp6g_mode, device_wp6g_band_width) (omada_device_6g_rx_util{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
-          "instant": true,
-          "interval": "",
-          "legendFormat": "${job} / ${instance} · RX · {{device_wp6g_mode}} · {{device_wp6g_band_width}} MHz",
-          "range": false,
-          "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, device_wp6g_mode, device_wp6g_band_width) (omada_device_6g_tx_util{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
-          "instant": true,
-          "interval": "",
-          "legendFormat": "${job} / ${instance} · TX · {{device_wp6g_mode}} · {{device_wp6g_band_width}} MHz",
-          "range": false,
-          "refId": "B"
-        }
-      ],
-      "title": "6 GHz utilization",
       "type": "bargauge"
     },
     {
@@ -1652,7 +1446,7 @@
       },
       "id": 22,
       "panels": [],
-      "title": "Ports and link aggregation (supported devices only)",
+      "title": "Ports (supported devices only)",
       "type": "row"
     },
     {
@@ -1758,7 +1552,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, port, name) (omada_port_link_speed_mbps{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · Port {{port}} · {{name}}",
+          "legendFormat": "Port {{port}} · {{name}}",
           "range": false,
           "refId": "A"
         }
@@ -1859,7 +1653,7 @@
           "expr": "sum by (job, instance, bridge_id, site, site_id, device_name, device_mac, port, name) (rate(omada_port_link_rx{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"}[$__rate_interval])) * 8",
           "instant": false,
           "interval": "1m",
-          "legendFormat": "${job} / ${instance} · Port {{port}} · {{name}} RX",
+          "legendFormat": "Port {{port}} · {{name}} RX",
           "range": true,
           "refId": "A"
         },
@@ -1873,7 +1667,7 @@
           "expr": "sum by (job, instance, bridge_id, site, site_id, device_name, device_mac, port, name) (rate(omada_port_link_tx{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"}[$__rate_interval])) * 8",
           "instant": false,
           "interval": "1m",
-          "legendFormat": "${job} / ${instance} · Port {{port}} · {{name}} TX",
+          "legendFormat": "Port {{port}} · {{name}} TX",
           "range": true,
           "refId": "B"
         }
@@ -1953,7 +1747,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, port, name) (omada_port_power_watts{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · Port {{port}} · {{name}}",
+          "legendFormat": "Port {{port}} · {{name}}",
           "range": false,
           "refId": "A"
         }
@@ -1962,238 +1756,12 @@
       "type": "bargauge"
     },
     {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$datasource"
-      },
-      "description": "Configured link-aggregation groups colored by negotiated aggregate speed. No data is expected when the selected device is not a switch or the switch has no configured LAGs.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [
-            {
-              "options": {
-                "0": {
-                  "color": "red",
-                  "index": 0,
-                  "text": "Down"
-                }
-              },
-              "type": "value"
-            }
-          ],
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#808080",
-                "value": null
-              },
-              {
-                "color": "red",
-                "value": 0
-              },
-              {
-                "color": "orange",
-                "value": 10
-              },
-              {
-                "color": "yellow",
-                "value": 100
-              },
-              {
-                "color": "green",
-                "value": 1000
-              },
-              {
-                "color": "blue",
-                "value": 2500
-              },
-              {
-                "color": "purple",
-                "value": 10000
-              }
-            ]
-          },
-          "unit": "Mbits"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 0,
-        "y": 52
-      },
-      "id": 26,
-      "options": {
-        "displayMode": "basic",
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": false
-        },
-        "maxVizHeight": 32,
-        "minVizHeight": 24,
-        "minVizWidth": 8,
-        "namePlacement": "left",
-        "orientation": "horizontal",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showUnfilled": true,
-        "sizing": "manual",
-        "valueMode": "text"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, lag_id, name, lag_ports) (omada_lag_link_speed_mbps{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
-          "instant": true,
-          "interval": "",
-          "legendFormat": "${job} / ${instance} · LAG {{lag_id}} · {{name}} · {{lag_ports}}",
-          "range": false,
-          "refId": "A"
-        }
-      ],
-      "title": "LAG link speeds",
-      "type": "bargauge"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$datasource"
-      },
-      "description": "Per-LAG traffic counters converted to bit/s with an adaptive rate window. No data is expected when the selected device is not a switch or the switch has no configured LAGs.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "drawStyle": "line",
-            "fillOpacity": 10,
-            "gradientMode": "none",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "linear",
-            "lineWidth": 2,
-            "pointSize": 5,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "never",
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "mappings": [],
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#808080",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 0
-              }
-            ]
-          },
-          "unit": "bps"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 52
-      },
-      "id": 27,
-      "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "hideZeros": false,
-          "mode": "multi",
-          "sort": "desc"
-        }
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": true,
-          "expr": "sum by (job, instance, bridge_id, site, site_id, device_name, device_mac, lag_id, name) (rate(omada_lag_link_rx{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"}[$__rate_interval])) * 8",
-          "instant": false,
-          "interval": "1m",
-          "legendFormat": "${job} / ${instance} · LAG {{lag_id}} · {{name}} RX",
-          "range": true,
-          "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": true,
-          "expr": "sum by (job, instance, bridge_id, site, site_id, device_name, device_mac, lag_id, name) (rate(omada_lag_link_tx{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"}[$__rate_interval])) * 8",
-          "instant": false,
-          "interval": "1m",
-          "legendFormat": "${job} / ${instance} · LAG {{lag_id}} · {{name}} TX",
-          "range": true,
-          "refId": "B"
-        }
-      ],
-      "title": "LAG throughput",
-      "type": "timeseries"
-    },
-    {
       "collapsed": false,
       "gridPos": {
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 60
+        "y": 52
       },
       "id": 28,
       "panels": [],
@@ -2255,7 +1823,7 @@
         "h": 6,
         "w": 6,
         "x": 0,
-        "y": 61
+        "y": 53
       },
       "id": 29,
       "options": {
@@ -2286,7 +1854,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, port, name) (omada_wan_internet_state{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{name}}",
+          "legendFormat": "{{name}}",
           "range": false,
           "refId": "A"
         }
@@ -2349,7 +1917,7 @@
         "h": 6,
         "w": 6,
         "x": 6,
-        "y": 61
+        "y": 53
       },
       "id": 30,
       "options": {
@@ -2380,7 +1948,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, port, name) (omada_wan_status{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{name}}",
+          "legendFormat": "{{name}}",
           "range": false,
           "refId": "A"
         }
@@ -2442,7 +2010,7 @@
         "h": 6,
         "w": 6,
         "x": 12,
-        "y": 61
+        "y": 53
       },
       "id": 31,
       "options": {
@@ -2480,7 +2048,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, port, name) (omada_wan_link_speed_mbps{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{name}}",
+          "legendFormat": "{{name}}",
           "range": false,
           "refId": "A"
         }
@@ -2530,7 +2098,7 @@
         "h": 6,
         "w": 6,
         "x": 18,
-        "y": 61
+        "y": 53
       },
       "id": 32,
       "options": {
@@ -2568,7 +2136,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, port, name) (omada_wan_latency{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{name}}",
+          "legendFormat": "{{name}}",
           "range": false,
           "refId": "A"
         }
@@ -2642,7 +2210,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 67
+        "y": 59
       },
       "id": 33,
       "options": {
@@ -2669,7 +2237,7 @@
           "expr": "sum by (job, instance, bridge_id, site, site_id, device_name, device_mac, port, name) (omada_wan_rx_rate{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"}) * 8000",
           "instant": false,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{name}} RX",
+          "legendFormat": "{{name}} RX",
           "range": true,
           "refId": "A"
         },
@@ -2683,7 +2251,7 @@
           "expr": "sum by (job, instance, bridge_id, site, site_id, device_name, device_mac, port, name) (omada_wan_tx_rate{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"}) * 8000",
           "instant": false,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{name}} TX",
+          "legendFormat": "{{name}} TX",
           "range": true,
           "refId": "B"
         }

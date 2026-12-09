@@ -111,7 +111,7 @@
           "expr": "count(omada_device_uptime_seconds{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\",device_status=~\"^Connected.*$\"}) or vector(0)",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · Online",
+          "legendFormat": "Online",
           "range": false,
           "refId": "A"
         }
@@ -188,7 +188,7 @@
           "expr": "count(omada_device_uptime_seconds{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\",device_status!~\"^Connected.*$\"}) or vector(0)",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · Not online",
+          "legendFormat": "Not online",
           "range": false,
           "refId": "A"
         }
@@ -261,7 +261,7 @@
           "expr": "sum(omada_client_connected_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"}) or vector(0)",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · Clients",
+          "legendFormat": "Clients",
           "range": false,
           "refId": "A"
         }
@@ -338,7 +338,7 @@
           "expr": "sum(omada_site_alert_num{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"}) or vector(0)",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · Alerts",
+          "legendFormat": "Alerts",
           "range": false,
           "refId": "A"
         }
@@ -415,7 +415,7 @@
           "expr": "(sum(omada_device_need_upgrade{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"}) or vector(0)) + (sum(omada_controller_upgrade_available{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"}) or vector(0))",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · Upgrades",
+          "legendFormat": "Upgrades",
           "range": false,
           "refId": "A"
         }
@@ -492,7 +492,7 @@
           "expr": "sum(omada_collector_last_scrape_completed{job=~\"${job:regex}\",instance=~\"${instance:regex}\"} == 0) or vector(0)",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · Failed",
+          "legendFormat": "Failed",
           "range": false,
           "refId": "A"
         }
@@ -532,7 +532,7 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 4,
+        "w": 6,
         "x": 0,
         "y": 5
       },
@@ -565,94 +565,12 @@
           "expr": "max(omada_controller_uptime_seconds{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"}) or vector(0)",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · Uptime",
+          "legendFormat": "Uptime",
           "range": false,
           "refId": "A"
         }
       ],
       "title": "Controller uptime",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$datasource"
-      },
-      "description": "Used controller storage divided by total controller storage.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [],
-          "max": 100,
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#808080",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 0
-              },
-              {
-                "color": "yellow",
-                "value": 70
-              },
-              {
-                "color": "red",
-                "value": 90
-              }
-            ]
-          },
-          "unit": "percent"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 4,
-        "y": 5
-      },
-      "id": 9,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "area",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "percentChangeColorMode": "standard",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "100 * sum(omada_controller_storage_used_bytes{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"}) / clamp_min(sum(omada_controller_storage_total_bytes{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"}), 1)",
-          "instant": true,
-          "interval": "",
-          "legendFormat": "${job} / ${instance} · Used",
-          "range": false,
-          "refId": "A"
-        }
-      ],
-      "title": "Controller storage used",
       "type": "stat"
     },
     {
@@ -687,8 +605,8 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 4,
-        "x": 8,
+        "w": 6,
+        "x": 6,
         "y": 5
       },
       "id": 10,
@@ -720,7 +638,7 @@
           "expr": "sum(omada_port_power_watts{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"}) or vector(0)",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · Draw",
+          "legendFormat": "Draw",
           "range": false,
           "refId": "A"
         }
@@ -764,7 +682,7 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 4,
+        "w": 6,
         "x": 12,
         "y": 5
       },
@@ -797,7 +715,7 @@
           "expr": "sum(increase(omada_collector_panics_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\"}[$__range])) or vector(0)",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · Panics",
+          "legendFormat": "Panics",
           "range": false,
           "refId": "A"
         }
@@ -845,8 +763,8 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 4,
-        "x": 16,
+        "w": 6,
+        "x": 18,
         "y": 5
       },
       "id": 12,
@@ -878,85 +796,12 @@
           "expr": "max(omada_collector_last_scrape_duration_seconds{job=~\"${job:regex}\",instance=~\"${instance:regex}\"}) or vector(0)",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · Duration",
+          "legendFormat": "Duration",
           "range": false,
           "refId": "A"
         }
       ],
       "title": "Slowest collector",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$datasource"
-      },
-      "description": "Total configured peers across site-to-site VPN tunnels.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [],
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#808080",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 0
-              }
-            ]
-          },
-          "unit": "short"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 20,
-        "y": 5
-      },
-      "id": 13,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "area",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "percentChangeColorMode": "standard",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "sum(max by (job, instance, bridge_id, site, site_id, vpn_id, tunnel_id, name) (omada_site_to_site_vpn_total_peers{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"})) or vector(0)",
-          "instant": true,
-          "interval": "",
-          "legendFormat": "${job} / ${instance} · Peers",
-          "range": false,
-          "refId": "A"
-        }
-      ],
-      "title": "Site-to-site peers",
       "type": "stat"
     },
     {
@@ -1065,7 +910,7 @@
           "expr": "sum(rate(omada_client_traffic_down_bytes{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"}[$__rate_interval])) * 8",
           "instant": false,
           "interval": "1m",
-          "legendFormat": "${job} / ${instance} · Download",
+          "legendFormat": "Download",
           "range": true,
           "refId": "A"
         },
@@ -1079,7 +924,7 @@
           "expr": "sum(rate(omada_client_traffic_up_bytes{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"}[$__rate_interval])) * 8",
           "instant": false,
           "interval": "1m",
-          "legendFormat": "${job} / ${instance} · Upload",
+          "legendFormat": "Upload",
           "range": true,
           "refId": "B"
         }
@@ -1159,7 +1004,7 @@
           "expr": "topk(10, sum by (job, instance, bridge_id, site, site_id, name, mac) ((rate(omada_client_traffic_down_bytes{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"}[$__rate_interval]) + rate(omada_client_traffic_up_bytes{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"}[$__rate_interval])) * 8))",
           "instant": true,
           "interval": "1m",
-          "legendFormat": "${job} / ${instance} · {{name}} · {{mac}}",
+          "legendFormat": "{{name}} · {{mac}}",
           "range": false,
           "refId": "A"
         }
@@ -1260,7 +1105,7 @@
           "expr": "sum by (job, instance, bridge_id, site, site_id, device_name, device_mac) (rate(omada_device_download{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"}[$__rate_interval])) * 8",
           "instant": false,
           "interval": "1m",
-          "legendFormat": "${job} / ${instance} · {{device_name}} download",
+          "legendFormat": "{{device_name}} download",
           "range": true,
           "refId": "A"
         },
@@ -1274,7 +1119,7 @@
           "expr": "sum by (job, instance, bridge_id, site, site_id, device_name, device_mac) (rate(omada_device_upload{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"}[$__rate_interval])) * 8",
           "instant": false,
           "interval": "1m",
-          "legendFormat": "${job} / ${instance} · {{device_name}} upload",
+          "legendFormat": "{{device_name}} upload",
           "range": true,
           "refId": "B"
         }
@@ -1354,7 +1199,7 @@
           "expr": "topk(10, max by (job, instance, bridge_id, site, site_id, name, mac, ssid) (omada_client_rx_rate{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",wireless=\"true\"}))",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{name}} · {{ssid}} RX",
+          "legendFormat": "{{name}} · {{ssid}} RX",
           "range": false,
           "refId": "A"
         },
@@ -1368,7 +1213,7 @@
           "expr": "topk(10, max by (job, instance, bridge_id, site, site_id, name, mac, ssid) (omada_client_tx_rate{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",wireless=\"true\"}))",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{name}} · {{ssid}} TX",
+          "legendFormat": "{{name}} · {{ssid}} TX",
           "range": false,
           "refId": "B"
         }
@@ -1483,7 +1328,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, device_model) (omada_device_cpu_percentage{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": false,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} · {{device_model}}",
+          "legendFormat": "{{device_name}} · {{device_model}}",
           "range": true,
           "refId": "A"
         }
@@ -1585,7 +1430,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, device_model) (omada_device_mem_percentage{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": false,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} · {{device_model}}",
+          "legendFormat": "{{device_name}} · {{device_model}}",
           "range": true,
           "refId": "A"
         }
@@ -1685,7 +1530,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, device_model) (omada_device_temp{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": false,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} · {{device_model}}",
+          "legendFormat": "{{device_name}} · {{device_model}}",
           "range": true,
           "refId": "A"
         }
@@ -1765,7 +1610,7 @@
           "expr": "count by (job, instance, bridge_id, site, site_id, device_status) (omada_device_uptime_seconds{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_status}}",
+          "legendFormat": "{{device_status}}",
           "range": false,
           "refId": "A"
         }
@@ -1852,7 +1697,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac) (omada_device_uptime_seconds{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} · {{device_mac}}",
+          "legendFormat": "{{device_name}} · {{device_mac}}",
           "range": false,
           "refId": "A"
         }
@@ -1941,7 +1786,7 @@
           "expr": "bottomk(10, max by (job, instance, bridge_id, site, site_id, name, mac, ssid) (omada_client_signal_pct{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",wireless=\"true\"}))",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{name}} · {{ssid}}",
+          "legendFormat": "{{name}} · {{ssid}}",
           "range": false,
           "refId": "A"
         }
@@ -2043,7 +1888,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac) (omada_device_2g_rx_util{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": false,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} 2.4 GHz RX",
+          "legendFormat": "{{device_name}} 2.4 GHz RX",
           "range": true,
           "refId": "A"
         },
@@ -2057,7 +1902,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac) (omada_device_2g_tx_util{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": false,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} 2.4 GHz TX",
+          "legendFormat": "{{device_name}} 2.4 GHz TX",
           "range": true,
           "refId": "B"
         },
@@ -2071,7 +1916,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac) (omada_device_5g_rx_util{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": false,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} 5 GHz RX",
+          "legendFormat": "{{device_name}} 5 GHz RX",
           "range": true,
           "refId": "C"
         },
@@ -2085,7 +1930,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac) (omada_device_5g_tx_util{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": false,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} 5 GHz TX",
+          "legendFormat": "{{device_name}} 5 GHz TX",
           "range": true,
           "refId": "D"
         },
@@ -2099,7 +1944,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac) (omada_device_5g2_rx_util{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": false,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} 5 GHz-2 RX",
+          "legendFormat": "{{device_name}} 5 GHz-2 RX",
           "range": true,
           "refId": "E"
         },
@@ -2113,7 +1958,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac) (omada_device_5g2_tx_util{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": false,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} 5 GHz-2 TX",
+          "legendFormat": "{{device_name}} 5 GHz-2 TX",
           "range": true,
           "refId": "F"
         },
@@ -2127,7 +1972,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac) (omada_device_6g_rx_util{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": false,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} 6 GHz RX",
+          "legendFormat": "{{device_name}} 6 GHz RX",
           "range": true,
           "refId": "G"
         },
@@ -2141,7 +1986,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac) (omada_device_6g_tx_util{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": false,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} 6 GHz TX",
+          "legendFormat": "{{device_name}} 6 GHz TX",
           "range": true,
           "refId": "H"
         }
@@ -2241,7 +2086,7 @@
           "expr": "bottomk(10, max by (job, instance, bridge_id, site, site_id, name, mac, ssid) (omada_client_rssi_dbm{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",wireless=\"true\"}))",
           "instant": false,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{name}} · {{ssid}} RSSI",
+          "legendFormat": "{{name}} · {{ssid}} RSSI",
           "range": true,
           "refId": "A"
         },
@@ -2255,7 +2100,7 @@
           "expr": "bottomk(10, max by (job, instance, bridge_id, site, site_id, name, mac, ssid) (omada_client_snr_dbm{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",wireless=\"true\"}))",
           "instant": false,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{name}} · {{ssid}} SNR",
+          "legendFormat": "{{name}} · {{ssid}} SNR",
           "range": true,
           "refId": "B"
         }
@@ -2369,7 +2214,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, port, name) (omada_port_link_status{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} · port {{port}} {{name}}",
+          "legendFormat": "{{device_name}} · port {{port}} {{name}}",
           "range": false,
           "refId": "A"
         }
@@ -2480,7 +2325,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, port, name) (omada_port_link_speed_mbps{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} · port {{port}} {{name}}",
+          "legendFormat": "{{device_name}} · port {{port}} {{name}}",
           "range": false,
           "refId": "A"
         }
@@ -2560,7 +2405,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, port, name) (omada_port_power_watts{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} · port {{port}} {{name}}",
+          "legendFormat": "{{device_name}} · port {{port}} {{name}}",
           "range": false,
           "refId": "A"
         }
@@ -2632,7 +2477,7 @@
       },
       "gridPos": {
         "h": 8,
-        "w": 12,
+        "w": 24,
         "x": 0,
         "y": 60
       },
@@ -2661,7 +2506,7 @@
           "expr": "sum by (job, instance, bridge_id, site, site_id, device_name, device_mac, port, name) (rate(omada_port_link_rx{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"}[$__rate_interval])) * 8",
           "instant": false,
           "interval": "1m",
-          "legendFormat": "${job} / ${instance} · {{device_name}} · {{port}} RX",
+          "legendFormat": "{{device_name}} · {{port}} RX",
           "range": true,
           "refId": "A"
         },
@@ -2675,340 +2520,13 @@
           "expr": "sum by (job, instance, bridge_id, site, site_id, device_name, device_mac, port, name) (rate(omada_port_link_tx{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"}[$__rate_interval])) * 8",
           "instant": false,
           "interval": "1m",
-          "legendFormat": "${job} / ${instance} · {{device_name}} · {{port}} TX",
+          "legendFormat": "{{device_name}} · {{port}} TX",
           "range": true,
           "refId": "B"
         }
       ],
       "title": "Port throughput",
       "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$datasource"
-      },
-      "description": "Link-aggregation byte counters converted to bit/s.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "drawStyle": "line",
-            "fillOpacity": 10,
-            "gradientMode": "none",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "linear",
-            "lineWidth": 2,
-            "pointSize": 5,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "never",
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "mappings": [],
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#808080",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 0
-              }
-            ]
-          },
-          "unit": "bps"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 60
-      },
-      "id": 33,
-      "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "hideZeros": false,
-          "mode": "multi",
-          "sort": "desc"
-        }
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": true,
-          "expr": "sum by (job, instance, bridge_id, site, site_id, device_name, device_mac, lag_id, name) (rate(omada_lag_link_rx{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"}[$__rate_interval])) * 8",
-          "instant": false,
-          "interval": "1m",
-          "legendFormat": "${job} / ${instance} · {{device_name}} · LAG {{lag_id}} RX",
-          "range": true,
-          "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": true,
-          "expr": "sum by (job, instance, bridge_id, site, site_id, device_name, device_mac, lag_id, name) (rate(omada_lag_link_tx{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"}[$__rate_interval])) * 8",
-          "instant": false,
-          "interval": "1m",
-          "legendFormat": "${job} / ${instance} · {{device_name}} · LAG {{lag_id}} TX",
-          "range": true,
-          "refId": "B"
-        }
-      ],
-      "title": "LAG throughput",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$datasource"
-      },
-      "description": "Current state of switch link-aggregation groups.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [
-            {
-              "options": {
-                "0": {
-                  "color": "red",
-                  "index": 0,
-                  "text": "Disconnected"
-                },
-                "1": {
-                  "color": "green",
-                  "index": 1,
-                  "text": "Connected"
-                }
-              },
-              "type": "value"
-            }
-          ],
-          "max": 1,
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#808080",
-                "value": null
-              },
-              {
-                "color": "red",
-                "value": 0
-              },
-              {
-                "color": "green",
-                "value": 1
-              }
-            ]
-          },
-          "unit": "short"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 8,
-        "x": 0,
-        "y": 68
-      },
-      "id": 34,
-      "options": {
-        "displayMode": "gradient",
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": false
-        },
-        "maxVizHeight": 300,
-        "minVizHeight": 16,
-        "minVizWidth": 8,
-        "namePlacement": "auto",
-        "orientation": "horizontal",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showUnfilled": true,
-        "sizing": "auto",
-        "valueMode": "color"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, lag_id, name) (omada_lag_link_status{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
-          "instant": true,
-          "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} · LAG {{lag_id}} {{name}}",
-          "range": false,
-          "refId": "A"
-        }
-      ],
-      "title": "LAG link state",
-      "type": "bargauge"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$datasource"
-      },
-      "description": "Aggregate negotiated link speed for each LAG.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [
-            {
-              "options": {
-                "0": {
-                  "color": "red",
-                  "index": 0,
-                  "text": "Down"
-                }
-              },
-              "type": "value"
-            }
-          ],
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#808080",
-                "value": null
-              },
-              {
-                "color": "red",
-                "value": 0
-              },
-              {
-                "color": "orange",
-                "value": 10
-              },
-              {
-                "color": "yellow",
-                "value": 100
-              },
-              {
-                "color": "green",
-                "value": 1000
-              },
-              {
-                "color": "blue",
-                "value": 2500
-              },
-              {
-                "color": "purple",
-                "value": 10000
-              }
-            ]
-          },
-          "unit": "Mbits"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 8,
-        "x": 8,
-        "y": 68
-      },
-      "id": 35,
-      "options": {
-        "displayMode": "gradient",
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": false
-        },
-        "maxVizHeight": 300,
-        "minVizHeight": 16,
-        "minVizWidth": 8,
-        "namePlacement": "auto",
-        "orientation": "horizontal",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showUnfilled": true,
-        "sizing": "auto",
-        "valueMode": "color"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, lag_id, name) (omada_lag_link_speed_mbps{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
-          "instant": true,
-          "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} · LAG {{lag_id}} {{name}}",
-          "range": false,
-          "refId": "A"
-        }
-      ],
-      "title": "LAG link speed",
-      "type": "bargauge"
     },
     {
       "datasource": {
@@ -3042,8 +2560,8 @@
       },
       "gridPos": {
         "h": 8,
-        "w": 8,
-        "x": 16,
+        "w": 24,
+        "x": 0,
         "y": 68
       },
       "id": 36,
@@ -3082,7 +2600,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac) (omada_device_poe_remain_watts{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}}",
+          "legendFormat": "{{device_name}}",
           "range": false,
           "refId": "A"
         }
@@ -3135,7 +2653,7 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 6,
+        "w": 8,
         "x": 0,
         "y": 77
       },
@@ -3168,85 +2686,12 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name) (omada_controller_uptime_seconds{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{site}} · {{device_name}}",
+          "legendFormat": "{{site}} · {{device_name}}",
           "range": false,
           "refId": "A"
         }
       ],
       "title": "Controller uptime by site",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$datasource"
-      },
-      "description": "Available storage grouped by storage volume.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [],
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#808080",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 0
-              }
-            ]
-          },
-          "unit": "bytes"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 6,
-        "x": 6,
-        "y": 77
-      },
-      "id": 39,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "area",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "percentChangeColorMode": "standard",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "sum by (job, instance, bridge_id, site, site_id, device_name, storage_name) (omada_controller_storage_available_bytes{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"})",
-          "instant": true,
-          "interval": "",
-          "legendFormat": "${job} / ${instance} · {{site}} · {{storage_name}}",
-          "range": false,
-          "refId": "A"
-        }
-      ],
-      "title": "Controller free storage",
       "type": "stat"
     },
     {
@@ -3302,8 +2747,8 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 6,
-        "x": 12,
+        "w": 8,
+        "x": 8,
         "y": 77
       },
       "id": 40,
@@ -3335,7 +2780,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, port, name, ip) (omada_wan_internet_state{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} · {{name}}",
+          "legendFormat": "{{device_name}} · {{name}}",
           "range": false,
           "refId": "A"
         }
@@ -3396,8 +2841,8 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 6,
-        "x": 18,
+        "w": 8,
+        "x": 16,
         "y": 77
       },
       "id": 41,
@@ -3429,7 +2874,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, port, name, ip) (omada_wan_status{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} · {{name}}",
+          "legendFormat": "{{device_name}} · {{name}}",
           "range": false,
           "refId": "A"
         }
@@ -3530,7 +2975,7 @@
           "expr": "sum by (job, instance, bridge_id, site, site_id, device_name, device_mac, port, name) (omada_wan_rx_rate{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"}) * 8000",
           "instant": false,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} · {{name}} RX",
+          "legendFormat": "{{device_name}} · {{name}} RX",
           "range": true,
           "refId": "A"
         },
@@ -3544,7 +2989,7 @@
           "expr": "sum by (job, instance, bridge_id, site, site_id, device_name, device_mac, port, name) (omada_wan_tx_rate{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"}) * 8000",
           "instant": false,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} · {{name}} TX",
+          "legendFormat": "{{device_name}} · {{name}} TX",
           "range": true,
           "refId": "B"
         }
@@ -3645,7 +3090,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, port, name) (omada_wan_latency{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": false,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} · {{name}}",
+          "legendFormat": "{{device_name}} · {{name}}",
           "range": true,
           "refId": "A"
         }
@@ -3756,7 +3201,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, device_name, device_mac, port, name) (omada_wan_link_speed_mbps{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\",device_mac=~\"${Device:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{device_name}} · {{name}}",
+          "legendFormat": "{{device_name}} · {{name}}",
           "range": false,
           "refId": "A"
         }
@@ -3850,7 +3295,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, gateway_name, gateway_mac, port, name, ip) (omada_isp_status{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{gateway_name}} · {{name}}",
+          "legendFormat": "{{gateway_name}} · {{name}}",
           "range": false,
           "refId": "A"
         }
@@ -3930,7 +3375,7 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, gateway_name, gateway_mac, port, name) (omada_isp_download_speed{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{gateway_name}} · {{name}} down",
+          "legendFormat": "{{gateway_name}} · {{name}} down",
           "range": false,
           "refId": "A"
         },
@@ -3944,1030 +3389,13 @@
           "expr": "max by (job, instance, bridge_id, site, site_id, gateway_name, gateway_mac, port, name) (omada_isp_upload_speed{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"})",
           "instant": true,
           "interval": "",
-          "legendFormat": "${job} / ${instance} · {{gateway_name}} · {{name}} up",
+          "legendFormat": "{{gateway_name}} · {{name}} up",
           "range": false,
           "refId": "B"
         }
       ],
       "title": "Configured ISP bandwidth",
       "type": "bargauge"
-    },
-    {
-      "collapsed": false,
-      "gridPos": {
-        "h": 1,
-        "w": 24,
-        "x": 0,
-        "y": 97
-      },
-      "id": 47,
-      "panels": [],
-      "title": "VPN",
-      "type": "row"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$datasource"
-      },
-      "description": "Enabled or disabled state for every configured VPN.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [
-            {
-              "options": {
-                "0": {
-                  "color": "red",
-                  "index": 0,
-                  "text": "Disabled"
-                },
-                "1": {
-                  "color": "green",
-                  "index": 1,
-                  "text": "Enabled"
-                }
-              },
-              "type": "value"
-            }
-          ],
-          "max": 1,
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#808080",
-                "value": null
-              },
-              {
-                "color": "red",
-                "value": 0
-              },
-              {
-                "color": "green",
-                "value": 1
-              }
-            ]
-          },
-          "unit": "short"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 6,
-        "x": 0,
-        "y": 98
-      },
-      "id": 48,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "area",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "percentChangeColorMode": "standard",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "max by (job, instance, bridge_id, site, site_id, name, vpn_type) (omada_vpn_status{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"})",
-          "instant": true,
-          "interval": "",
-          "legendFormat": "${job} / ${instance} · {{site}} · {{name}} {{vpn_type}}",
-          "range": false,
-          "refId": "A"
-        }
-      ],
-      "title": "VPN configuration state",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$datasource"
-      },
-      "description": "Online state returned for peers that expose it.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [
-            {
-              "options": {
-                "0": {
-                  "color": "red",
-                  "index": 0,
-                  "text": "Offline"
-                },
-                "1": {
-                  "color": "green",
-                  "index": 1,
-                  "text": "Online"
-                }
-              },
-              "type": "value"
-            }
-          ],
-          "max": 1,
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#808080",
-                "value": null
-              },
-              {
-                "color": "red",
-                "value": 0
-              },
-              {
-                "color": "green",
-                "value": 1
-              }
-            ]
-          },
-          "unit": "short"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 6,
-        "x": 6,
-        "y": 98
-      },
-      "id": 49,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "area",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "percentChangeColorMode": "standard",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "max by (job, instance, bridge_id, site, site_id, name, peer_name, peer_id) (omada_site_to_site_vpn_peer_status{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"})",
-          "instant": true,
-          "interval": "",
-          "legendFormat": "${job} / ${instance} · {{name}} · {{peer_name}}",
-          "range": false,
-          "refId": "A"
-        }
-      ],
-      "title": "Site-to-site peer state",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$datasource"
-      },
-      "description": "Current generic tunnel uptime, with the longest site-to-site peer session age inferred when generic tunnel stats are unavailable.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [],
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#808080",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 0
-              }
-            ]
-          },
-          "unit": "s"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 6,
-        "x": 12,
-        "y": 98
-      },
-      "id": 50,
-      "options": {
-        "displayMode": "gradient",
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": false
-        },
-        "maxVizHeight": 300,
-        "minVizHeight": 16,
-        "minVizWidth": 8,
-        "namePlacement": "auto",
-        "orientation": "horizontal",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showUnfilled": true,
-        "sizing": "auto",
-        "valueMode": "color"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "max by (job, instance, bridge_id, site, site_id, name, interface_name, vpn_type) (omada_vpn_uptime{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"}) or (max by (job, instance, bridge_id, site, site_id, vpn_id, name, vpn_type) (clamp_min(time() - (omada_site_to_site_vpn_peer_login_timestamp{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"} \u003e 0), 0)) unless on (job, instance, bridge_id, site, site_id, name, vpn_type) max by (job, instance, bridge_id, site, site_id, name, vpn_type) (omada_vpn_uptime{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"}))",
-          "instant": true,
-          "interval": "",
-          "legendFormat": "${job} / ${instance} · {{site}} · {{name}} · {{vpn_type}}",
-          "range": false,
-          "refId": "A"
-        }
-      ],
-      "title": "VPN uptime",
-      "type": "bargauge"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$datasource"
-      },
-      "description": "Most recent peer login timestamp, displayed relative to now.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#808080",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 0
-              }
-            ]
-          },
-          "unit": "dateTimeFromNow"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 6,
-        "x": 18,
-        "y": 98
-      },
-      "id": 51,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "area",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "percentChangeColorMode": "standard",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "max by (job, instance, bridge_id, site, site_id, name, peer_name, peer_id) (omada_site_to_site_vpn_peer_login_timestamp{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"} \u003e 0) * 1000",
-          "instant": true,
-          "interval": "",
-          "legendFormat": "${job} / ${instance} · {{name}} · {{peer_name}}",
-          "range": false,
-          "refId": "A"
-        }
-      ],
-      "title": "Peer login time",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$datasource"
-      },
-      "description": "General VPN tunnel byte counters converted to bit/s.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "drawStyle": "line",
-            "fillOpacity": 10,
-            "gradientMode": "none",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "linear",
-            "lineWidth": 2,
-            "pointSize": 5,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "never",
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "mappings": [],
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#808080",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 0
-              }
-            ]
-          },
-          "unit": "bps"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 0,
-        "y": 106
-      },
-      "id": 52,
-      "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "hideZeros": false,
-          "mode": "multi",
-          "sort": "desc"
-        }
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": true,
-          "expr": "sum by (job, instance, bridge_id, site, site_id, name, interface_name, vpn_type) (rate(omada_vpn_down_bytes{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"}[$__rate_interval])) * 8",
-          "instant": false,
-          "interval": "1m",
-          "legendFormat": "${job} / ${instance} · {{name}} · down",
-          "range": true,
-          "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": true,
-          "expr": "sum by (job, instance, bridge_id, site, site_id, name, interface_name, vpn_type) (rate(omada_vpn_up_bytes{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"}[$__rate_interval])) * 8",
-          "instant": false,
-          "interval": "1m",
-          "legendFormat": "${job} / ${instance} · {{name}} · up",
-          "range": true,
-          "refId": "B"
-        }
-      ],
-      "title": "VPN throughput",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$datasource"
-      },
-      "description": "Aggregate site-to-site VPN byte counters converted to bit/s.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "drawStyle": "line",
-            "fillOpacity": 10,
-            "gradientMode": "none",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "linear",
-            "lineWidth": 2,
-            "pointSize": 5,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "never",
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "mappings": [],
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#808080",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 0
-              }
-            ]
-          },
-          "unit": "bps"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 106
-      },
-      "id": 53,
-      "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "hideZeros": false,
-          "mode": "multi",
-          "sort": "desc"
-        }
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": true,
-          "expr": "sum by (job, instance, bridge_id, site, site_id, vpn_id, name, vpn_type) (rate(omada_site_to_site_vpn_down_bytes{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"}[$__rate_interval])) * 8",
-          "instant": false,
-          "interval": "1m",
-          "legendFormat": "${job} / ${instance} · {{name}} · down",
-          "range": true,
-          "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": true,
-          "expr": "sum by (job, instance, bridge_id, site, site_id, vpn_id, name, vpn_type) (rate(omada_site_to_site_vpn_up_bytes{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"}[$__rate_interval])) * 8",
-          "instant": false,
-          "interval": "1m",
-          "legendFormat": "${job} / ${instance} · {{name}} · up",
-          "range": true,
-          "refId": "B"
-        }
-      ],
-      "title": "Site-to-site VPN throughput",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$datasource"
-      },
-      "description": "Per-peer site-to-site counters converted to bit/s.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "drawStyle": "line",
-            "fillOpacity": 10,
-            "gradientMode": "none",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "linear",
-            "lineWidth": 2,
-            "pointSize": 5,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "never",
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "mappings": [],
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#808080",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 0
-              }
-            ]
-          },
-          "unit": "bps"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 24,
-        "x": 0,
-        "y": 114
-      },
-      "id": 54,
-      "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "hideZeros": false,
-          "mode": "multi",
-          "sort": "desc"
-        }
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": true,
-          "expr": "sum by (job, instance, bridge_id, site, site_id, name, peer_name, peer_id) (rate(omada_site_to_site_vpn_peer_down_bytes{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"}[$__rate_interval])) * 8",
-          "instant": false,
-          "interval": "1m",
-          "legendFormat": "${job} / ${instance} · {{name}} · {{peer_name}} down",
-          "range": true,
-          "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": true,
-          "expr": "sum by (job, instance, bridge_id, site, site_id, name, peer_name, peer_id) (rate(omada_site_to_site_vpn_peer_up_bytes{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"}[$__rate_interval])) * 8",
-          "instant": false,
-          "interval": "1m",
-          "legendFormat": "${job} / ${instance} · {{name}} · {{peer_name}} up",
-          "range": true,
-          "refId": "B"
-        }
-      ],
-      "title": "Site-to-site peer throughput",
-      "type": "timeseries"
-    },
-    {
-      "collapsed": false,
-      "gridPos": {
-        "h": 1,
-        "w": 24,
-        "x": 0,
-        "y": 122
-      },
-      "id": 55,
-      "panels": [],
-      "title": "DPI insights",
-      "type": "row"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$datasource"
-      },
-      "description": "Largest DPI traffic categories within the exporter's configured insight window. Requires OMADA_TRACK_INSIGHT_METRICS=true.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [],
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#808080",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 0
-              }
-            ]
-          },
-          "unit": "bytes"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 0,
-        "y": 123
-      },
-      "id": 56,
-      "options": {
-        "displayMode": "gradient",
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": false
-        },
-        "maxVizHeight": 300,
-        "minVizHeight": 16,
-        "minVizWidth": 8,
-        "namePlacement": "auto",
-        "orientation": "horizontal",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showUnfilled": true,
-        "sizing": "auto",
-        "valueMode": "color"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "topk(10, sum by (job, instance, bridge_id, site, site_id, family_id, family_name) (omada_dpi_category_traffic_bytes{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"}))",
-          "instant": true,
-          "interval": "",
-          "legendFormat": "${job} / ${instance} · {{site}} · {{family_name}}",
-          "range": false,
-          "refId": "A"
-        }
-      ],
-      "title": "Top DPI categories",
-      "type": "bargauge"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$datasource"
-      },
-      "description": "Largest DPI-classified applications within the configured insight window. Requires OMADA_TRACK_INSIGHT_METRICS=true and a non-zero application limit.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [],
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#808080",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 0
-              }
-            ]
-          },
-          "unit": "bytes"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 123
-      },
-      "id": 57,
-      "options": {
-        "displayMode": "gradient",
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": false
-        },
-        "maxVizHeight": 300,
-        "minVizHeight": 16,
-        "minVizWidth": 8,
-        "namePlacement": "auto",
-        "orientation": "horizontal",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showUnfilled": true,
-        "sizing": "auto",
-        "valueMode": "color"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "topk(10, sum by (job, instance, bridge_id, site, site_id, application_id, application_name) (omada_dpi_application_traffic_bytes{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"}))",
-          "instant": true,
-          "interval": "",
-          "legendFormat": "${job} / ${instance} · {{site}} · {{application_name}}",
-          "range": false,
-          "refId": "A"
-        }
-      ],
-      "title": "Top DPI applications",
-      "type": "bargauge"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$datasource"
-      },
-      "description": "Total classified bytes for the current insight window. No data means insight metrics are disabled or unsupported.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [],
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#808080",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 0
-              }
-            ]
-          },
-          "unit": "bytes"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 12,
-        "x": 0,
-        "y": 131
-      },
-      "id": 58,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "area",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "percentChangeColorMode": "standard",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "sum(omada_dpi_total_traffic_bytes{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"})",
-          "instant": true,
-          "interval": "",
-          "legendFormat": "${job} / ${instance} · Classified",
-          "range": false,
-          "refId": "A"
-        }
-      ],
-      "title": "DPI-classified traffic",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$datasource"
-      },
-      "description": "Window used by the exporter when querying DPI insights. No data means insight metrics are disabled or unsupported.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [],
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#808080",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 0
-              }
-            ]
-          },
-          "unit": "s"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 12,
-        "x": 12,
-        "y": 131
-      },
-      "id": 59,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "area",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "percentChangeColorMode": "standard",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$datasource"
-          },
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "max(omada_dpi_scrape_window_seconds{job=~\"${job:regex}\",instance=~\"${instance:regex}\",site=~\"${Site:regex}\"})",
-          "instant": true,
-          "interval": "",
-          "legendFormat": "${job} / ${instance} · Window",
-          "range": false,
-          "refId": "A"
-        }
-      ],
-      "title": "DPI insight window",
-      "type": "stat"
     }
   ],
   "preload": false,
