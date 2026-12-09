@@ -12,7 +12,7 @@ OS、コンテナ、PVE、ネットワーク機器のファームウェアを、
 | --- | --- | --- |
 | OS | Ubuntu（各 VM） | セキュリティ更新は自動（既定の `unattended-upgrades`）。再起動は手動で、5 台とも再起動待ち |
 | OS | PVE ホスト | 手動。9.1 から 9.3 への更新が未実施（[#86](https://github.com/kanare-dev/homelab/issues/86)） |
-| OS | VM のテンプレート（9000）と、Ubuntu の版の期限 | 新しい VM は、テンプレートの古い版から始まる。26.04 への移行は [#84](https://github.com/kanare-dev/homelab/issues/84) |
+| OS | Ubuntu の版の入れ替え（24.04 から 26.04） | 自動更新では解決しない。新しい cloud image でテンプレート（9000）を作り直し、VM を 1 台ずつ作り直す。24.04 のサポートは 2029 年 4 月まで（[#84](https://github.com/kanare-dev/homelab/issues/84)） |
 | OS の外の apt | Docker Engine（Docker の公式リポジトリから入れている） | 自動更新の既定は Ubuntu の更新だけなので、別に許可しないと対象に入らない |
 | コンテナ | Omada コントローラー、Home Assistant、n8n、FreshRSS、Prometheus、Grafana など | 版を固定したものと、`latest` のもの（Prometheus、Alertmanager、blackbox-exporter、Grafana、Homepage、Unbound）が混在している。固定は [#172](https://github.com/kanare-dev/homelab/issues/172) で扱う |
 | ファームウェア | ER605、SG2210P、EAP653、Buffalo（WSR-1800AX4P）、ThinkCentre（M70q）の BIOS | 手動。Omada の機器は、コントローラーの画面と、Grafana の「Firmware upgrades」で、更新があることだけ分かる |

@@ -15,7 +15,7 @@
 
 | 対象 | 現状 | 備考 |
 | --- | --- | --- |
-| Ubuntu（ゲスト） | テンプレート 9000 から作成。更新は `apt` で手動 | LTS の入れ替えは、新しいテンプレートから VM を作り直す形が基本 |
+| Ubuntu（ゲスト） | テンプレート 9000 から作成。セキュリティ更新は、Ubuntu 既定の `unattended-upgrades` が毎日自動で適用する。再起動は自動ではなく、手動 | LTS の入れ替えは、新しいテンプレートから VM を作り直す形が基本 |
 | Docker イメージ | `latest`。更新は `docker compose pull` で手動 | バージョン固定は未実施（[信頼性](02-reliability.md#既知の弱点と対応状況)） |
 | Terraform Provider | `3.0.2-rc07`（RC を固定） | 更新は `terraform init -upgrade` と `plan` で確認 |
 | Ansible・コレクション | `ansible/requirements.yml` | CI の ansible-lint で検査 |
