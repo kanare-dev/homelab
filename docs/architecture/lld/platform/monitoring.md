@@ -196,7 +196,7 @@ Omada コントローラー（vm-omada :8043）<── Caddy（https://omada.lab
   - 今の機器と設定では表示するものが無いパネルを消した。VPN の行と DPI の行、LAG のパネル、AP の 5GHz-2 と 6GHz の使用率、コントローラーの容量、サイト間 VPN のピアである。消したパネルが残りの配置に穴を空けないよう、同じ行に残ったパネルの幅と、行の縦の位置を詰めた。
   - 「Ports and link aggregation」の行の名前を「Ports」に直した。
 
-  - ポートと機器のバー（Port link state、Port link speed、PoE by port、Device uptime など）の並び順を、`sort_by_label` で、機器名とポート番号の順（1、2、10 の自然順）にした。バーの並び順は、Prometheus が返した順（ほぼランダム）で決まるためである。`sort_by_label` は Prometheus の実験的な機能なので、`docker-compose.yml` の起動オプション `--enable-feature=promql-experimental-functions` で有効にしている。
+  - ポートと機器のバー（Port link state、Port link speed、PoE by port、Device uptime など）の並び順を、`sort_by_label` で、機器名と、ポート番号の小さい順（1、2、…、9、10。文字として並べると 10 が 2 より前に来てしまうが、`sort_by_label` は数字の大きさで並べる）にした。バーの並び順は、Prometheus が返した順（ほぼランダム）で決まるためである。`sort_by_label` は Prometheus の実験的な機能なので、`docker-compose.yml` の起動オプション `--enable-feature=promql-experimental-functions` で有効にしている。
 
   exporter を更新して、付属のダッシュボードを入れ替えるときは、同じ点を、もう一度当てる。VPN や DPI を使い始めたときは、その行を、付属のダッシュボードから戻す。
 
