@@ -191,12 +191,14 @@ Omada コントローラー（vm-omada :8043）<── Caddy（https://omada.lab
 - **取る値**: 機器の状態（CPU、メモリ、稼働時間、送受信、ファームウェアの更新の有無、ER605 の温度）、ポート（リンクの状態、速度、送受信量、PoE の電力）、クライアント（接続数と、端末ごとの送受信量）、WAN と ISP（状態、遅延、速さ）、コントローラー（稼働時間、更新の有無、アラートの件数）である。端末ごとのメトリクスは残しているが、系列の数や、ラベルに載る端末の情報を見て、あとで止める（`OMADA_TRACK_CLIENT_METRICS=false`）ことがある。
 - **コントローラーへの負荷**: exporter は、Prometheus に読まれるたびにコントローラーの API を呼ぶ（結果を 5 秒だけ覚える）。コントローラーはメモリに余裕が無い（[INC-2026-11-09](../../../operations/incidents/2026-11-09-omada-memory-exhaustion.md)）ので、scrape は 60 秒毎にしている。動作確認では、Omada のコンテナのメモリと CPU に、目に見える変化は無かった（下の「動作確認の記録」）。
 - **通知**: 機器のオフラインや使用量には、まだ通知を付けていない。実測を見てから決める。状態が取れないことだけを `OmadaExporterFailing` で知らせる。exporter の停止は VM の停止ではないので、`TargetDown` の対象から外している（`adguard` と同じ理由）。
-- **ダッシュボード**: exporter に付属のダッシュボード（v2.4.5 の `bridge/docs/dashboards/dashboard.json` と `omada-device-details.json`）に、次の 3 点だけ手を加えて置いている。Overview から Device Details へのリンクが `uid` を使うので、`uid` は元のまま（`omada-overview`、`omada-device-details`）にした。データソースは、ダッシュボードの変数で既定のもの（Prometheus）を選ぶ。
-  - 凡例の先頭の `${job} / ${instance}`（ジョブ名とインスタンス名）と区切りの「·」を外した。exporter が 1 つだけなので区別の役に立たず、スマホでは、バーの左の名前がこの部分で埋まって、端末名が切れた（2026-12-09）。
+- **ダッシュボード**: exporter に付属のダッシュボード（v2.4.5 の `bridge/docs/dashboards/dashboard.json` と `omada-device-details.json`）に、次の点だけ手を加えて置いている。Overview から Device Details へのリンクが `uid` を使うので、`uid` は元のまま（`omada-overview`、`omada-device-details`）にした。データソースは、ダッシュボードの変数で既定のもの（Prometheus）を選ぶ。
+  - 凡例の先頭の `${job} / ${instance}`（ジョブ名とインスタンス名）と区切りの「·」を外した。端末と機器の MAC アドレスも、凡例から外した（名前だけで足り、長いと名前が切れるため。2026-12-09）。exporter が 1 つだけなので区別の役に立たず、スマホでは、バーの左の名前がこの部分で埋まって、端末名が切れた（2026-12-09）。
   - 今の機器と設定では表示するものが無いパネルを消した。VPN の行と DPI の行、LAG のパネル、AP の 5GHz-2 と 6GHz の使用率、コントローラーの容量、サイト間 VPN のピアである。消したパネルが残りの配置に穴を空けないよう、同じ行に残ったパネルの幅と、行の縦の位置を詰めた。
   - 「Ports and link aggregation」の行の名前を「Ports」に直した。
 
-  exporter を更新して、付属のダッシュボードを入れ替えるときは、同じ 3 点を、もう一度当てる。VPN や DPI を使い始めたときは、その行を、付属のダッシュボードから戻す。
+  - ポートと機器のバー（Port link state、Port link speed、PoE by port、Device uptime など）の並び順を、`sort_by_label` で、機器名と、ポート番号の小さい順（1、2、…、9、10。文字として並べると 10 が 2 より前に来てしまうが、`sort_by_label` は数字の大きさで並べる）にした。バーの並び順は、Prometheus が返した順（ほぼランダム）で決まるためである。`sort_by_label` は Prometheus の実験的な機能なので、`docker-compose.yml` の起動オプション `--enable-feature=promql-experimental-functions` で有効にしている。
+
+  exporter を更新して、付属のダッシュボードを入れ替えるときは、同じ点を、もう一度当てる。VPN や DPI を使い始めたときは、その行を、付属のダッシュボードから戻す。
 
 ### 回線の疎通・遅延の監視
 
