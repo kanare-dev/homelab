@@ -7,7 +7,7 @@ LAN 内サービスへのリンクと、状態のウィジェットを 1 画面�
 | 項目 | 内容 |
 | --- | --- |
 | 置き場所 | `vm-apps`（`10.77.20.20`）の `/opt/homepage` |
-| イメージ | `ghcr.io/gethomepage/homepage:latest` |
+| イメージ | `ghcr.io/gethomepage/homepage`（版とダイジェストで固定。`docker/compose/homepage/docker-compose.yml`） |
 | ネットワーク | bridge。3001 を公開し、`vm-infra`（Caddy）だけに許可する（`group_vars/apps/vars.yml` の `docker_published_allow`） |
 | URL | `https://home.lab.kanare.dev`（Caddy 経由）。`HOMEPAGE_ALLOWED_HOSTS` でこのホスト名だけを許可している |
 | 定義 | `docker/compose/homepage/`（`config/`、`icons/`）、`ansible/playbooks/apps.yml`、`ansible/playbooks/templates/homepage.env.j2` |
@@ -58,6 +58,6 @@ LAN 内サービスへのリンクと、状態のウィジェットを 1 画面�
 
 ## 注意点
 
-- `latest` を使っているため、再作成のたびにバージョンが変わりうる。設定の書式が変わって表示が壊れたら、`docker logs homepage` で原因を確認する。
+- イメージの版を固定しているので、再作成しても版は変わらない。版を上げたあとに、設定の書式が変わって表示が壊れたら、`docker logs homepage` で原因を確認し、前の版に戻す。
 - `vm-apps` の他のコンテナ（Home Assistant、n8n、FreshRSS）と同じ VM を共有する。メモリを使い切ると Homepage にも影響する。
 - Docker ソケット（`/var/run/docker.sock`）を読み取り専用でマウントしている。Docker の統合を使う場合のためで、現在のタイルは使っていない。

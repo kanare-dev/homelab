@@ -132,7 +132,7 @@ ACL を絞ったあとも、UFW は残している。ACL は、VLAN の境界（
 | Proxmox ホストの node_exporter（9100）・SSH・8006 | ファイアウォールが無効で、LAN からどこからでも届く | 上の「Proxmox ホストのファイアウォール」と合わせて方針を決める |
 | Tailscale の ACL | 既定のまま。Caddy 経由で、Omada コントローラーと Proxmox の管理画面のログイン画面に届く | ACL で管理画面を除外する（未実施。[DNS 構成](../lld/network/dns.md#管理画面omada-コントローラー)） |
 | 認証の一元化 | Prometheus・Homepage は認証なし | 導入しない（[ADR 0008](../../adr/0008-no-authelia.md)）。ポートの許可元の絞り込みは別途検討 |
-| OS・コンテナの更新 | 手動。コンテナイメージは `latest` | 定期更新の手順とタイミングを決める |
+| OS・コンテナの更新 | 手動。コンテナイメージは、版とダイジェストで固定している（2026-12-17。Prometheus、Alertmanager、blackbox-exporter、Grafana、Homepage、Unbound） | 版を上げる手順は[更新手順](../../operations/runbooks/02-updates.md#docker-イメージ更新)。更新の基準は[提案](../../operations/roadmap/proposals/update-policy.md)で決める |
 | ルーターへの通信 | Caddy からの転送が平文 HTTP | LAN 内のみのため受け入れ。TP-Link への移行で再設計 |
 | Proxmox ホストのファイアウォール | リポジトリで管理していない | 現状を確認し、方針を決める |
 
