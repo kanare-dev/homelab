@@ -414,7 +414,7 @@ ansible-playbook -i inventory/hosts.yml playbooks/monitoring.yml   # Prometheus 
 ```bash
 # ルール構文
 docker run --rm --entrypoint promtool -v "$PWD/docker/compose/monitoring/prometheus:/p:ro" \
-  prom/prometheus:latest check rules /p/alerts.yml
+  prom/prometheus:v3.10.0 check rules /p/alerts.yml
 ```
 
 ### 通知テスト
