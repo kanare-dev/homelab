@@ -274,6 +274,8 @@
 | 未検討 | librespeed/speedtest | セルフホストの回線速度テスト（LAN 内の速度測定にも使える） | — |
 | 未検討 | oss/smokeping | ネットワークの遅延・パケットロスの長期グラフ化 | — |
 | 導入済み | mgumz/mtr-exporter（mtr） | 外部宛先までの経路を、ホップごとの RTT とロス率として Prometheus に出す。3 宛先を 3 分おきに測り、Grafana「Internet Path」で見る | [ADR-0054](adr/0054-path-probe-with-mtr-exporter.md)、[監視・アラート](architecture/lld/platform/monitoring.md#経路のホップごとの計測)、[構想](operations/roadmap/vision/internet-path-analysis.md)、[提案（回線断のときの記録）](operations/roadmap/proposals/outage-route-capture.md) |
+| 検討中 | Team Cymru（IP to ASN） | IP から ASN・プレフィックスを DNS で引く。経路のホップの事業者を知る候補 | [提案](operations/roadmap/proposals/hop-asn-source.md) |
+| 検討中 | RIPEstat Data API | IP から ASN・プレフィックス・事業者名を HTTPS で引く。経路のホップの事業者を知る候補 | [提案](operations/roadmap/proposals/hop-asn-source.md) |
 | 未検討 | statping-ng/statping-ng | サービス稼働監視・ステータスページ | — |
 | 未検討 | Monit | プロセス・ファイル・ホストの監視と自動復旧 | — |
 | 未検討 | Zabbix | エージェント型の統合監視プラットフォーム | — |
