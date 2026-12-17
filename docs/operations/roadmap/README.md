@@ -137,7 +137,7 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [ケーブルの色の規約](proposals/cable-colors.md) | 検討中 | 低 | 案 A（今の色に役割を割り当てる）、B（色付きのブーツ・タグ）、C（買い替えのときにそろえる） |
 | [Cisco の IP 電話と自宅の内線](proposals/ip-phone.md) | 検討中 | 低 | MPP（3PCC）版の機種、Asterisk・FreePBX、Voice VLAN、PoE の予算 |
 | [メディアサーバー](proposals/media-server.md) | 検討中 | 中 | Jellyfin、Plex、Emby のどれにするか。置き場所とメディアの置き場所 |
-| [テレビを統合する](proposals/tv-integration.md) | 検討中 | 低 | やりたいことが、まだ決まっていない |
+| [テレビを統合する](proposals/tv-integration.md) | 検討中 | 低 | まず、テレビで Grafana のプレイリストを見る（案 A: Mac からキャスト、B: テレビのブラウザ、C: HA 経由）。ほかは、まだ決まっていない |
 | [ゲスト Wi-Fi のキャプティブポータルと QR コード](proposals/guest-wifi-portal.md) | 検討中 | 中 | 案 A（PSK と QR コードだけ）、B（PSK と認証なしのポータル）、C（オープンとパスワード・バウチャー）。QR コードを公開しない作り方 |
 | [Wi-Fi のヒートマップ](proposals/wifi-heatmap.md) | 検討中 | 中 | 案 A（Omada のマップで予測）、B（NetSpot などで実測）、C（両方）。間取りの画像の置き場所 |
 | [uptime-kuma](proposals/uptime-kuma.md) | 見送り | — | 外形監視とステータスページ |
