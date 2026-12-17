@@ -59,6 +59,7 @@
 | [0051](0051-wifi-radio-for-single-ap.md) | Wi-Fi の無線は、AP 1 台に合わせて、チャネル幅を固定し、複数の AP 向けの機能を切る | 採用 | 2026-12-02 |
 | [0052](0052-roadmap-priority-levels.md) | ロードマップの項目に、高・中・低の 3 段階の優先度を付ける | 採用 | 2026-12-02 |
 | [0053](0053-tv-on-iot-with-acl-and-5ghz-ssid.md) | テレビ（`tv01`）は IoT に置き、端末への UDP を許可し、5GHz の IoT の SSID を足す | 採用（適用済み。ミラーリングは確認済み。有線だけの Mac には制約がある） | 2026-12-02 |
+| [0054](0054-path-probe-with-mtr-exporter.md) | 外部宛先までの経路は mtr-exporter で測り、IP アドレスのラベルは取り込む前に外す | 採用（適用済み） | 2026-12-17 |
 
 ## 書き方
 
