@@ -80,7 +80,7 @@ Terraform は Proxmox の API トークン（`terraform@pam!terraform-token`）�
 
 | VM | 許可するポート |
 | --- | --- |
-| `vm-infra` | 22, 53（tcp/udp）, 80, 443, 51820/udp。9100 は `vm-monitoring` のみ、3000 は LAN と Docker ブリッジのみ |
+| `vm-infra` | 22, 53（tcp/udp）, 80, 443。9100 は `vm-monitoring` のみ、3000 は LAN と Docker ブリッジのみ |
 | `vm-monitoring` | 22。9100 は自分自身と Prometheus コンテナ（`172.16.0.0/12`）のみ。3000・9090・9093 は下の「Docker の公開ポート」 |
 | `vm-apps` | 22。9100 は `vm-monitoring` のみ。8123（Home Assistant）は `vm-infra`（Caddy）と `vm-monitoring`（Prometheus。センサーの値を取る）のみ。3001（Homepage）、5678（n8n）、8081（FreshRSS）は下の「Docker の公開ポート」 |
 | `vm-code` | 22。9100 は `vm-monitoring` のみ。8080（code-server）、3001（CloudCLI）、5173（開発用サーバ）、60000–61000/udp（mosh）は Trusted（`10.77.30.0/24`）と `vm-infra`（`10.77.20.10`。Tailscale 経由の接続の送信元）のみ |
@@ -130,7 +130,6 @@ ACL を絞ったあとも、UFW は残している。ACL は、VLAN の境界（
 | 項目 | 内容 | 方針 |
 | --- | --- | --- |
 | Proxmox ホストの node_exporter（9100）・SSH・8006 | ファイアウォールが無効で、LAN からどこからでも届く | 上の「Proxmox ホストのファイアウォール」と合わせて方針を決める |
-| `vm-infra` の 51820/udp | `# WireGuard` のコメント付きで許可しているが、WireGuard 単体は構成に含まれない（VPN は Tailscale） | 用途を確認し、不要なら閉じる |
 | Tailscale の ACL | 既定のまま。Caddy 経由で、Omada コントローラーと Proxmox の管理画面のログイン画面に届く | ACL で管理画面を除外する（未実施。[DNS 構成](../lld/network/dns.md#管理画面omada-コントローラー)） |
 | 認証の一元化 | Prometheus・Homepage は認証なし | 導入しない（[ADR 0008](../../adr/0008-no-authelia.md)）。ポートの許可元の絞り込みは別途検討 |
 | OS・コンテナの更新 | 手動。コンテナイメージは `latest` | 定期更新の手順とタイミングを決める |

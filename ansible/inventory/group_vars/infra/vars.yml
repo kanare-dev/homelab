@@ -46,7 +46,6 @@ ufw_allowed_ports:
   - { port: 53,   proto: udp }
   - { port: 80,   proto: tcp }
   - { port: 443,  proto: tcp }
-  - { port: 51820, proto: udp }                              # WireGuard
   - { port: 9100, proto: tcp, from: "10.77.20.11" }      # node_exporter (Prometheus on vm-monitoring)
   - { port: 3000, proto: tcp, from: "10.77.30.0/24" }      # AdGuard Web UI (Trusted)
   - { port: 3000, proto: tcp, from: "172.16.0.0/12" }      # AdGuard Web UI (Docker bridge → Caddy)
@@ -59,6 +58,8 @@ adguard_querylog_interval: 168h
 # 許可元を絞る前の「どこからでも許可」ルール。common ロールが削除する
 ufw_removed_ports:
   - { port: 9100, proto: tcp }
+  # WireGuard 用に許可していたが、VPN は Tailscale だけを使い（ADR-0005）、待ち受けるプロセスも無かった（2026-12-17）
+  - { port: 51820, proto: udp }
   # 段階 3 で、許可元を新しいアドレスに変えたあと、旧アドレスのルールを消す（ufw は定義にないルールを消さない）
   - { port: 9100, proto: tcp, from: "192.168.11.13" }
   - { port: 3000, proto: tcp, from: "192.168.11.0/24" }
