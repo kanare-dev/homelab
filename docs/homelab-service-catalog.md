@@ -210,7 +210,7 @@
 | 状況 | ツール | 説明 | 根拠・備考 |
 | --- | --- | --- | --- |
 | 計画中 | truenas/core | NAS 用オープンソース OS（将来の NAS 専用機で。候補機は UGREEN DXP4800 Plus） | [提案](operations/roadmap/proposals/nas.md) |
-| 検討中 | Samba | USB SSD の NAS（ホストでマウント + LXC で配る） | [提案](operations/roadmap/proposals/nas.md) |
+| 検討中 | Samba | USB SSD の NAS（ホストでマウント + LXC で配る） | [提案](operations/roadmap/proposals/nas-usb-ssd.md) |
 | 未検討 | nextcloud/nextcloud | セルフホスト型クラウドストレージ | — |
 | 未検討 | linuxserver/duplicati | バックアップ・リストア | — |
 | 未検討 | linuxserver/syncthing | P2P ファイル同期 | — |
@@ -362,7 +362,7 @@
 
 | 状況 | ツール | 説明 | 根拠・備考 |
 | --- | --- | --- | --- |
-| 検討中 | immichapp/immich | セルフホスト型写真管理 | [提案](operations/roadmap/proposals/nas.md)（USB SSD の NAS。DB は内蔵の NVMe、原本は NAS） |
+| 検討中 | immichapp/immich | セルフホスト型写真管理 | [提案](operations/roadmap/proposals/nas-usb-ssd.md)（USB SSD の NAS。DB は内蔵の NVMe、原本は NAS） |
 | 未検討 | paperless-ngx/paperless-ngx | ドキュメント管理・アーカイブ | — |
 
 ---
