@@ -5,7 +5,7 @@
     "homelab",
     "network"
   ],
-  "description": "インターネット回線の疎通・遅延・パケットロス（ping を 5 秒毎）。上段の ①〜④ は、LAN → 建物 → インターネットの順に、直近 5 分間の ping のロス率（0% が緑、1% 以上が黄、10% 以上が赤）。遅いと判断する基準は、遅延が 7 日間の中央値の 3 倍かつ 100ms 超（15 分続いたとき通知）。",
+  "description": "インターネット回線の疎通・遅延・パケットロス（ping を 5 秒毎）。上段の ①〜④ は、LAN → 建物 → インターネットの順に、どこまで届いているか。",
   "schemaVersion": 39,
   "version": 4,
   "editable": true,
@@ -37,17 +37,30 @@
   },
   "panels": [
     {
+      "id": 20,
+      "type": "row",
+      "title": "直近 5 分間の失敗率（ping が届かなかった割合。緑 0% / 黄 1% 以上 / 赤 10% 以上）",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
       "id": 4,
       "type": "stat",
       "title": "① ルーター",
-      "description": "直近 5 分間に届かなかった ping の割合。0% が緑、1% 以上が黄、10% 以上が赤。赤が続き、②〜④も赤なら LAN・ルーター側（GatewayUnreachable）。",
+      "description": "赤が続き、②〜④も赤なら LAN・ルーター側（GatewayUnreachable）。",
       "datasource": {
         "type": "prometheus",
         "uid": "${ds}"
       },
       "gridPos": {
         "x": 0,
-        "y": 0,
+        "y": 1,
         "w": 6,
         "h": 3
       },
@@ -106,14 +119,14 @@
       "id": 7,
       "type": "stat",
       "title": "② 建物",
-      "description": "直近 5 分間のロス率。ICMP に応答しない構成だと赤のままになる可能性がある（アラートにはしていない）。①が緑で②が黄・赤なら建物側を疑う。",
+      "description": "ICMP に応答しない構成だと赤のままになる可能性がある（アラートにはしていない）。①が緑で②が黄・赤なら建物側を疑う。",
       "datasource": {
         "type": "prometheus",
         "uid": "${ds}"
       },
       "gridPos": {
         "x": 6,
-        "y": 0,
+        "y": 1,
         "w": 6,
         "h": 3
       },
@@ -172,14 +185,14 @@
       "id": 8,
       "type": "stat",
       "title": "③ 1.1.1.1",
-      "description": "直近 5 分間のロス率。①が緑で③と④が両方とも赤なら、回線断（InternetDown）の疑い。",
+      "description": "①が緑で③と④が両方とも赤なら、回線断の疑い（InternetDown）。",
       "datasource": {
         "type": "prometheus",
         "uid": "${ds}"
       },
       "gridPos": {
         "x": 12,
-        "y": 0,
+        "y": 1,
         "w": 6,
         "h": 3
       },
@@ -238,14 +251,14 @@
       "id": 9,
       "type": "stat",
       "title": "④ 8.8.8.8",
-      "description": "直近 5 分間のロス率。③だけ・④だけが黄・赤なら、その宛先側の問題とみなす。",
+      "description": "③だけ・④だけが黄・赤なら、その宛先側の問題とみなす。",
       "datasource": {
         "type": "prometheus",
         "uid": "${ds}"
       },
       "gridPos": {
         "x": 18,
-        "y": 0,
+        "y": 1,
         "w": 6,
         "h": 3
       },
@@ -311,8 +324,8 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 3,
-        "w": 8,
+        "y": 4,
+        "w": 12,
         "h": 4
       },
       "fieldConfig": {
@@ -371,52 +384,6 @@
       ]
     },
     {
-      "id": 2,
-      "type": "stat",
-      "title": "遅延の 7 日間の中央値（通知の基準）",
-      "description": "この 3 倍かつ 100ms 超が 15 分続くと InternetLatencyHigh が発報する。",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${ds}"
-      },
-      "gridPos": {
-        "x": 8,
-        "y": 3,
-        "w": 8,
-        "h": 4
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "s",
-          "decimals": 1
-        },
-        "overrides": []
-      },
-      "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "colorMode": "none"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${ds}"
-          },
-          "expr": "quantile_over_time(0.5, probe_icmp_duration_seconds{phase=\"rtt\",service=\"internet-cloudflare\"}[7d])",
-          "legendFormat": "",
-          "refId": "A",
-          "instant": true,
-          "range": false
-        }
-      ]
-    },
-    {
       "id": 3,
       "type": "gauge",
       "title": "パケットロス（直近 10 分）",
@@ -426,9 +393,9 @@
         "uid": "${ds}"
       },
       "gridPos": {
-        "x": 16,
-        "y": 3,
-        "w": 8,
+        "x": 12,
+        "y": 4,
+        "w": 12,
         "h": 4
       },
       "fieldConfig": {
@@ -497,7 +464,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 7,
+        "y": 8,
         "w": 24,
         "h": 9
       },
@@ -513,32 +480,6 @@
           }
         },
         "overrides": [
-          {
-            "matcher": {
-              "id": "byFrameRefID",
-              "options": "E"
-            },
-            "properties": [
-              {
-                "id": "custom.fillOpacity",
-                "value": 0
-              },
-              {
-                "id": "custom.lineStyle",
-                "value": {
-                  "fill": "dash",
-                  "dash": [
-                    10,
-                    10
-                  ]
-                }
-              },
-              {
-                "id": "custom.lineWidth",
-                "value": 2
-              }
-            ]
-          },
           {
             "matcher": {
               "id": "byFrameRefID",
@@ -647,15 +588,6 @@
             "type": "prometheus",
             "uid": "${ds}"
           },
-          "expr": "clamp_min(3 * quantile_over_time(0.5, probe_icmp_duration_seconds{phase=\"rtt\",service=\"internet-cloudflare\"}[7d]), 0.1)",
-          "legendFormat": "1.1.1.1 の通知しきい値（中央値の 3 倍。100ms 未満なら通知しない）",
-          "refId": "E"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${ds}"
-          },
           "expr": "(day_of_week() >= bool 1) * (day_of_week() <= bool 5) * (hour() < bool 8)",
           "legendFormat": "平日の日中（9〜17 時。平常でも遅くなる時間帯）",
           "refId": "F"
@@ -665,7 +597,7 @@
     {
       "id": 6,
       "type": "timeseries",
-      "title": "疎通（5 分間の成功率）",
+      "title": "失敗率の推移（5 分間）",
       "description": "1 未満はパケットロス。0 が続くと回線断（InternetDown）。",
       "datasource": {
         "type": "prometheus",
@@ -673,7 +605,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 16,
+        "y": 17,
         "w": 24,
         "h": 8
       },
@@ -686,8 +618,7 @@
             "fillOpacity": 10,
             "spanNulls": true,
             "showPoints": "auto"
-          },
-          "max": 1
+          }
         },
         "overrides": []
       },
@@ -706,7 +637,7 @@
             "type": "prometheus",
             "uid": "${ds}"
           },
-          "expr": "avg_over_time(probe_success{service=\"gateway\"}[5m])",
+          "expr": "1 - avg_over_time(probe_success{service=\"gateway\"}[5m])",
           "legendFormat": "ルーター",
           "refId": "A"
         },
@@ -715,7 +646,7 @@
             "type": "prometheus",
             "uid": "${ds}"
           },
-          "expr": "avg_over_time(probe_success{service=\"building-router\"}[5m])",
+          "expr": "1 - avg_over_time(probe_success{service=\"building-router\"}[5m])",
           "legendFormat": "建物の共用ルーター",
           "refId": "B"
         },
@@ -724,7 +655,7 @@
             "type": "prometheus",
             "uid": "${ds}"
           },
-          "expr": "avg_over_time(probe_success{service=\"internet-cloudflare\"}[5m])",
+          "expr": "1 - avg_over_time(probe_success{service=\"internet-cloudflare\"}[5m])",
           "legendFormat": "1.1.1.1",
           "refId": "C"
         },
@@ -733,7 +664,7 @@
             "type": "prometheus",
             "uid": "${ds}"
           },
-          "expr": "avg_over_time(probe_success{service=\"internet-google\"}[5m])",
+          "expr": "1 - avg_over_time(probe_success{service=\"internet-google\"}[5m])",
           "legendFormat": "8.8.8.8",
           "refId": "D"
         }
