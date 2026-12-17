@@ -71,6 +71,18 @@ homelab の監視とアラート通知の仕組み。2026-10-22 の障害（[INC
 
 > `vm-omada` の Omada コントローラーの画面（HTTPS）は、`https://omada.lab.kanare.dev` として `blackbox_http` で外形監視している（2026-11-06 から。それまでの `router.lab.kanare.dev` を置き換えた）。`vm-omada` の OS の死活は、`node_exporter` の scrape と `TargetDown` で見ている（2026-11-03 から）。
 
+### ダッシュボードどうしのリンク
+
+関連するダッシュボードに、画面の上部のリンクで移れる（2026-12-18）。時間の範囲は、移った先に引き継ぐ。
+
+| 関連 | 書き方 |
+| --- | --- |
+| ネットワーク: Internet Connectivity、Internet Path、Omada Overview、Omada Device Details | タグ `network` を持つダッシュボードを、自動で並べる（タグのリンク「ネットワーク」）。ダッシュボードを足すときは、`network` のタグを付ければ、リンクを書かなくて済む |
+| Internet Connectivity と AdGuard Home | 互いに、手書きのリンク（DNS の疎通と、AdGuard の状態をつなぐ） |
+| Storage / Thin Pool から Node Exporter Full | 手書きのリンク（VM ごとのディスクを見る） |
+
+Omada Overview の機器の表から Omada Device Details へは、付属のダッシュボードのデータリンクで、すでに移れる（機器を選んだ状態で開く）。
+
 ## 監視している項目
 
 | アラート | 条件 | 待ち時間 | 重大度 | 検知できる障害 |

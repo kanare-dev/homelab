@@ -18,11 +18,18 @@
   },
   "links": [
     {
-      "title": "Internet Connectivity",
-      "type": "link",
-      "url": "/d/homelab-internet-connectivity",
-      "icon": "dashboard",
-      "targetBlank": false
+      "type": "dashboards",
+      "title": "ネットワーク",
+      "tags": [
+        "network"
+      ],
+      "asDropdown": false,
+      "includeVars": false,
+      "keepTime": true,
+      "icon": "external link",
+      "targetBlank": false,
+      "tooltip": "",
+      "url": ""
     }
   ],
   "templating": {

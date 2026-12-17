@@ -10,7 +10,7 @@
         "enable": true,
         "hide": true,
         "iconColor": "rgba(0, 211, 255, 1)",
-        "name": "Annotations \u0026 Alerts",
+        "name": "Annotations & Alerts",
         "target": {
           "limit": 100,
           "matchAny": false,
@@ -26,7 +26,22 @@
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
   "id": null,
-  "links": [],
+  "links": [
+    {
+      "type": "dashboards",
+      "title": "ネットワーク",
+      "tags": [
+        "network"
+      ],
+      "asDropdown": false,
+      "includeVars": false,
+      "keepTime": true,
+      "icon": "external link",
+      "targetBlank": false,
+      "tooltip": "",
+      "url": ""
+    }
+  ],
   "liveNow": false,
   "panels": [
     {
@@ -1633,7 +1648,7 @@
             {
               "targetBlank": false,
               "title": "Open device details",
-              "url": "/d/omada-device-details/omada-device-details?${datasource:queryparam}\u0026${job:queryparam}\u0026${instance:queryparam}\u0026${Site:queryparam}\u0026var-Device=${__field.labels.device_mac}\u0026from=${__from}\u0026to=${__to}"
+              "url": "/d/omada-device-details/omada-device-details?${datasource:queryparam}&${job:queryparam}&${instance:queryparam}&${Site:queryparam}&var-Device=${__field.labels.device_mac}&from=${__from}&to=${__to}"
             }
           ],
           "mappings": [],

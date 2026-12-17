@@ -20,7 +20,20 @@
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 0,
-  "links": [],
+  "links": [
+    {
+      "type": "link",
+      "title": "Internet Connectivity（DNS の疎通）",
+      "url": "/d/homelab-internet-connectivity",
+      "icon": "external link",
+      "tooltip": "",
+      "targetBlank": false,
+      "asDropdown": false,
+      "includeVars": false,
+      "keepTime": true,
+      "tags": []
+    }
+  ],
   "panels": [
     {
       "collapsed": false,
