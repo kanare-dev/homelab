@@ -10,7 +10,7 @@ Proxmox ホストに USB の外付け SSD を付けて、NAS にする（2026-11
 - SSD: 運用者が、Crucial X6 の 1TB（ポータブル SSD。USB-C 端子）を、すでに持っている（2026-12-18）。公式の仕様では、USB 3.2 Gen 2（10Gbps）で、読み出しは最大 800MB/s、保証は 3 年。箱には、USB 3.2 Gen 2 の USB-C 対 USB-C のケーブルが入っている（[Crucial の製品ページ](https://www.crucial.com/x6)、[Tom's Hardware のレビュー](https://www.tomshardware.com/reviews/crucial-x6-portable-ssd-review)による。USB-A 用のアダプターが同梱かは、型番による。**UASP の対応は、見つけられなかった（未確認）**）。
 - 作業の最初の部分は [#194](https://github.com/kanare-dev/homelab/issues/194)（SSD をつないで、マウントする）。
 
-### ケーブルとポート
+## ケーブルとポート
 
 **ポート**（ThinkCentre M70q Tiny。[ハードウェア](../../../architecture/lld/hardware/thinkcentre-m70q-tiny.md)による）: 背面に USB 3.2 Gen 2（10Gbps）が 1 つ、USB 3.2 Gen 1（5Gbps）が 3 つ。前面に USB-C 3.2 Gen 1（5Gbps）が 1 つと、USB 3.2 Gen 2 が 1 つ。USB-C の端子は、前面の 1 つ（5Gbps）だけで、ほかは USB-A である。X6 は、どちらにもつなげる。**背面の Gen 2 の USB-A につなぐ案**（10Gbps。位置が目立たず、外れにくい）が、素直である。この場合は、**USB-C 対 USB-A のケーブル**が要る。どのポートが Gen 2 かは、背面のポートの刻印と、`lsusb -t`（`10000M` の側）で確かめる。
 
