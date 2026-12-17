@@ -15,7 +15,7 @@
 
 | 対象 | 現状 | 備考 |
 | --- | --- | --- |
-| Ubuntu（ゲスト） | テンプレート 9000 から作成。セキュリティ更新は、Ubuntu 既定の `unattended-upgrades` が毎日自動で適用する。再起動は自動ではなく、手動 | LTS の入れ替えは、新しいテンプレートから VM を作り直す形が基本 |
+| Ubuntu（ゲスト） | テンプレート 9000 から作成。セキュリティ更新は、Ubuntu 既定の `unattended-upgrades` が毎日自動で適用する。更新のあと、再起動が必要なときだけ、7 時台に自動で再起動する（VM ごとに 5 分ずつずらし、DNS を担う `vm-infra` を最後にする。`unattended-upgrades` の設定を Ansible の `common` ロールで管理する）。PVE ホストは対象外で、手動。2026-12-18 に、5 台の再起動を確認した（予定どおり 7:00〜7:20。再起動待ちの更新がない日でも、溜まっていれば予約する。`vm-infra` の再起動中の DNS の停止は約 30 秒で、アラートは発報まで行かなかった） | LTS の入れ替えは、新しいテンプレートから VM を作り直す形が基本 |
 | Docker イメージ | 版とダイジェストで固定。版を上げるのは手動 | 手順は[更新手順](../../operations/runbooks/02-updates.md#docker-イメージ更新) |
 | Terraform Provider | `3.0.2-rc07`（RC を固定） | 更新は `terraform init -upgrade` と `plan` で確認 |
 | Ansible・コレクション | `ansible/requirements.yml` | CI の ansible-lint で検査 |
