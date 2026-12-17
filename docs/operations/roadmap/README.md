@@ -97,7 +97,7 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [ラックの導入と 3D プリントのマウント](vision/rack.md) | 未着手 | 低 | 10 インチラックに M70q・ER605・SG2210P を載せる。マウントの調達、パッチパネル、移設、Phase 1〜5 |
 | [Proxmox のクラスタ化と HA](vision/proxmox-cluster-ha.md) | 未着手 | 低 | 3 台のクラスタ、ストレージとバックアップの分離、HA。段階 (1)〜(5) |
 | [ドキュメント体系の整理](vision/docs-reorganization.md) | 一部が進行中 | 中 | テンプレート、古い文書の整理、パラメーターシート、運用ルールの一本化 |
-| [インターネット経路の監視と障害区間の分析](vision/internet-path-analysis.md) | 未着手 | 高 | 外部宛先までの経路をホップごとに測り、遅延とロスを Grafana で見る。ASN の情報、不調のときの詳細な計測、障害区間の推定。Phase 1〜5 |
+| [インターネット経路の監視と障害区間の分析](vision/internet-path-analysis.md) | 進行中（Phase 1 完了） | 高 | 外部宛先までの経路をホップごとに測り、遅延とロスを Grafana で見る。ASN の情報、不調のときの詳細な計測、障害区間の推定。Phase 1〜5 |
 | [Label as Code（ホームラボの物理資産のラベル）](vision/label-as-code.md) | 未着手 | 高 | PT-P710BT で、機器・ケーブル・収納のラベルを、データとデザインをコードで管理して作る。Phase 0〜5 |
 
 ## 提案
@@ -115,7 +115,6 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | [取り直せないデータを VM の外へバックアップする](proposals/offsite-backup.md) | 検討中 | 高 | restic と S3。Omada のバックアップの保存先 |
 | [更新の方針と、自動更新の範囲](proposals/update-policy.md) | 検討中 | 中 | OS、コンテナ、PVE、ファームウェアを、どの基準で更新するか。案 A（きっかけで上げる）、B（月に 1 回）。OS のセキュリティ更新の自動化、Renovate か Dependabot か |
 | [vm-omada のプロセス別のメモリ](proposals/omada-process-memory.md) | 検討中 | 低 | 案 A（cAdvisor）、B（process-exporter）、C（入れない） |
-| [経路の計測に使う道具を選ぶ](proposals/path-probe-tool.md) | 検討中 | 高 | `mtr` 系の exporter（`mtr-exporter`、`network_exporter` など）か自作か。権限、ラベルの扱い |
 | [回線断のときの経路を自動で記録する](proposals/outage-route-capture.md) | 検討中 | 中 | きっかけ（アラート、定期実行、常時）、`traceroute` か `mtr` か、保存先と期間 |
 | [回線の瞬断で UnboundProbeFailing を鳴らさない](proposals/unbound-alert-on-outage.md) | 見送り | — | 今は変えない。再検討の条件つき |
 | [実機と文書・構成図のずれを見つける](proposals/drift-detection.md) | 検討中 | 中 | 設定値と構成図の差分の検査。Omada の設定のコード化 |
@@ -158,6 +157,7 @@ Issue と文書は、互いにリンクする。Issue の本文には、関係�
 | 文書 | 内容 |
 | --- | --- |
 | [完了済みの項目](archive/completed.md) | 2026-11-30 までに完了した項目の一覧。これ以降の完了は、閉じた Issue と ADR で追う |
+| [経路の計測に使う道具を選ぶ](archive/path-probe-tool.md) | `mtr-exporter` を採用した比較と確認の記録（[ADR-0054](../../adr/0054-path-probe-with-mtr-exporter.md)） |
 | [ER605・SG2210P の移行計画](archive/er605-sg2210p-migration-plan.md) | Omada・VLAN 化の段階 1〜3 の具体的な計画と記録 |
 | [to-be の IP 割り当てと DHCP の見直し](archive/ip-address-and-dhcp-review.md) | 採用済み（[ADR-0025](../../adr/0025-address-octets-by-role.md)〜[ADR-0027](../../adr/0027-servers-octet-bands-and-emergency-dns.md)）。検討の経緯と選択肢 |
 | [管理系の VLAN10 化（段階 3b）](archive/management-vlan10.md) | 実施済み（2026-11-19。[ADR-0028](../../adr/0028-defer-management-vlan10.md)、[ADR-0031](../../adr/0031-stage3b-devices-before-controller.md)、[ADR-0032](../../adr/0032-merge-default-network-into-management-vlan10.md)）。前提、試験と本番の記録 |

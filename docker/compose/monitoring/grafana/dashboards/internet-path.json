@@ -1,0 +1,496 @@
+{
+  "uid": "homelab-internet-path",
+  "title": "Internet Path",
+  "tags": [
+    "homelab",
+    "network"
+  ],
+  "description": "外部宛先までの経路を、ホップ（ルーター）ごとに測った RTT とロス率（mtr を 3 分おきに実行）。Internet Connectivity で不調に気づいたら、ここで、どのホップから悪化したかを見る。",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "graphTooltip": 1,
+  "timezone": "browser",
+  "refresh": "1m",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "links": [
+    {
+      "title": "Internet Connectivity",
+      "type": "link",
+      "url": "/d/homelab-internet-connectivity",
+      "icon": "dashboard",
+      "targetBlank": false
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "ds",
+        "label": "Data source",
+        "type": "datasource",
+        "query": "prometheus",
+        "current": {},
+        "hide": 0,
+        "refresh": 1,
+        "regex": "",
+        "includeAll": false,
+        "multi": false
+      },
+      {
+        "name": "dst",
+        "label": "宛先",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${ds}"
+        },
+        "query": {
+          "query": "label_values(mtr_report_loss, dst)",
+          "refId": "dst"
+        },
+        "definition": "label_values(mtr_report_loss, dst)",
+        "refresh": 2,
+        "sort": 1,
+        "includeAll": false,
+        "multi": false,
+        "current": {},
+        "hide": 0
+      }
+    ]
+  },
+  "annotations": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "ホップ数",
+      "description": "直近の実行で見えたホップ（ルーター）の数。1 番目は vm-monitoring のホスト（Docker のブリッジ）、続けて自宅のルーター、建物の共用ルーターが通る（経路が変わらなければ）。",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 3
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          },
+          "expr": "max(mtr_report_count_hubs{dst=\"$dst\"})",
+          "legendFormat": "",
+          "refId": "A",
+          "instant": true
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "不明",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "最後の実行から",
+      "description": "mtr を実行し終えてからの経過時間。宛先ごとに 3 分おきに実行するので、5 分を超えたら計測が遅れている（MtrProbeStalled は 15 分で通知）。",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 3
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          },
+          "expr": "time() - max(timestamp(mtr_runs_total{dst=\"$dst\"}))",
+          "legendFormat": "",
+          "refId": "A",
+          "instant": true
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 0,
+          "noValue": "不明",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 300
+              },
+              {
+                "color": "red",
+                "value": 600
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "経路の変化（24 時間）",
+      "description": "経路全体を表す値（path_id）が変わった回数。事業者の網の中の振り分けや切り替えで、経路が変わると増える。変わった時間帯は、下のグラフが変わることがある。",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 3
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          },
+          "expr": "changes(max(mtr_report_path_id{dst=\"$dst\",hop=\"last\"})[24h:1m])",
+          "legendFormat": "",
+          "refId": "A",
+          "instant": true
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "不明",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "ホップごとの RTT（平均）",
+      "description": "ホップ番号ごとの往復の遅延（1 回の実行で 10 発の平均）。途中のホップは、ルーター自身宛ての ICMP を後回しにするので、そのホップだけ高くても、転送の遅れとは限らない。後ろのホップも高いときに、そこから遅れが始まったと読む。",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 3,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          },
+          "expr": "label_replace(label_replace(mtr_report_avg{dst=\"$dst\"},\"n\",\"0$1\",\"count\",\"(\\\\d)\"),\"n\",\"$1\",\"count\",\"(\\\\d\\\\d)\")",
+          "legendFormat": "ホップ {{n}}",
+          "refId": "A",
+          "interval": "3m"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ],
+          "sortBy": "Name",
+          "sortDesc": false
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "min": 0,
+          "custom": {
+            "lineWidth": 1,
+            "fillOpacity": 0,
+            "spanNulls": true,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 5,
+      "type": "heatmap",
+      "title": "ホップごとのロス率（ヒートマップ）",
+      "description": "縦がホップ番号（上が自宅側）、横が時刻、色がロス率。最終宛先まで同じ時間帯に色が付いていれば、そこまでの経路でロスしている。途中のホップだけに色が付き、後ろのホップに付いていないときは、ルーターが ICMP を後回しにしているだけで、転送の障害ではない。",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          },
+          "expr": "label_replace(label_replace(mtr_report_loss{dst=\"$dst\"},\"n\",\"0$1\",\"count\",\"(\\\\d)\"),\"n\",\"$1\",\"count\",\"(\\\\d\\\\d)\")",
+          "legendFormat": "{{n}}",
+          "refId": "A",
+          "interval": "3m"
+        }
+      ],
+      "options": {
+        "calculate": false,
+        "cellGap": 1,
+        "color": {
+          "mode": "scheme",
+          "scheme": "YlOrRd",
+          "fill": "dark-red",
+          "scale": "linear",
+          "min": 0,
+          "max": 30,
+          "reverse": false,
+          "exponent": 0.5,
+          "steps": 64
+        },
+        "yAxis": {
+          "axisPlacement": "left",
+          "reverse": true
+        },
+        "rowsFrame": {
+          "layout": "auto"
+        },
+        "tooltip": {
+          "mode": "single",
+          "yHistogram": false,
+          "showColorScale": true
+        },
+        "legend": {
+          "show": true
+        },
+        "showValue": "never"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "custom": {
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "type": "heatmap",
+      "title": "ホップごとの RTT（ヒートマップ）",
+      "description": "縦がホップ番号（上が自宅側）、横が時刻、色が RTT の平均。ホップが進むほど遅延が増えるのが普通で、ある時間帯だけ、あるホップから色が変わるなら、そこから先の区間を疑う。",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          },
+          "expr": "label_replace(label_replace(mtr_report_avg{dst=\"$dst\"},\"n\",\"0$1\",\"count\",\"(\\\\d)\"),\"n\",\"$1\",\"count\",\"(\\\\d\\\\d)\")",
+          "legendFormat": "{{n}}",
+          "refId": "A",
+          "interval": "3m"
+        }
+      ],
+      "options": {
+        "calculate": false,
+        "cellGap": 1,
+        "color": {
+          "mode": "scheme",
+          "scheme": "Turbo",
+          "fill": "dark-orange",
+          "scale": "exponential",
+          "exponent": 0.5,
+          "min": 0,
+          "reverse": false,
+          "steps": 64
+        },
+        "yAxis": {
+          "axisPlacement": "left",
+          "reverse": true
+        },
+        "rowsFrame": {
+          "layout": "auto"
+        },
+        "tooltip": {
+          "mode": "single",
+          "yHistogram": false,
+          "showColorScale": true
+        },
+        "legend": {
+          "show": true
+        },
+        "showValue": "never"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "custom": {
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "経路の変化（1 時間あたり）",
+      "description": "経路全体を表す値（path_id）が、直近 1 時間に変わった回数。0 以外の時間帯は、その時間に経路が変わった。",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 22,
+        "w": 24,
+        "h": 6
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          },
+          "expr": "changes(max by (dst) (mtr_report_path_id{dst=\"$dst\",hop=\"last\"})[1h:1m])",
+          "legendFormat": "{{dst}}",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "decimals": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 60,
+            "lineWidth": 1
+          }
+        },
+        "overrides": []
+      }
+    }
+  ]
+}

@@ -158,6 +158,19 @@
         mode: "0600"
       no_log: true
 
+    - name: Create mtr-exporter directory
+      ansible.builtin.file:
+        path: /opt/monitoring/mtr-exporter
+        state: directory
+        mode: "0755"
+
+    # コンテナは非 root（65534）で読むので 0644
+    - name: Copy mtr-exporter jobs
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../../docker/compose/monitoring/mtr-exporter/jobs.txt"
+        dest: /opt/monitoring/mtr-exporter/jobs.txt
+        mode: "0644"
+
     - name: Create blackbox config directory
       ansible.builtin.file:
         path: /opt/monitoring/blackbox
@@ -247,6 +260,12 @@
         dest: /opt/monitoring/grafana/provisioning/dashboards/json/internet-connectivity.json
         mode: "0644"
 
+    - name: Copy internet path dashboard
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../../docker/compose/monitoring/grafana/dashboards/internet-path.json"
+        dest: /opt/monitoring/grafana/provisioning/dashboards/json/internet-path.json
+        mode: "0644"
+
     - name: Copy room environment dashboard
       ansible.builtin.copy:
         src: "{{ playbook_dir }}/../../docker/compose/monitoring/grafana/dashboards/room-environment.json"
@@ -296,5 +315,6 @@
           - blackbox-exporter
           - adguard-exporter
           - omada-exporter
+          - mtr-exporter
           - grafana
         state: restarted

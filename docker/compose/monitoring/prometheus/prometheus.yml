@@ -92,6 +92,26 @@ scrape_configs:
       - target_label: instance
         replacement: "adguard-exporter"
 
+  # 外部宛先までの経路のホップごとの RTT とロス（mtr-exporter。同じ compose のコンテナ）。
+  # exporter は mtr を実行し終えた時刻を各値に付けて出す。実行は宛先ごとに 3 分おき（jobs.txt）で、scrape は 60 秒にする。
+  # exporter が出す host（ホップの IP アドレス）は、ターゲットの host と衝突して exported_host になる。
+  # IP アドレスをラベルに残すと、経路が変わるたびに系列が分かれるので、exported_host、path_id、src は取り込む前に外す。
+  # ホップは、ホップ番号（count）で区別する（ADR-0054）
+  - job_name: "mtr"
+    scrape_interval: 60s
+    static_configs:
+      - targets: ["mtr-exporter:8080"]
+        labels:
+          env: "homelab"
+          host: "vm-monitoring"
+          service: "mtr-exporter"
+    relabel_configs:
+      - target_label: instance
+        replacement: "mtr-exporter"
+    metric_relabel_configs:
+      - action: labeldrop
+        regex: "exported_host|path_id|src"
+
   # Omada が管理する機器・ポート・クライアントの状態（omada-exporter。同じ compose のコンテナ）。
   # exporter は scrape のたびにコントローラーの API を呼ぶ。コントローラーはメモリに余裕が無い
   # （INC-2026-11-09）ので、60 秒にする。動作確認では、1 回の読み取りは 0.5 秒未満だった（ADR-0039）

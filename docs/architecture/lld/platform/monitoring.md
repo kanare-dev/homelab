@@ -60,6 +60,8 @@ homelab の監視とアラート通知の仕組み。2026-10-22 の障害（[INC
 | 外部 Heartbeat | `Watchdog` を Healthchecks.io へ 5 分毎に送る。途絶えたら外部から通知（[ADR-0010](../../../adr/0010-external-heartbeat.md)） | `alertmanager.yml`（`heartbeat` receiver）、`ansible/playbooks/monitoring.yml` |
 | Heartbeat ping URL | 秘密情報 | `ansible/inventory/group_vars/monitoring/secrets.sops.yml`（`heartbeat_ping_url`、SOPS 暗号化） |
 | Slack Webhook URL（critical 用 / warning 用 / 室内環境用） | 秘密情報 | `ansible/inventory/group_vars/monitoring/secrets.sops.yml`（`slack_webhook_url` / `slack_webhook_url_warning` / `slack_webhook_url_environment`、SOPS 暗号化） |
+| mtr-exporter | 外部宛先（`1.1.1.1`・`8.8.8.8`・`9.9.9.9`）までの経路を、ホップごとの RTT とロス率として出す。全 capability を外した非 root で動かし、ポートは公開しない（[ADR-0054](../../../adr/0054-path-probe-with-mtr-exporter.md)） | `docker/compose/monitoring/docker-compose.yml`、`docker/compose/monitoring/mtr-exporter/jobs.txt`、`ansible/playbooks/monitoring.yml` |
+| Grafana ダッシュボード「Internet Path」 | ホップごとの RTT の折れ線、ロス率と RTT のヒートマップ、経路の変化の回数。宛先は変数で選ぶ。Internet Connectivity から移れる | `docker/compose/monitoring/grafana/dashboards/internet-path.json`（`/d/homelab-internet-path`） |
 | Grafana ダッシュボード「Internet Connectivity」 | ping の遅延（ルーター・建物の共用ルーター・インターネット）、疎通、通知しきい値 | `docker/compose/monitoring/grafana/dashboards/internet-connectivity.json`（`/d/homelab-internet-connectivity`） |
 | Home Assistant の Prometheus 連携 | SwitchBot Hub 2 の温度・湿度を `/api/prometheus` で出す（2 エンティティだけ）。Prometheus の `homeassistant` ジョブが 60 秒毎に取る（[ADR-0037](../../../adr/0037-room-sensors-via-home-assistant-prometheus.md)） | `docker/compose/homeassistant/config/configuration.yaml`、`prometheus.yml` |
 | Home Assistant のトークン | 秘密情報。HA の長期アクセストークン `prometheus` | `ansible/inventory/group_vars/monitoring/secrets.sops.yml`（`prometheus_ha_token`、SOPS 暗号化） |
@@ -97,6 +99,7 @@ homelab の監視とアラート通知の仕組み。2026-10-22 の障害（[INC
 | GatewayUnreachable | ルーター（`10.77.20.1`。Servers のゲートウェイ）に ping が通らない | 2m | critical | ルーターの停止、LAN の断、PVE の NIC 停止 |
 | InternetPacketLoss | `1.1.1.1` と `8.8.8.8` の**両方**で、パケットロスが 10 分間で 10% 超（ルーター自身に届かない間は評価しない）。解消は 30 分待つ（`keep_firing_for`） | 5m | warning | 回線の不安定（建物側の混雑など） |
 | InternetLatencyHigh | `1.1.1.1` への RTT（10 分平均）が 100ms 超かつ 7 日間の中央値の 3 倍超（平常値が溜まるまで評価しない） | 15m | warning | 回線・建物側のネットワークの遅延増加 |
+| MtrProbeStalled | 経路の計測（mtr-exporter）が、宛先ごとに合計して 15 分間進んでいない（`mtr_runs_total` が増えない。系列ごと消えたときも含む） | 5m | warning | mtr-exporter の停止やクラッシュ、権限の誤り、ジョブのファイルの誤り（監視の盲点）。接続できないときは `TargetDown` が先に鳴る |
 | RoomHumidityLow / High | 室内の湿度（SwitchBot Hub 2）が 35% 未満 / 70% 超。解消は 30 分待つ（`keep_firing_for`） | 1h | warning | 冬の乾燥 / 夏の結露・カビ。**室内環境用チャンネル**に送る |
 | RoomSensorUnavailable | HA で温度・湿度のエンティティが利用できない（`homeassistant_entity_available == 0`） | 30m | warning | SwitchBot Cloud の障害、統合のトークン失効、Hub 2 の電源断。この間、湿度のアラートは鳴らない |
 | RoomSensorMissing | 湿度のメトリクスが Prometheus に無い | 30m | warning | HA の停止、`/api/prometheus` のトークン失効、UFW。この間、湿度のアラートは鳴らない |
@@ -213,7 +216,7 @@ Omada コントローラー（vm-omada :8043）<── Caddy（https://omada.lab
   | `1.1.1.1` | `internet-cloudflare` | インターネット（Cloudflare） |
   | `8.8.8.8` | `internet-google` | インターネット（Google） |
 
-- **切り分け**: ルーター → 建物の共用ルーター → インターネットの順に、**どこまで届くか・どこから遅いか**を Grafana「Internet Connectivity」で見る。建物の共用ルーターまでで遅延が増えていれば建物内、そこまで低くてその先で増えていれば ISP 側。
+- **切り分け**: ルーター → 建物の共用ルーター → インターネットの順に、**どこまで届くか・どこから遅いか**を Grafana「Internet Connectivity」で見る。建物の共用ルーターまでで遅延が増えていれば建物内、そこまで低くてその先で増えていれば ISP 側。どのホップから悪化したかは、[経路のホップごとの計測](#経路のホップごとの計測)（Grafana「Internet Path」）で見る。
 - **上段の ①〜④**: 4 か所の、直近 5 分間のロス率（0% が緑、1% 以上が黄、10% 以上が赤）。以前は、直近 2 分に 1 回でも届けば OK とする 2 値だったが、2026-12-09 のように途切れながら重くなる不調では、7 日間で 5 分間のロスが 10% 以上だった 73 分（`1.1.1.1`）のすべてで OK と表示されたため、変えた。
 - **回線断**: ルーターに届くのに、直近 3 分の ping の成功率が `1.1.1.1` と `8.8.8.8` の両方で 50% 未満になると `InternetDown`。「2 分連続で失敗」を条件にしていたときは、1 回の成功で待ち時間が戻り、途切れ途切れの断（2026-11-27、2026-12-07）で鳴らなかった（[#163](https://github.com/kanare-dev/homelab/issues/163)）。片方だけ失敗するなら、その宛先側の問題とみなして発報しない。回線断の間は、遅延・パケットロスの通知と、外の名前解決の失敗（`DnsProbeFailed` の `dns-external`）を抑制する。
 - **遅延**: `1.1.1.1` への RTT（10 分平均）が、7 日間の中央値の 3 倍かつ 100ms を超えて 15 分続くと `InternetLatencyHigh`。平常値が溜まる前（約 2 日分。標本が 30000 回に達するまで）は評価しない。ping を 5 秒毎にした直後は、7 日間の窓に 30 秒毎の標本が約 20000 回あるので、評価が再開するまで約 14 時間かかる。しきい値は `alerts.yml` の `3`（倍率）と `0.1`（下限）で変える。2026-11-09 に、平日昼の 50〜65ms 程度の揺らぎ（体感なし）で頻発したため、2 倍・50ms・10 分から引き上げた。
@@ -244,6 +247,18 @@ Ookla Speedtest は測定のたびに 30〜60 秒、回線を使い切る（1Gbp
 | 3 | `internet-connectivity.json` に LAN 用の行を足すか、別ダッシュボード「LAN Speed」を作る。アラートは `InternetLatencyHigh` と同じ「7 日間の中央値との比較」で書く |
 | 注意 | iperf3 は LAN の帯域を測定中に使い切る。頻度は 1 日数回にし、深夜などに寄せる。VLAN 化（[Omada 導入・VLAN 化](../../../operations/roadmap/vision/omada-vlan.md)）の前に基準値を取っておくと、前後比較に使える |
 
+### 経路のホップごとの計測
+
+[回線の疎通・遅延の監視](#回線の疎通遅延の監視)は、宛先まで届くかと遅延を測るが、道のりのどのホップ（ルーター）から悪化したかは分からない。2026-12-09 の遅延とロスで、建物の共用ルーターより先のどこかまでしか言えなかったため、`mtr` で、ホップごとに測る（[ADR-0054](../../../adr/0054-path-probe-with-mtr-exporter.md)、構想「[インターネット経路の監視と障害区間の分析](../../../operations/roadmap/vision/internet-path-analysis.md)」の Phase 1）。
+
+- **測り方:** `mtr-exporter` が、`jobs.txt` のジョブを cron の分で実行する。宛先は `1.1.1.1`、`8.8.8.8`、`9.9.9.9` で、1 回に 10 発（約 15 秒）。3 分おきで、実行する分を 0・1・2 分にずらしている。同時に実行すると、自宅のルーターと `vm-monitoring` のホストが ICMP の応答（TTL 超過）を 1 秒に 1 回程度に制限するため、手前のホップのロスが実際より大きく出る（2026-12-17 の実測で 70〜80%）。宛先を足すときは、重ならない分を選ぶ。3 分おきなら、宛先は 3 つまでで、4 つ以上にするなら、間隔を延ばす。
+- **取り込み:** Prometheus が 60 秒おきに読む。exporter は、`mtr` を実行し終えた時刻を各値に付けて出すので、値は 3 分おきに 1 つ記録される。ホップの IP アドレスは、取り込む前にラベルから外す（`exported_host`、`path_id`、`src`）。ホップは、ホップ番号（`count`）で区別する。
+- **見方:** Grafana「Internet Path」を開く。1 番目のホップは `vm-monitoring` のホスト（Docker のブリッジ）で、経路が変わらなければ、2 番目が自宅のルーター、3 番目が建物の共用ルーターである。遅延の折れ線、ロス率と RTT のヒートマップで、不調の時間帯に、どのホップから色が変わるかを見る。
+- **読み方の注意:** 途中のホップだけにロスが出て、後ろのホップと宛先に出ないときは、ルーターが自分宛ての ICMP を後回しにしているだけで、転送の障害ではない。後ろのホップにも同じ時間帯にロスが続くときに、そのホップから先を疑う。ホップ間の RTT の差も、区間の遅延とはみなさない。
+- **経路の変化:** `mtr_report_path_id` の変化を数えて、「経路の変化」に出す。事業者の網の中の振り分けや切り替えで、同じホップ番号に別のルーターが応答することがある。経路の長さが変わると、最後のホップのラベル（`hop`）が変わり、古い系列が 5 分ほど残る。ダッシュボードでは、`hop` ではなくホップ番号を使う。
+- **止まったとき:** `MtrProbeStalled`（15 分間、実行が進まない）と `TargetDown`（exporter に接続できない）で知らせる。`docker logs mtr-exporter` を確認する。
+- **未実装:** ホップの逆引き DNS と ASN（Phase 2）、不調のときの詳細な計測（Phase 3）、区間の推定（Phase 4）、`mtr` の値によるアラート（Phase 5）。今は、画面で見るだけで、`mtr` の値からは通知しない。
+
 ### 通知の挙動
 
 - 同じ `alertname` + `instance` を 1 通にまとめる。最初の通知まで 30 秒待つ。
@@ -270,6 +285,7 @@ Ookla Speedtest は測定のたびに 30〜60 秒、回線を使い切る（1Gbp
 | blackbox_icmp | 4 宛先 × 5 秒毎の ping。通信量はほぼゼロ。60 系列で、30 日分は約 50MB と見込む（30 秒毎のときは約 10MB。TSDB の上限に含まれる） | `prometheus.yml`（`blackbox_icmp` ジョブ） |
 | adguard（AdGuard の統計） | 30 秒毎。系列は、クライアント・上流・応答の状態の組み合わせの数だけ増える（ヒストグラムを含む）。上位のドメインはドメイン名がラベルに入るので、入れ替わるたびに系列が増える。導入した直後（2026-11-27）は 858 系列（メトリクス名 73 種類）で、Prometheus 全体（8,449）の約 1 割だった。3 日後（2026-11-30）は 1,284 系列（全体は 9,812）に増えた。増えた分の多くは、上位ドメインの `adguard_top_blocked_domains`（286）と `adguard_top_queried_domains`（168）で、ドメインが入れ替わった分である。TSDB は 1.6GB（上限 5GiB）なので、今は絞らない。増え続けるなら、この 2 つを `metric_relabel_configs` で落とす（TSDB の上限に含まれる） | `prometheus.yml`（`adguard` ジョブ）、`docker-compose.yml`（`INTERVAL=30s`） |
 | omada（Omada の機器・クライアントの状態） | 60 秒毎。系列は、機器・ポート・クライアントの数だけ増える。端末ごとのメトリクスは 1 台あたり 4 系列で、端末が増えたり入れ替わったりすると増える。動作確認（2026-11-27）では、`omada_*` が 183 系列（機器 2 台、ポート 16、有線の端末 14 台）だった。2026-11-30 は 206 系列（端末 17 台。端末ごとの値は 69 系列）で、端末ごとのメトリクスは残すことにした（TSDB の上限に含まれる） | `prometheus.yml`（`omada` ジョブ）、`docker-compose.yml`（`OMADA_TRACK_CLIENT_METRICS` で端末ごとの値を止められる） |
+| mtr-exporter（経路のホップごとの計測） | 3 宛先 × 3 分おき（1 回に 10 発、約 15 秒）。通信量はほぼゼロ。系列は、宛先 1 つにつき約 100 本（13 ホップ × 7 種類の値と、実行の回数など）で、3 宛先で約 300 本。経路が変わると、古い系列が 5 分ほど残る（TSDB の上限に含まれる）。コンテナは CPU 0.2〜0.4%（実行中）、メモリ約 10MiB | `prometheus.yml`（`mtr` ジョブ）、`docker/compose/monitoring/mtr-exporter/jobs.txt` |
 | blackbox-exporter | Prometheus のデータ増加は 10 系列 × 数メトリクス程度で軽微（TSDB の上限に含まれる） | `prometheus.yml`（`scrape_interval: 30s`） |
 | Docker コンテナログ（monitoring / dns / reverse-proxy / homepage / homeassistant / n8n / freshrss） | 10MB × 3 ファイル | 各 `docker-compose.yml` の `x-logging` |
 | Home Assistant の履歴（recorder） | 10 日（既定の `purge_keep_days`）。データベースは `/opt/homeassistant/config` | Home Assistant の既定値（変更していない） |
@@ -301,6 +317,7 @@ Ookla Speedtest は測定のたびに 30〜60 秒、回線を使い切る（1Gbp
 | 2026-12-09 | Omada のダッシュボードの凡例の短縮と、空のパネルの削除を反映した（`make setup-monitoring`。[#176](https://github.com/kanare-dev/homelab/pull/176)）。スマホの Grafana の画面で確認した（ユーザー確認） | Grafana のログに、ダッシュボードの読み込みエラーは無かった。画面では、先頭の `omada / omada-exporter` が消え、機器とポートが `rtr01 · ER605`、`sw01 · port 1 Port1` の形で読めた。**予測が外れた点:** 端末名が切れる問題は、先頭の固定部分を外せば直ると見ていたが、凡例が `端末名 · MAC アドレス`、`端末名 · SSID` の形なので、名前の長い端末は、まだ末尾が切れた。**未確認:** Overview の先頭の数値のパネルの並びと、VPN・DPI の行が消えたこと（画面に映っていない） |
 | 2026-12-09 | Omada のダッシュボードの、MAC アドレスの削除とポートの並び順を反映した（`make setup-monitoring`。[#177](https://github.com/kanare-dev/homelab/pull/177)）。read-only の API で確認 | Prometheus の起動オプションに `--enable-feature=promql-experimental-functions` が入った。`sort_by_label` のクエリは、`rtr01` の 1〜6、`sw01` の 1〜10 の順（10 は 9 の次）で返った。Grafana のログにエラーは無く、停止している scrape 先も無い。再起動の直後は、`OmadaExporterFailing` が pending になり、2 回目の scrape で collector が 7 つとも 1 に戻って解けた（通知は出ていない）。スマホの画面でも、Port link state、Port link speed、PoE by port の 3 つが、`rtr01` の 1〜6、`sw01` の 1〜3 … の順に並んだ（ユーザー確認）。Grafana は、返ってきた順のまま表示する。`sw01` の port 10 が 9 の次に来ることと、MAC アドレスが凡例から消えたことも、画面で確認した（ユーザー確認） |
 | 2026-12-17 | Internet Connectivity の整理を反映した（`make setup-monitoring`。[#181](https://github.com/kanare-dev/homelab/pull/181)、[#182](https://github.com/kanare-dev/homelab/pull/182)、[#183](https://github.com/kanare-dev/homelab/pull/183)）。Grafana の画面で確認した（ユーザー確認） | ①〜④は、OK/NG から、直近 5 分間の失敗率（0% が緑）に変わった。ゲージ 2 枚が横に広がり、ping の遅延グラフは、しきい値の線を外したあとは、すぐ表示された（外す前は約 38 秒）。疎通のグラフは、失敗率の推移になった。**予測が外れた点:** 行を 1 つだけ置いたので、畳むと、下の 8 枚のパネルがすべて隠れた（Grafana の行は、次の行までのパネルをすべて抱える）。2 つ目の行を足して直し、行を畳む動きも、画面で確認した（ユーザー確認） |
+| 2026-12-17 | 経路のホップごとの計測を反映した（`make setup-monitoring`。[#185](https://github.com/kanare-dev/homelab/issues/185)）。read-only の API と、Grafana の画面で確認した（ブラウザで開いて確認） | `mtr-exporter` は `Up`（`--cap-drop ALL`、非 root、読み取り専用、ポート非公開）。`mtr` ジョブは `up` で、ルール `MtrProbeStalled` と `TargetDown` は評価が正常だった。取り込んだ系列に、IP アドレスのラベル（`exported_host`、`path_id`）は無い。コンテナは CPU 0.2%、メモリ約 10MiB。Grafana「Internet Path」で、ホップ番号が 01〜13 の順に並び、折れ線とヒートマップ 2 枚が描けた。**予測が外れた点:** (1) 3 宛先を同時に 60 秒おきで実行したところ、1 番目と 2 番目のホップに 70〜80% のロスが出た（ICMP の応答の制限）。実行する分をずらして 3 分おきにしたら、0% になった。(2) README の `unless finished` は 0.7.0 で使えなかったが、指定しなくても、実行は重ならなかった。(3) 最初は、ヒートマップが細い縦の棒になった。クエリの最小の間隔を 3 分にして、1 回の実行が 1 つの塊になった。**未確認:** `MtrProbeStalled` の実際の発報、経路が変わったときの「経路の変化」の表示 |
 
 VM 停止の検知は、`TargetDown`（VM 内 OS の応答なし）が 3 分、`PveVmStopped`（PVE が見ている状態）が 3 分の待ち時間に、スクレイプ間隔と評価間隔が加わって、約 4 分で通知される。
 
