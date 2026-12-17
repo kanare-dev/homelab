@@ -325,6 +325,22 @@ groups:
           description: "1.1.1.1 への RTT が、7 日間の中央値の 3 倍かつ 100ms を超えている。建物側の混雑を疑う。「建物の共用ルーター」の遅延も高ければ建物内、低ければその先。"
 
   # 室内の温度・湿度（SwitchBot Hub 2 → SwitchBot Cloud → Home Assistant → Prometheus）
+
+      # 経路の計測（mtr-exporter）が止まっている。mtr_runs_total は、mtr を実行し終えるたびに増える（宛先ごとに 3 分おき）。
+      # 経路の長さが変わると、mtr_runs_total の count ラベルが変わるので、宛先ごとに合計して見る。
+      # 回線が落ちていても mtr は終わる（ロス 100% で記録される）ので、15 分間増えなければ、計測そのものの異常。
+      # exporter に接続できないときは TargetDown が先に鳴る。series ごと消えたとき（absent_over_time）も含める
+      - alert: MtrProbeStalled
+        expr: |
+          sum by (dst) (increase(mtr_runs_total[15m])) == 0
+          or on() absent_over_time(mtr_runs_total{job="mtr"}[15m])
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "経路の計測（mtr）が 15 分以上進んでいない"
+          description: "`docker logs mtr-exporter` を確認する（権限のエラー、mtr のクラッシュ、ジョブのファイルの誤り）。この間、Grafana「Internet Path」は更新されない。"
+
   - name: room-environment
     rules:
       # 冬の乾燥。換気や加湿器の一時的な変化で鳴らないよう、1 時間続いたら通知する

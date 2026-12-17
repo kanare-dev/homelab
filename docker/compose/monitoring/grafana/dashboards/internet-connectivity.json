@@ -683,5 +683,14 @@
         }
       ]
     }
+  ],
+  "links": [
+    {
+      "title": "Internet Path（ホップごとの経路）",
+      "type": "link",
+      "url": "/d/homelab-internet-path",
+      "icon": "dashboard",
+      "targetBlank": false
+    }
   ]
 }

@@ -114,6 +114,29 @@ services:
     networks:
       - monitoring
 
+  # 外部宛先までの経路を、ホップごとに測る（docs/architecture/lld/platform/monitoring.md、ADR-0054）。
+  # mtr を決まった間隔で実行し、ホップごとの RTT とロス率を出す。宛先は ./mtr-exporter/jobs.txt。
+  # 全 capability を外した非 root で動く（Docker の既定で、特権の要らない ICMP が使える）。
+  # /metrics には経路上のルーターの IP アドレスが出るので、ポートは公開しない（Prometheus からだけ使う）
+  mtr-exporter:
+    image: ghcr.io/mgumz/mtr-exporter:0.7.0@sha256:f94d9da6bdc449b5b489444eba35ea1be1c3893e7a7bc00fb24b2ce7e1d2772b
+    container_name: mtr-exporter
+    restart: unless-stopped
+    user: "65534:65534"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    command:
+      - "-jobs"
+      - "/etc/mtr-exporter/jobs.txt"
+    volumes:
+      - ./mtr-exporter/jobs.txt:/etc/mtr-exporter/jobs.txt:ro
+    logging: *default-logging
+    networks:
+      - monitoring
+
   grafana:
     image: grafana/grafana:latest
     container_name: grafana
