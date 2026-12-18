@@ -231,3 +231,27 @@
     mode: "0644"
     owner: root
     group: root
+
+# 更新のあと、再起動が必要なとき（/var/run/reboot-required）だけ、決めた時刻に自動で再起動する。
+# unattended-upgrades は、6 時台（apt-daily-upgrade.timer。最大 1 時間のずれ）に更新を適用し、
+# 終わったあとに、この時刻で再起動を予約する。VM ごとにずらし、vm-infra（DNS）を最後にする。
+# 時刻を変数（common_auto_reboot_time）で決めたホストだけ有効にする（pve01 と vm-dev は対象外）
+- name: Reboot at a fixed time after unattended upgrades when required
+  ansible.builtin.copy:
+    dest: /etc/apt/apt.conf.d/52unattended-upgrades-reboot
+    content: |
+      // 更新のあと、再起動が必要なときだけ、決めた時刻に再起動する（Ansible の common ロールが管理）
+      Unattended-Upgrade::Automatic-Reboot "true";
+      Unattended-Upgrade::Automatic-Reboot-Time "{{ common_auto_reboot_time }}";
+    mode: "0644"
+    owner: root
+    group: root
+  when: common_auto_reboot_time is defined
+  tags: [auto-reboot]
+
+- name: Do not reboot automatically on hosts without a reboot time
+  ansible.builtin.file:
+    path: /etc/apt/apt.conf.d/52unattended-upgrades-reboot
+    state: absent
+  when: common_auto_reboot_time is not defined
+  tags: [auto-reboot]
