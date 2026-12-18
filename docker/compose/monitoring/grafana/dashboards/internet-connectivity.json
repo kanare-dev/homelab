@@ -686,11 +686,30 @@
   ],
   "links": [
     {
-      "title": "Internet Path（ホップごとの経路）",
+      "type": "dashboards",
+      "title": "ネットワーク",
+      "tags": [
+        "network"
+      ],
+      "asDropdown": false,
+      "includeVars": false,
+      "keepTime": true,
+      "icon": "external link",
+      "targetBlank": false,
+      "tooltip": "",
+      "url": ""
+    },
+    {
       "type": "link",
-      "url": "/d/homelab-internet-path",
-      "icon": "dashboard",
-      "targetBlank": false
+      "title": "AdGuard Home（DNS）",
+      "url": "/d/homelab-adguard",
+      "icon": "external link",
+      "tooltip": "",
+      "targetBlank": false,
+      "asDropdown": false,
+      "includeVars": false,
+      "keepTime": true,
+      "tags": []
     }
   ]
 }

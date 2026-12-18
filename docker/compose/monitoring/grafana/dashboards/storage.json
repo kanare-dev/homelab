@@ -1023,5 +1023,19 @@
         }
       ]
     }
+  ],
+  "links": [
+    {
+      "type": "link",
+      "title": "Node Exporter Full（VM ごとのディスク）",
+      "url": "/d/rYdddlPWk",
+      "icon": "external link",
+      "tooltip": "",
+      "targetBlank": false,
+      "asDropdown": false,
+      "includeVars": false,
+      "keepTime": true,
+      "tags": []
+    }
   ]
 }
